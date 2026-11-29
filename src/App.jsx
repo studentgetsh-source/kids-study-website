@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import StudyExperience from './features/learning/StudyExperience'
 
 const grades = Array.from({ length: 8 }, (_, index) => index + 1)
 
@@ -51,6 +52,7 @@ function App() {
   const [chosenAnswer, setChosenAnswer] = useState('')
   const [challengeChecked, setChallengeChecked] = useState(false)
   const [notice, setNotice] = useState('')
+  const [showCourse, setShowCourse] = useState(false)
 
   useEffect(() => {
     localStorage.setItem('brightsteps-progress', JSON.stringify(progress))
@@ -60,6 +62,10 @@ function App() {
   const level = Math.floor(xp / 100) + 1
   const levelProgress = xp % 100
   const selectedGrade = progress.selectedGrade
+
+  function awardCourseXP(amount) {
+    setProgress(current => ({ ...current, xp: current.xp + amount }))
+  }
 
   function updateProgress(patch) {
     setProgress(current => ({ ...current, ...patch }))
@@ -216,7 +222,16 @@ function App() {
                 <div className="selected-grade-note"><span className="selected-check">✓</span> You're exploring <strong>Grade {selectedGrade}</strong>. Choose a subject below to get started.</div>
               </section>
 
-              <section className="panel subjects-panel">
+              <section className="panel course-launch-panel">
+                <div className="section-heading compact">
+                  <div><div className="section-kicker">READY TO LEARN?</div><h2>Grade 3 Environmental Science</h2><p>Explore a complete guided study course in Amharic.</p></div>
+                  <span className="heading-doodle">🌍</span>
+                </div>
+                <button className="course-launch-button" onClick={() => setShowCourse(true)}>
+                  <span>📖</span><span><strong>Open study sessions</strong><small>Read · Flashcards · Play · Quiz</small></span><b>→</b>
+                </button>
+              </section>
+                            <section className="panel subjects-panel">
                 <div className="section-heading compact">
                   <div><div className="section-kicker">YOUR LEARNING TOOLBOX</div><h2>Explore subjects <span className="grade-inline">Grade {selectedGrade}</span></h2><p>Your subjects will be added here as the learning library grows.</p></div>
                   <span className="subject-count">4 spaces</span>
@@ -264,6 +279,8 @@ function App() {
           <footer className="page-footer"><span>✦ Keep being curious. Keep being you.</span><span>BRIGHTSTEPS <b>•</b> LEARN, PLAY, GROW</span></footer>
         </div>
       </main>
+
+      {showCourse && <StudyExperience onBack={() => setShowCourse(false)} onEarnXP={awardCourseXP} />}
 
       {showChallenge && (
         <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) closeChallenge() }}>
