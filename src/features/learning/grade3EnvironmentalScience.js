@@ -3,6 +3,6 @@ export async function loadCurriculum() {
   const binary = atob(compressedCurriculum);
   const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
   if (typeof DecompressionStream === 'undefined') throw new Error('This browser does not support compressed lesson data.');
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
   return JSON.parse(await new Response(stream).text());
 }
