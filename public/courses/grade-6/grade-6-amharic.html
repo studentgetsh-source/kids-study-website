@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የ፮ኛ ክፍል አማርኛ መማሪያ ማዕከል — አማርኛ እንደ መጀመሪያ ቋንቋ</title>
+
+  <!-- Google Fonts: Noto Sans Ethiopic & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            ethiopic: ['"Noto Sans Ethiopic"', '"Inter"', 'sans-serif'],
+            sans: ['"Noto Sans Ethiopic"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              800: '#312e81',
+              900: '#1e1b4b',
+            },
+            accent: {
+              amber: '#d97706',
+              emerald: '#059669',
+              rose: '#e11d48',
+              sky: '#0284c7',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(30, 27, 75, 0.08)',
+            card: '0 4px 20px -4px rgba(15, 23, 42, 0.06)',
+            elevated: '0 16px 36px -12px rgba(49, 46, 129, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Ethiopic typography & 3D flashcard helpers */
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+      line-height: 1.75;
+    }
+
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle Ethiopic geometric accent border */
+    .ethiopian-stripe {
+      background: linear-gradient(90deg, #15803d 0%, #15803d 33.33%, #eab308 33.33%, #eab308 66.66%, #dc2626 66.66%, #dc2626 100%);
+    }
+
+    /* Custom scrollbar for smooth study experience */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 70, 229, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Top Ethiopian Heritage Accent Line -->
+  <div class="ethiopian-stripe h-1.5 w-full sticky top-0 z-50"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-1.5 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand / Title -->
+        <button
+          id="brandHomeBtn"
+          type="button"
+          class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
+          aria-label="ወደ መነሻ ገጽ ተመለስ"
+        >
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-indigo-900 text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+            <span class="text-xl sm:text-2xl font-extrabold">፮</span>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+                የ፮ኛ ክፍል አማርኛ ማዕከል
+              </span>
+              <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-brand-200 border border-brand-200/70 dark:border-brand-700/60">
+                ገጽ ፩–፻፶፬
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
+              አማርኛ እንደ መጀመሪያ ቋንቋ • የጥልቅ መረዳት ጥናት
+            </p>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/60">
+          <button
+            data-view="home"
+            class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2"
+          >
+            <span>🏠</span>
+            <span>መነሻ</span>
+          </button>
+          <button
+            data-view="roadmap"
+            class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2"
+          >
+            <span>🗺️</span>
+            <span>የጥናት ፍኖተ ካርታ (፲ ምዕራፍ)</span>
+          </button>
+          <button
+            data-view="session"
+            class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2"
+          >
+            <span>📖</span>
+            <span>የጥናት ክፍለ ጊዜ</span>
+          </button>
+          <button
+            data-view="appendix"
+            class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2"
+          >
+            <span>📚</span>
+            <span>ተጨማሪ ማጣቀሻ</span>
+          </button>
+        </nav>
+
+        <!-- Progress Pill & Controls -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div
+            class="flex items-center gap-2 sm:gap-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/90 dark:border-amber-800/60 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl"
+            title="የተሰበሰቡ ኮከቦች እና የተጠናቀቁ ክፍለ ጊዜያት"
+          >
+            <div class="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-extrabold text-sm sm:text-base">
+              <span>⭐</span>
+              <span id="headerStarsCount">0</span>
+            </div>
+            <span class="text-amber-300 dark:text-amber-700">|</span>
+            <div class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+              <span id="headerCompletedCount">0</span>/<span id="headerTotalSessionsCount">20</span>
+            </div>
+          </div>
+
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors border border-slate-200/80 dark:border-slate-700"
+            aria-label="ቀን ወይም ሌሊት ገጽታ ቀይር"
+            title="ቀን / ሌሊት ገጽታ"
+          >
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Navigation Strip -->
+      <div class="flex lg:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar">
+        <button
+          data-view="home"
+          class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all"
+        >
+          🏠 መነሻ
+        </button>
+        <button
+          data-view="roadmap"
+          class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all"
+        >
+          🗺️ ፍኖተ ካርታ (፲ ምዕራፍ)
+        </button>
+        <button
+          data-view="session"
+          class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all"
+        >
+          📖 የጥናት ክፍለ ጊዜ
+        </button>
+        <button
+          data-view="appendix"
+          class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all"
+        >
+          📚 ተጨማሪ ማጣቀሻ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="appMain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 min-h-[75vh]">
+    <!-- Views are dynamically rendered here by JavaScript -->
+  </main>
+
+  <!-- Reset Confirmation Modal (Custom Non-Alert Modal) -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+  >
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-elevated border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl font-bold">
+          ⚠️
+        </div>
+        <h3 id="resetModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+          የጥናት እድገትን ዳግም ማስጀመር?
+        </h3>
+      </div>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+        ይህንን ከተጫኑ የተሰበሰቡ ኮከቦች፣ የተጠናቀቁ ክፍለ ጊዜያት እና የጥያቄ ውጤቶች በሙሉ ይሰረዛሉ። በእርግጥ ከመጀመሪያው መጀመር ይፈልጋሉ?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          ተወው
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors"
+        >
+          አዎ፣ ዳግም አስጀምር
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-brand-700 text-white text-sm font-bold shadow-elevated border border-slate-700/60"
+  >
+    <span id="toastIcon">✨</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-slate-800 dark:text-slate-200">
+          የ፮ኛ ክፍል አማርኛ እንደ መጀመሪያ ቋንቋ የተማሪ መጽሐፍ (ገጽ ፩–፻፶፬)
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          ለአንድ ጊዜ ጥልቅ ግንዛቤ እና ሀሳብን ለማስረጽ የተዘጋጀ የጥናት መርሐ ግብር • ምዕራፍ ፩ እስከ ፲ እና ተጨማሪ ማጣቀሻ
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          id="openResetModalBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200/80 dark:border-rose-800/60 transition-colors"
+        >
+          🗑️ እድገት ዳግም አስጀምር
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Complete Grade 6 Amharic Textbook Curriculum Data & Application Engine -->
+  <script>
+    /**
+     * =========================================================================
+     * GRADE 6 AMHARIC FIRST LANGUAGE STUDY HUB — COMPLETE CURRICULUM DATASET
+     * Covers Chapters 1–10 (Pages 1–154) + Appendix (Vocabulary, Idioms,
+     * Fidel Chart, Ethiopic Numerals) structured into 20 focused study sessions.
+     * Each session follows the 3-step loop:
+     *   1. ማንበብና መረዳት (Thorough Amharic study notes, summary, vocabulary, grammar, takeaway)
+     *   2. ፍላሽ ካርዶች (Interactive 3D flip flashcards for active recall)
+     *   3. ጥያቄና መልስ (Interactive quiz with instant feedback & explanations)
+     * =========================================================================
+     */
+
+    const ETHIOPIC_CHAPTER_NUMERALS = [
+      '፩', '፪', '፫', '፬', '፭', '፮', '፯', '፰', '፱', '፲'
+    ];
+
+    const STUDY_SESSIONS = [
+      // ==================== CHAPTER 1 (Pages 1–15) ====================
+      {
+        id: 'ch1-s1',
+        chapter: 1,
+        chapterTitle: 'ባህላዊ ልብሶች',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፩–፰',
+        sessionNumber: 1,
+        title: 'የኢትዮጵያ ባህላዊ አለባበስ እና ቀሚስ ዓይነቶች',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ለጥልቅ ግንዛቤ ተዋህደዋል',
+        summary:
+          'ባህላዊ አለባበስ የአንድን ማኅበረሰብ ታሪክ፣ አካባቢ፣ የፈጠራ ብቃት እና የክብር እሴት የሚያንጸባርቅ የማንነት መገለጫ ነው። በምዕራፍ አንድ የጎጃምና የኢትዮጵያ ባህላዊ ቀሚሶች እንዲሁም አለባበሶች ከዘመናዊ ልብስ ጋር ያላቸው ልዩነትና ተወዳጅነት ይብራራሉ።',
+        notes: [
+          {
+            heading: 'የማዳመጥና የንግግር ትኩረት፦ ባህላዊ አለባበስ ምንድን ነው?',
+            body: 'ባህላዊ አለባበስ ከአካባቢ፣ ከአጥቢያ እና ከትውፊት የሚቀዳ ሀገረሰባዊ ልብስ ነው። አለቃ ደስታ ተክለወልድ በመዝገበ ቃላታቸው በሐር የተጠለፈና የተዘመዘመውን «ጥልፍ ቀሚስ»፣ ጥበብ ያለበትን ደግሞ «ጥበብ ቀሚስ» በማለት ይለያሉ። ባህላዊ ልብስ ሰዎች በበዓል፣ በሰርግና በክብረ በዓል የሚለብሱትና የማኅበረሰቡን ማንነት የሚያሳይ የጥበብ ውጤት ነው።'
+          },
+          {
+            heading: 'የቀሚስ ዓይነቶች (ሸብሸቦ፣ ጉርድ እና ጉንፍ)',
+            body: 'በጎጃምና በአካባቢው ከሚታወቁ ባህላዊ ቀሚሶች መካከል፡- (፩) ሸብሸቦ ቀሚስ፡- ከክር፣ ከማግና ከዝሃ በተለያዩ ቀለማት የሚዘጋጅ ሆኖ ከወገብ ጀምሮ እስከ ጥለት ድረስ የሚሸበሸብ ነው። (፪) ጉርድ ቀሚስ፡- እስከ ወገብ ባዶ ሆኖ ከወገብ በታች ልቅና የተሸበሸበ የሚሰራ ነው። (፫) ጉንፍ ቀሚስ፡- ከጥጥ ተፈትሎ በሸማኔ የሚሰራና በበዓላት የሚለበስ ልቅ ባህላዊ ልብስ ነው።'
+          },
+          {
+            heading: 'የንባብ መረዳት፦ ጥበብን መጠበቅና ማቆየት',
+            body: 'ባህላዊ ልብሶች የራሳችን የፈጠራ ውጤት በመሆናቸው ከሌሎች ልብሶች ይለያሉ። ከጊዜ ወደ ጊዜ ተወዳጅነታቸው እየጨመረ ቢመጣም ይዘታቸውንና ጥበባቸውን ጠብቆ ማቆየት የባህልና ቱሪዝም መሥሪያ ቤት ብቻ ሳይሆን የእያንዳንዳችን የዜግነትና የትውፊት ኃላፊነት ነው።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ትውፊት', meaning: 'ከትውልድ ወደ ትውልድ የሚተላለፍ ባህላዊ እውቀት፣ ልማድና ጥበብ።' },
+          { term: 'ሸብሸቦ', meaning: 'ከወገብ ጀምሮ ወደ ታች በጥቃቅን እጥፋት የተሰራ የቀሚስ ዘይቤ።' },
+          { term: 'ጉንፍ', meaning: 'ከጥጥ የሚዘጋጅና በበዓላት የሚለበስ ባህላዊ የሴቶች ቀሚስ ዓይነት።' },
+          { term: 'አሻራ', meaning: 'የአንድ ነገር ወይም የአንድ ሰው ሥራ የሚተወው ምልክት ወይም ተጽዕኖ።' }
+        ],
+        grammar: {
+          title: 'የአንቀጽ ፍሬ ሐሳብና የንባብ ፍጥነት',
+          explanation: 'የአንድን ምንባብ ወይም አንቀጽ ዋና መልዕክት ለመለየት ርዕሱን፣ ምስሉንና ተደጋጋሚ ቁልፍ ቃላትን ማስተዋል ይረዳል። በጥንድ በጥንድ ሆኖ በተገቢ ፍጥነትና ግልጽ ድምጽ ማንበብ የመረዳት ብቃትን ያሳድጋል።'
+        },
+        takeaway: 'ባህላዊ ልብሶቻችን የጥበብና የማንነታችን ሀብት ናቸው፤ እናከብራቸዋለን፣ እንጠብቃቸዋለን።',
+        flashcards: [
+          { front: 'ባህላዊ አለባበስ የምን መገለጫ ነው?', back: 'የማኅበረሰብ ማንነት፣ ባህል፣ ታሪክና የፈጠራ ጥበብ መገለጫ ነው።' },
+          { front: '«ሸብሸቦ ቀሚስ» በምን ይታወቃል?', back: 'ከወገብ ጀምሮ እስከ ጥለቱ ድረስ በጥለትና በክር ተሸብሽቦ መሰራቱ ይታወቃል።' },
+          { front: '«ጉንፍ ቀሚስ» ከምን ይዘጋጃል?', back: 'በዋነኝነት ከጥጥ ተዘጋጅቶ በሸማኔ የሚሰራና በበዓላት የሚለበስ ባህላዊ ልብስ ነው።' },
+          { front: 'ባህላዊ ልብሶችን የመጠበቅ ኃላፊነት የማን ነው?', back: 'የባህል ተቋማት ብቻ ሳይሆን የእያንዳንዳችን የሁሉም ዜጎች ኃላፊነት ነው።' }
+        ],
+        quiz: [
+          {
+            question: 'በምዕራፍ አንድ እንደተገለጸው የማኅበረሰብን ታሪክና ማንነት ከሚያሳዩ ነገሮች አንዱ ምንድን ነው?',
+            options: ['ባህላዊ አለባበስ', 'የውጭ መጽሔት', 'የመንገድ ምልክት', 'የመኪና ቁጥር'],
+            correctIndex: 0,
+            explanation: 'ባህላዊ አለባበስ ከአካባቢና ከትውፊት የሚቀዳና የማኅበረሰቡን ማንነት የሚያንጸባርቅ ሀብት ነው።'
+          },
+          {
+            question: 'እስከ ወገብ ባዶ ሆኖ ከወገብ በታች ልቅና የተሸበሸበ የቀሚስ ዓይነት የትኛው ነው?',
+            options: ['ጉርድ ቀሚስ', 'ካፖርት', 'ሱሪ', 'ኮት'],
+            correctIndex: 0,
+            explanation: 'ጉርድ ቀሚስ እስከ ወገብ ባዶ ሆኖ ከወገብ በታች ልቅና የተሸበሸበ በመሆኑ በዚህ ስም ይጠራል።'
+          },
+          {
+            question: 'የባህላዊ ልብሶችን ጥበብና ይዘት ጠብቆ ለማቆየት ምን ማድረግ ተገቢ ነው?',
+            options: ['መጠቀም፣ ማክበርና ለትውልድ ማስተላለፍ', 'መርሳትና ማስወገድ', 'ለአንድ ሰው ብቻ መተው', 'መደበቅ'],
+            correctIndex: 0,
+            explanation: 'ባህላዊ ሀብታችን እንዳይጠፋ በጋራ ልንጠብቀውና ልናበረታታው ይገባል።'
+          }
+        ]
+      },
+      {
+        id: 'ch1-s2',
+        chapter: 1,
+        chapterTitle: 'ባህላዊ ልብሶች',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፱–፲፭',
+        sessionNumber: 2,
+        title: 'የሸማኔ ቁሳቁስ፣ አውዳዊ ቃላት እና መሠረታዊ ሰዋስው',
+        mergedNote: 'የቃላት፣ የጽሕፈት (ቢጋርና ግብዓት) እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'የሀበሻ ቀሚስና ባህላዊ ልብስ ለማዘጋጀት የሚያስፈልጉ ግብዓቶችንና የሸማኔ መሣሪያዎችን መለየት፣ ቃላትን በአውድ መረዳት፣ ቢጋር ማዘጋጀት እና በሰዋስው ትክክለኛ ዓረፍተ ነገር መመሥረት በዚህ ክፍል ይጠናል።',
+        notes: [
+          {
+            heading: 'የሀበሻ ቀሚስ ግብዓቶችና የሸማኔ ቁሳቁሶች',
+            body: 'ባህላዊ ልብስ ለመሥራት ጥጥ፣ ክር፣ ማግ እና ዝሃ እንደ ግብዓት ያገለግላሉ። ሸማኔዎች በማዕጠንትና በመወርወሪያ በመጠቀም ድርና ማግ አቀናጅተው ጨርቅ ይሠራሉ፤ ቀጥሎም በመርፌና በጥልፍ ክር ልብሱን ያስጌጣሉ።'
+          },
+          {
+            heading: 'አውዳዊ ፍቺና ጽሕፈት (ቢጋር ማዘጋጀት)',
+            body: 'የአንድን ቃል ትክክለኛ ፍቺ ለማወቅ ቃሉ በዓረፍተ ነገር ወይም በምንባብ ውስጥ የገባበትን አውድ ማየት ያስፈልጋል። እንዲሁም አንቀጽ ወይም ድርሰት ከመጻፋችን በፊት ዋና ዋና ነጥቦችን በቅደም ተከተል የምንዘረዝርበት «ቢጋር» የጽሑፉ ሀሳብ እንዳይዛባ ይረዳል።'
+          },
+          {
+            heading: 'ሰዋስው፦ ዓረፍተ ነገር መመሥረትና ሥርዓተ ነጥብ',
+            body: 'ዓረፍተ ነገር የተሟላ ሀሳብ የሚያስተላልፍ ሲሆን አብዛኛውን ጊዜ ባለቤት (የድርጊት ፈጻሚ ወይም ተናጋሪ/ተወራ) እና ማሰሪያ አንቀጽ ይይዛል። በጽሑፍ መጨረሻ አራት ነጥብ (፡፡)፣ ዝርዝር ሲኖር ነጠላ ሰረዝ (፣) በትክክል መጠቀም ንባብን ግልጽ ያደርጋል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ቢጋር', meaning: 'የጽሑፍን ዋና ዋና ነጥቦች በቅደም ተከተል የሚያሳይ አጭር እቅድ ወይም አስተዋጽኦ።' },
+          { term: 'መወርወሪያ', meaning: 'ሸማኔ ማግን ወደ ግራና ቀኝ ለማሳለፍ የሚጠቀምበት የሽመና መሣሪያ።' },
+          { term: 'አውድ', meaning: 'አንድ ቃል ወይም ሀሳብ በጽሑፍ ወይም በንግግር ውስጥ የሚገኝበት ሁኔታና አካባቢ።' },
+          { term: 'ሥርዓተ ነጥብ', meaning: 'የንግግር እረፍትን፣ ጥያቄን ወይም የዓረፍተ ነገር መቋጫን የሚያመለክቱ ምልክቶች።' }
+        ],
+        grammar: {
+          title: 'የዓረፍተ ነገር መዋቅርና የቃላት አገባብ',
+          explanation: 'በአማርኛ ሰዋስው የተሟላ ዓረፍተ ነገር ሀሳብን አጠቃሎ ይይዛል። ምሳሌ፡- «ሸማኔው በጥጥ ባህላዊ ልብስ አሠራ።» በዚህ ዓረፍተ ነገር «ሸማኔው» ባለቤት ሲሆን «አሠራ» ማሰሪያ አንቀጽ ነው።'
+        },
+        takeaway: 'ቢጋር ማዘጋጀትና ቃላትን በአውድ መረዳት ጥሩ ጸሐፊና አንባቢ ያደርገናል።',
+        flashcards: [
+          { front: '«ቢጋር» ለጸሐፊ ምን ጥቅም ይሰጣል?', back: 'የጽሑፉን መነሻና መድረሻ በቅደም ተከተል በማሳየት የሀሳብ መፋለስ እንዳይኖር ይረዳል።' },
+          { front: 'የሀበሻ ቀሚስ ለማዘጋጀት ከሚረዱ ግብዓቶች ሁለት ጥቀስ።', back: 'ጥጥ እና ጥልፍ ክር (ወይም ማግና ዝሃ)።' },
+          { front: 'የቃል «አውዳዊ ፍቺ» ማለት ምን ማለት ነው?', back: 'ቃሉ በገባበት ዓረፍተ ነገር ወይም ምንባብ ውስጥ የሚሰጠው ትርጉም ነው።' },
+          { front: 'የተሟላ ዓረፍተ ነገር መጨረሻ ምን ምልክት ይደረጋል?', back: 'በአማርኛ አራት ነጥብ (፡፡) ይደረጋል።' }
+        ],
+        quiz: [
+          {
+            question: 'ጽሑፍ ከመጀመራችን በፊት ዋና ዋና ሀሳቦችን በቅደም ተከተል የምንዘረዝርበት ምንድን ነው?',
+            options: ['ቢጋር', 'መወርወሪያ', 'ነጠላ ሰረዝ', 'አደንዛዥ ዕጽ'],
+            correctIndex: 0,
+            explanation: 'ቢጋር የጽሑፉን ፍሬ ሀሳብና ቅደም ተከተል የሚያመላክት የጽሕፈት መሣሪያ ነው።'
+          },
+          {
+            question: 'ከሚከተሉት ውስጥ የሸማኔ ቁሳቁስ የሆነው የትኛው ነው?',
+            options: ['መወርወሪያ', 'ባልዲ', 'መጥረጊያ', 'ካርታ'],
+            correctIndex: 0,
+            explanation: 'መወርወሪያ ሸማኔ በሽመና ወቅት የሚጠቀምበት ባህላዊ መሣሪያ ነው።'
+          },
+          {
+            question: 'በዓረፍተ ነገር ውስጥ ዝርዝር ቃላትን ለመለየት የሚጠቅመው የሥርዓተ ነጥብ ምልክት የትኛው ነው?',
+            options: ['ነጠላ ሰረዝ (፣)', 'አራት ነጥብ (፡፡)', 'ቃለ አጋኖ (!)', 'ጥያቄ ምልክት (؟)'],
+            correctIndex: 0,
+            explanation: 'ነጠላ ሰረዝ (፣) በዝርዝር ውስጥ ያሉ ቃላትን ወይም ሐረጎችን ለመለየት ያገለግላል።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 2 (Pages 16–30) ====================
+      {
+        id: 'ch2-s1',
+        chapter: 2,
+        chapterTitle: 'ዝነኛ አትሌቶች',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፲፮–፳፫',
+        sessionNumber: 3,
+        title: 'የኢትዮጵያ ዝነኛ አትሌቶች እና የድል ታሪካቸው',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'ኢትዮጵያ በዓለም አቀፍ የሩጫ ውድድሮች በርካታ ታዋቂና ዝነኛ አትሌቶችን ያፈራች ሀገር ናት። በምዕራፍ ሁለት የአትሌቶችን ጥረት፣ ዲሲፕሊን፣ የሀገር ፍቅር እና ለትውልድ የሚተዉትን አርአያነት እንማራለን።',
+        notes: [
+          {
+            heading: 'የዝነኛ አትሌቶች ስኬት ምሥጢር',
+            body: 'ዝነኛ አትሌቶች በቀላሉ ስኬት ላይ አልደረሱም። ጠንካራ ልምምድ፣ ጽናት፣ ጤናማ አመጋገብ እና የዕለት ተዕለት ዲሲፕሊን አላቸው። በተለይ በረጅምና በመካከለኛ ርቀት ሩጫ ኢትዮጵያውያን አትሌቶች ዓለምን ያስደመሙ በርካታ ሜዳሊያዎችን አስመዝግበዋል።'
+          },
+          {
+            heading: 'የንባብ ክሂል፦ ከታሪክ መማርና አርአያ ማድረግ',
+            body: 'ስለ ታዋቂ አትሌቶች ስናነብ የድላቸውን ውጤት ብቻ ሳይሆን የደከሙበትን መንገድም እናስተውላለን። አትሌቶች የሀገራችንን ሰንደቅ ዓላማ ከፍ በማድረግ ለወጣቶችና ለሕጻናት «በትጋት ብንሠራ እንችላለን» የሚል መልዕክት ያስተላልፋሉ።'
+          },
+          {
+            heading: 'የንግግር ክሂል፦ ተሞክሮ ማካፈልና ሀሳብ መግለጽ',
+            body: 'ስለምናውቃቸው አትሌቶች ወይም ስለ ስፖርት ጥቅም በግልጽና በተደራጀ ሀሳብ መናገር የንግግር ችሎታችንን ያዳብራል። ስፖርት አካልን ያጠነክራል፣ አእምሮን ያነቃቃል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ዝነኛ', meaning: 'በጥሩ ሥራው ወይም በድሉ በሰፊው የታወቀና የተመሰገነ።' },
+          { term: 'ጽናት', meaning: 'በችግር ወይም በረጅም ልምምድ ሳይንበረከኩ መቆየትና መቀጠል።' },
+          { term: 'አርአያ', meaning: 'በመልካም ተግባርና በስኬት ለሌሎች ምሳሌ ሊሆን የሚችል።' },
+          { term: 'ድል', meaning: 'በውድድር ወይም በጥረት የሚገኝ ስኬትና የበላይነት።' }
+        ],
+        grammar: {
+          title: 'በንባብ ወቅት ግምት መውሰድና መከታተል',
+          explanation: 'ርዕሱንና የመጀመሪያ አንቀጾችን በማንበብ ቀጣዩ ክፍል ስለምን እንደሚያወሳ መገመት (Prediction) ንቁ አንባቢ ያደርጋል። ግምታችንን ከንባቡ ጋር እያነጻጸርን መሄድ ግንዛቤን ያጠናክራል።'
+        },
+        takeaway: 'ትልቅ ግብ ለማሳካት ትጋት፣ ጽናትና መልካም ሥነ ምግባር ቁልፍ ናቸው።',
+        flashcards: [
+          { front: 'አትሌቶች ታላቅ ስኬት እንዲያገኙ የሚረዳቸው ዋና ባህርይ ምንድን ነው?', back: 'ጠንካራ ልምምድ፣ ጽናት፣ ዲሲፕሊን እና የማያቋርጥ ጥረት ነው።' },
+          { front: 'ስፖርት ለሰው ልጅ ምን ጥቅም አለው?', back: 'አካልን ያጠነክራል፣ ጤናን ይጠብቃል፣ አእምሮን ያነቃቃል።' },
+          { front: '«አርአያ» ማለት ምን ማለት ነው?', back: 'በመልካም ሥነ ምግባርና በስኬት ለሌሎች መልካም ምሳሌ የሚሆን ሰው/ተግባር ነው።' },
+          { front: 'በንባብ ሂደት «መገመት» ምን ይጠቅማል?', back: 'ቀጣዩን ሀሳብ በማሰብ ትኩረትን ለመጨመርና የጽሑፉን መልዕክት በቀላሉ ለመረዳት ይረዳል።' }
+        ],
+        quiz: [
+          {
+            question: 'የዝነኛ አትሌቶች ታሪክ ለተማሪዎች ምን ትምህርት ይሰጣል?',
+            options: ['በትጋትና በጽናት መሥራት ስኬት እንደሚያመጣ', 'ያለ ልምምድ ሁሉም እንደሚሳካ', 'ስፖርት አስፈላጊ እንዳልሆነ', 'መማር እንደማያስፈልግ'],
+            correctIndex: 0,
+            explanation: 'የአትሌቶች ታሪክ ጥረት፣ ጽናትና ዲሲፕሊን ለስኬት መሠረት መሆናቸውን ያሳያል።'
+          },
+          {
+            question: 'ከሚከተሉት ውስጥ የ«ጽናት» ፍቺ የሆነው የትኛው ነው?',
+            options: ['በረጅም ጥረት ውስጥ ሳይዝሉ መቀጠል', 'ፈጥኖ ተስፋ መቁረጥ', 'ሥራን መተው', 'መዘናጋት'],
+            correctIndex: 0,
+            explanation: 'ጽናት ማለት በፈተናና በረጅም ልምምድ ሳይንበረከኩ መቆየት ማለት ነው።'
+          },
+          {
+            question: 'ስፖርትን በመለማመድ የምናገኘው ጥቅም የትኛው ነው?',
+            options: ['የአካልና የአእምሮ ጤንነት መጠበቅ', 'የድካም መብዛት', 'የንባብ ችሎታ ማጣት', 'የትምህርት መቋረጥ'],
+            correctIndex: 0,
+            explanation: 'ስፖርት አካላዊ ጤንነትንና የአእምሮ ንቃትን ያጎለብታል።'
+          }
+        ]
+      },
+      {
+        id: 'ch2-s2',
+        chapter: 2,
+        chapterTitle: 'ዝነኛ አትሌቶች',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፳፬–፴',
+        sessionNumber: 4,
+        title: 'ተቃራኒ ቃላት፣ የአንቀጽ አጻጻፍ እና የጊዜ አመልካች ግሦች',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'በዚህ ክፍለ ጊዜ ተቃራኒ ቃላትን መለየት፣ ፍሬ ሐሳብ ያለው አንቀጽ መጻፍ እና ድርጊት የተፈጸመበትን ጊዜ (የሐላፊ፣ የአሁንና የወደፊት ጊዜ አመልካች አገላለጾችን) በትክክል መጠቀም እንለማመዳለን።',
+        notes: [
+          {
+            heading: 'ተቃራኒ ቃላትን መረዳት',
+            body: 'ተቃራኒ ቃላት ተቃራኒ ትርጉም ያላቸው ቃላት ናቸው። ለምሳሌ፡- «ዝነኛ» ከ«ስም አልባ/ያልታወቀ»፣ «ድል» ከ«ሽንፈት»፣ «ጠንካራ» ከ«ደካማ» ይቃረናሉ። ተቃራኒ ቃላትን ማወቅ የቃላት ክምችታችንን ያሰፋል።'
+          },
+          {
+            heading: 'የአንቀጽ አጻጻፍ (መሪ ዓረፍተ ነገርና ማብራሪያ)',
+            body: 'ጥሩ አንቀጽ አንድ ዋና ሀሳብ (መሪ ዓረፍተ ነገር) ይኖረዋል፤ ተከታዮቹ ዓረፍተ ነገሮች ደግሞ ያንን ሀሳብ በምሳሌና በማብራሪያ ያጠናክራሉ።'
+          },
+          {
+            heading: 'ሰዋስው፦ ድርጊትና ጊዜ',
+            body: 'በአማርኛ አንቀጾች ድርጊት መቼ እንደተከናወነ ያመለክታሉ። «ሮጠ/አሸነፈ» ያለፈ ጊዜን፣ «ይሮጣል/ትሰራለች» አሁንን ወይም ዘወትር የሚደረግን፣ «ይወዳደራል/ይደርሳል» ደግሞ የወደፊት ተስፋን ወይም እቅድን ያሳያል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ተቃራኒ ቃል', meaning: 'እርስ በርስ የሚቃረን ትርጉም ያለው ቃል።' },
+          { term: 'መሪ ዓረፍተ ነገር', meaning: 'የአንቀጹን ዋና ፍሬ ሐሳብ የሚይዝ ዓረፍተ ነገር።' },
+          { term: 'ሐላፊ ጊዜ', meaning: 'ከዚህ በፊት የተፈጸመን ድርጊት የሚያመለክት ጊዜ።' },
+          { term: 'ስኬት', meaning: 'በጥረትና በልፋት የሚገኝ የተፈለገ ውጤት።' }
+        ],
+        grammar: {
+          title: 'የጊዜ አመልካች ግሦች በዓረፍተ ነገር ውስጥ',
+          explanation: 'የጊዜ አመልካች ግሦችን በትክክል መምረጥ የንግግራችንንና የጽሑፋችንን ጊዜ ግልጽ ያደርጋል። ምሳሌ፡- «ትናንት አሸነፈች፤ ዛሬ ትለማመዳለች፤ ነገም ትወዳደራለች።»'
+        },
+        takeaway: 'የተሟላ አንቀጽ ሲኖረው ዋና ሀሳብ፣ ማብራሪያና ትክክለኛ የጊዜ አገላለጽ ይኖረዋል።',
+        flashcards: [
+          { front: '«ድል» የሚለው ቃል ተቃራኒ ምንድን ነው?', back: '«ሽንፈት» ነው።' },
+          { front: 'የአንቀጽ «መሪ ዓረፍተ ነገር» ምንድን ነው?', back: 'የአንቀጹን ዋና ፍሬ ሐሳብ የሚገልጽ መሠረታዊ ዓረፍተ ነገር ነው።' },
+          { front: '«አሸነፈ» የሚለው ግሥ የትኛውን ጊዜ ያመለክታል?', back: 'ድርጊቱ ከዚህ በፊት መፈጸሙን (ሐላፊ ጊዜን) ያመለክታል።' },
+          { front: 'አንድ ጥሩ አንቀጽ ስንት ዋና ፍሬ ሐሳብ ይይዛል?', back: 'በዋነኝነት አንድ ማዕከላዊ ፍሬ ሐሳብ ይይዛል።' }
+        ],
+        quiz: [
+          {
+            question: '«ጠንካራ» ከሚለው ቃል ጋር ተቃራኒ የሆነው የትኛው ነው?',
+            options: ['ደካማ', 'ብርቱ', 'ጎበዝ', 'ትጉህ'],
+            correctIndex: 0,
+            explanation: '«ጠንካራ» ተቃራኒው «ደካማ» ነው።'
+          },
+          {
+            question: 'በአንድ አንቀጽ ውስጥ ያሉ ዓረፍተ ነገሮች ምን ማድረግ አለባቸው?',
+            options: ['የአንቀጹን ዋና ሀሳብ ማብራራትና መደገፍ', 'ከርዕሱ ጋር የማይገናኝ ሀሳብ መጻፍ', 'ያለ ምንም ትርጉም መደጋገም', 'መቋረጥ'],
+            correctIndex: 0,
+            explanation: 'የአንቀጽ ዓረፍተ ነገሮች ሁሉ መሪ ሀሳቡን በማብራራት አንድነት ሊኖራቸው ይገባል።'
+          },
+          {
+            question: '«ነገ ወደ ስታዲዮም እንሄዳለን» የሚለው ዓረፍተ ነገር የትኛውን ጊዜ ያሳያል?',
+            options: ['የወደፊት እቅድ/ጊዜ', 'ያለፈ ጊዜ', 'የትዕዛዝ ስሜት', 'የጥያቄ ዓረፍተ ነገር'],
+            correctIndex: 0,
+            explanation: '«ነገ» እና «እንሄዳለን» ድርጊቱ ወደፊት እንደሚከናወን ያመለክታሉ።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 3 (Pages 31–44) ====================
+      {
+        id: 'ch3-s1',
+        chapter: 3,
+        chapterTitle: 'ቃላዊ ግጥሞች',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፴፩–፴፰',
+        sessionNumber: 5,
+        title: 'የቃላዊ ግጥሞች ውበት፣ ምት እና ማኅበራዊ ፋይዳ',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'ቃላዊ ግጥሞች በጽሑፍ ከመሰፈራቸው በፊት በአፍ በቃል ተጠንተው የሚነገሩ፣ ዜማ፣ ምትና ጥልቅ ምክር የያዙ የቃል ኪነጥበብ ቅርሶች ናቸው። በምዕራፍ ሦስት ቃላዊ ግጥሞችን ማዳመጥ፣ ማንበብና ፍቺያቸውን መረዳት እንማራለን።',
+        notes: [
+          {
+            heading: 'ቃላዊ ግጥም ምንድን ነው?',
+            body: 'ቃላዊ ግጥም በማኅበረሰብ ውስጥ በአፍ የሚተላለፍ ስነቃላዊ ሀብት ነው። በሥራ ላይ (እንደ ማጨድ፣ መውቃት፣ መፍተል)፣ በበዓል፣ በለቅሶ ወይም በምክር ጊዜ ይባላል። ግጥሞች በጥቂት ቃላት ብዙ ምክርና ስሜት የማስተላለፍ ልዩ ኃይል አላቸው።'
+          },
+          {
+            heading: 'የንባብና የማዳመጥ ትኩረት፦ ምስጢርና መልዕክት',
+            body: 'ቃላዊ ግጥም ስናነብ ወይም ስናዳምጥ የቃላቱን ቀጥተኛ ትርጉም ብቻ ሳይሆን የተሸከሙትን ምሳሌያዊ ወይም ውስጣዊ መልዕክት መፈለግ አለብን። ዜማውንና አነባበቡን በመጠበቅ ማንበብ ግጥሙን ሕያው ያደርገዋል።'
+          },
+          {
+            heading: 'ቃላዊ ግጥምን በንግግር ማቅረብ',
+            body: 'ቃላዊ ግጥምን በራስ መተማመን፣ በተገቢ ድምጽ ቃናና በአክብሮት ማቅረብ የንግግር ብቃትንና የባህል ኩራትን ያሳድጋል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ቃላዊ ግጥም', meaning: 'በአፍ የሚቀርብና ከትውልድ ወደ ትውልድ በንግግር የሚተላለፍ ግጥም።' },
+          { term: 'ምት', meaning: 'በግጥም ወይም በዜማ ውስጥ ያለ የተመጣጠነ እንቅስቃሴና የድምጽ ቅצב።' },
+          { term: 'ስነቃል', meaning: 'በቃል የሚተላለፉ ግጥሞች፣ ተረቶች፣ ምሳሌያዊ ንግግሮችና ዘፈኖች።' },
+          { term: 'ውስጣዊ መልዕክት', meaning: 'ከቃላቱ ጀርባ ተደብቆ የሚገኝ ጥልቅ ሀሳብ ወይም ምክር።' }
+        ],
+        grammar: {
+          title: 'የግጥም ስንኝና ሀሳብ ማዋሃድ',
+          explanation: 'ግጥም በስንኝ ይከፈላል። የአንድን ስንኝ ሀሳብ ከቀጣዩ ስንኝ ጋር በማያያዝ ሙሉ መልዕክቱን መረዳት ይቻላል።'
+        },
+        takeaway: 'ቃላዊ ግጥሞች የአባቶቻችንና የእናቶቻችን ጥበብና ምክር ማኅደር ናቸው።',
+        flashcards: [
+          { front: '«ቃላዊ ግጥም» እንዴት ይተላለፋል?', back: 'በዋነኝነት በንግግርና በአፍ ከትውልድ ወደ ትውልድ ይተላለፋል።' },
+          { front: 'ቃላዊ ግጥሞች በምን ጊዜ ይባላሉ?', back: 'በሥራ ወቅት፣ በበዓላት፣ በምክርና በተለያዩ ማኅበራዊ ክንውኖች ይባላሉ።' },
+          { front: 'ግጥም ስናነብ ምንን ማስተዋል አለብን?', back: 'የቃላቱን ፍቺ፣ ዜማውን፣ ምቱንና ውስጣዊ መልዕክቱን ማስተዋል አለብን።' },
+          { front: '«ስነቃል» ምንን ያጠቃልላል?', back: 'ቃላዊ ግጥምን፣ ተረትን፣ ምሳሌያዊ አነጋገርንና ባህላዊ ዘፈንን ያጠቃልላል።' }
+        ],
+        quiz: [
+          {
+            question: 'ቃላዊ ግጥም ከሌሎች ጽሑፎች በምን ይለያል?',
+            options: ['በአፍ በቃል የሚነገርና በትውፊት የሚተላለፍ መሆኑ', 'ሁልጊዜ በመጽሐፍ ብቻ መገኘቱ', 'ምንም መልዕክት አለመያዙ', 'ለሕጻናት ብቻ መሆኑ'],
+            correctIndex: 0,
+            explanation: 'ቃላዊ ግጥም በቃል የሚነገርና የማኅበረሰብን ጥበብና ሀሳብ የሚያስተላልፍ የስነቃል ቅርጽ ነው።'
+          },
+          {
+            question: 'ቃላዊ ግጥምን በጥልቀት ለመረዳት ምን ማድረግ ይገባል?',
+            options: ['ውስጣዊ መልዕክቱንና ምሳሌነቱን መመርመር', 'በፍጥነት አልፎ መሄድ', 'ቃላቱን ብቻ መቁጠር', 'መዘንጋት'],
+            correctIndex: 0,
+            explanation: 'ግጥሞች ብዙውን ጊዜ በጥቂት ቃላት ጥልቅ ምክርና ምሳሌያዊ ትርጉም ይይዛሉ።'
+          },
+          {
+            question: 'በሥራ ላይ የሚባሉ ቃላዊ ግጥሞች ምን ይጠቅማሉ?',
+            options: ['ድካምን ያስረሳሉ፤ ሥራን ያቀላጥፋሉ', 'ሥራን ያስቆማሉ', 'ሰዎችን ያጣላሉ', 'ምንም ጥቅም የላቸውም'],
+            correctIndex: 0,
+            explanation: 'የሥራ ግጥሞች ህብረትንና የሥራ ተነሳሽነትን ያነቃቃሉ።'
+          }
+        ]
+      },
+      {
+        id: 'ch3-s2',
+        chapter: 3,
+        chapterTitle: 'ቃላዊ ግጥሞች',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፴፱–፵፬',
+        sessionNumber: 6,
+        title: 'የቃላት ፍቺ፣ አጭር ግጥም/አንቀጽ መጻፍ እና የባለቤትና ማሰሪያ ግንኙነት',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'በዚህ ክፍል የግጥም ቃላትን ፍቺ ማብራራት፣ ሀሳብን በስርዓት መጻፍ እና በዓረፍተ ነገር ውስጥ ባለቤት ከማሰሪያ አንቀጽ ጋር በጾታና በቁጥር መስማማት እንዳለበት እንማራለን።',
+        notes: [
+          {
+            heading: 'የቃላት ፍቺና ምሳሌያዊ አጠቃቀም',
+            body: 'በቃላዊ ግጥም ውስጥ ያሉ ቃላት በቀላሉ ላይገቡ ይችላሉ። ከአውድና ከመዝገበ ቃላት በመረዳት ትክክለኛ ፍቺያቸውን መጻፍ የንባብ ጥራትን ያሳድጋል።'
+          },
+          {
+            heading: 'ጽሕፈት፦ ሀሳብን በቅደም ተከተል ማስፈር',
+            body: 'ስለ አንድ ባህላዊ ወይም ማኅበራዊ ጉዳይ ስንጽፍ ሀሳባችንን ከቀላል ወደ ውስብስብ ወይም ከመነሻ ወደ መድረሻ በቅደም ተከተል ማደራጀት አለብን።'
+          },
+          {
+            heading: 'ሰዋስው፦ ስምምነት (Concord)',
+            body: 'ባለቤት ተባዕታይ ከሆነ ማሰሪያውም ተባዕታይ (ለምሳሌ፡- «ወንድሙ መጣ»)، አንስታይ ከሆነ ደግሞ አንስታይ (ለምሳሌ፡- «እህቱ መጣች»)، ብዙ ከሆኑ ደግሞ ብዙ (ለምሳሌ፡- «ተማሪዎቹ መጡ») ይሆናል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ስምምነት', meaning: 'በዓረፍተ ነገር ውስጥ ባለቤትና ግሥ በጾታ፣ በቁጥርና በመደብ መጣጣም።' },
+          { term: 'ቅደም ተከተል', meaning: 'ሀሳቦችን ወይም ክንውኖችን በተገቢው ሥርዓት ማስቀመጥ።' },
+          { term: 'ባለቤት', meaning: 'በዓረፍተ ነገር ውስጥ ድርጊቱን የሚፈጽም ወይም የሚነገርለት አካል።' },
+          { term: 'ማሰሪያ አንቀጽ', meaning: 'የዓረፍተ ነገሩን ሀሳብ ቋጭቶ የሚያሰር ግሥ።' }
+        ],
+        grammar: {
+          title: 'የጾታና የቁጥር ስምምነት (Subject-Verb Agreement)',
+          explanation: '«አስተማሪዋ አስተማረች።» (ነጠላ አንስታይ) vs «አስተማሪዎቹ አስተማሩ።» (ብዙ)። ስምምነትን መጠበቅ ንግግርንና ጽሑፍን ሰዋስዋዊ ትክክለኛ ያደርጋል።'
+        },
+        takeaway: 'ትክክለኛ ሰዋስውና ግልጽ ጽሕፈት መልዕክታችንን ያለምንም እንከን ያስተላልፋሉ።',
+        flashcards: [
+          { front: '«እህቴ ትምህርት ቤት ሄደች» በምን ይስማማል?', back: 'ባለቤቱ (እህቴ) ነጠላ አንስታይ በመሆኑ ግሡም (ሄደች) ነጠላ አንስታይ ሆኖ ተስማምቷል።' },
+          { front: '«ተማሪዎቹ ደብተራቸውን ያዙ» የቁጥር ስምምነቱ እንዴት ነው?', back: 'ባለቤቱ ብዙ (ተማሪዎቹ) በመሆኑ ግሡም (ያዙ) ብዙ ሆኖ ተስማምቷል።' },
+          { front: 'በጽሕፈት ውስጥ «ቅደም ተከተል» ምን ይረዳል?', back: 'የአንባቢን ሀሳብ ሳያደናግር መልዕክቱን በግልጽ ለማስረጽ ይረዳል።' },
+          { front: 'የማያውቁትን የግጥም ቃል ፍቺ እንዴት እናገኛለን?', back: 'ከአውዱ በመገመት፣ በመወያየት ወይም በመዝገበ ቃላት በመፈለግ እናገኛለን።' }
+        ],
+        quiz: [
+          {
+            question: 'ከሚከተሉት ውስጥ የጾታ ስምምነትን የጠበቀው ዓረፍተ ነገር የትኛው ነው?',
+            options: ['አያቴ ታሪክ ነገረችን።', 'አያቴ ታሪክ ነገረች። (ለወንድ አያት)', 'እናቴ ታሪክ ነገረ።', 'ልጃገረዷ ሄደ።'],
+            correctIndex: 0,
+            explanation: '«አያቴ» (ወንድ/ነጠላ) ከ«ነገረችን» (ለእኛ/ለእኔ የነገረ) ጋር በትክክል ይስማማል።'
+          },
+          {
+            question: 'ባለቤቱ ብዙ ቁጥር ሲሆን ማሰሪያ ግሡ ምን መሆን አለበት?',
+            options: ['ብዙ ቁጥርን የሚያሳይ መሆን አለበት', 'ሁልጊዜ ነጠላ መሆን አለበት', 'መቅረት አለበት', 'ስም መሆን አለበት'],
+            correctIndex: 0,
+            explanation: 'በአማርኛ ሰዋስው ባለቤትና ማሰሪያ ግሥ በቁጥር መስማማት አለባቸው።'
+          },
+          {
+            question: 'በአንድ ጽሑፍ ውስጥ ሀሳቦችን በቅደም ተከተል ማስፈር ምን ጥቅም አለው?',
+            options: ['ግልጽነትንና ተነባቢነትን ይጨምራል', 'ጽሑፉን ያወሳስባል', 'ፍሬ ሐሳብ ያጠፋል', 'ምንም ጥቅም የለውም'],
+            correctIndex: 0,
+            explanation: 'የተደራጀ ቅደም ተከተል ሀሳብን በቀላሉ ለመከታተል ያግዛል።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 4 (Pages 45–60) ====================
+      {
+        id: 'ch4-s1',
+        chapter: 4,
+        chapterTitle: 'ዘመናዊ ግብርና',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፵፭–፶፪',
+        sessionNumber: 7,
+        title: 'ዘመናዊ ግብርና እና የምርት መጨመር ዘዴዎች',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'ግብርና ለምግብ ዋስትናና ለኢኮኖሚ እድገት መሠረት ነው። በምዕራፍ አራት የዘመናዊ ግብርና ጥቅሞችን፣ የተሻሻሉ የአስተራረስ ዘዴዎችን እና የአካባቢ ጥበቃን በማዳመጥና በማንበብ እንረዳለን።',
+        notes: [
+          {
+            heading: 'ባህላዊ አስተራረስን ወደ ዘመናዊ ግብርና ማሸጋገር',
+            body: 'ዘመናዊ ግብርና ምርታማነትን ለማሳደግ የተሻሻሉ ዘሮችን፣ ተገቢ ማዳበሪያን፣ የአፈር ጥበቃን፣ የመስኖ ዘዴዎችን እና ተስማሚ መሣሪያዎችን መጠቀምን ያካትታል። ይህም በተመሳሳይ መሬት የተሻለ ምርት ለማግኘት ያስችላል።'
+          },
+          {
+            heading: 'የአፈርና የተፈጥሮ ሀብት ጥበቃ ከግብርና ጋር',
+            body: 'እርከን መሥራት፣ ዛፍ መትከል እና አፈር እንዳይሸረሸር መጠበቅ ለዘላቂ ግብርና ወሳኝ ናቸው። ለም አፈር ሲጠበቅ ምርት ይጨምራል፤ አካባቢም ለምለም ይሆናል።'
+          },
+          {
+            heading: 'በንግግር ሀሳብን ማስረዳት',
+            body: 'ስለ ግብርና ወይም ስለ አካባቢ ጥበቃ በቡድን ስንወያይ የሌሎችን ሀሳብ በማክበርና የራሳችንን ምክንያት በማስረጃ በማቅረብ መወያየት አስፈላጊ ነው።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ምርታማነት', meaning: 'ከተሰጠ ሀብት ወይም መሬት የሚገኝ የምርት መጠንና ጥራት።' },
+          { term: 'መስኖ', meaning: 'ሰብሎችን በተፈጥሮ ዝናብ ሳይወሰኑ በውኃ ማጠጣት።' },
+          { term: 'እርከን', meaning: 'የአፈር መሸርሸርን ለመከላከል በተዳፋት መሬት የሚሠራ የጥበቃ መዋቅር።' },
+          { term: 'ዘላቂ', meaning: 'ለረጅም ጊዜ የሚቀጥልና የማይቋረጥ።' }
+        ],
+        grammar: {
+          title: 'የምክንያትና ውጤት ግንኙነት በንባብ',
+          explanation: 'በንባብ ወቅት «በመሆኑም፣ ስለዚህ፣ ምክንያቱም» የሚሉ ቃላት አንድ ድርጊት ለምን እንደተከሰተና ምን ውጤት እንዳስከተለ ለመለየት ይረዳሉ።'
+        },
+        takeaway: 'ዘመናዊ እውቀትና የተፈጥሮ ጥበቃ ሲጣመሩ የምግብ ዋስትና ይረጋገጣል።',
+        flashcards: [
+          { front: 'የዘመናዊ ግብርና ዋና ዓላማ ምንድን ነው?', back: 'ምርትና ምርታማነትን በማሳደግ የምግብ ፍላጎትንና እድገትን ማረጋገጥ ነው።' },
+          { front: '«መስኖ» ምን ጥቅም ይሰጣል?', back: 'በዝናብ እጥረት ወይም በደረቅ ወቅት ሰብሎችን በውኃ በማጠጣት ምርት እንዲገኝ ያደርጋል።' },
+          { front: 'እርከን መሥራት ለምን ይጠቅማል?', back: 'የአፈር መሸርሸርን ይከላከላል፤ ውኃ በመሬት ውስጥ እንዲሰርግ ይረዳል።' },
+          { front: 'የምክንያትና ውጤት ግንኙነትን የሚያሳዩ ሁለት ቃላት ጥቀስ።', back: '«ምክንያቱም» እና «ስለዚህ» (ወይም «በመሆኑም»)።' }
+        ],
+        quiz: [
+          {
+            question: 'የአፈር መሸርሸርን ለመከላከል ከሚረዱ የግብርና ጥበቃ ዘዴዎች አንዱ የትኛው ነው?',
+            options: ['እርከን መሥራትና ዛፍ መትከል', 'ደን መጨፍጨፍ', 'መሬትን ባዶ መተው', 'ቆሻሻ በእርሻ ላይ መጣል'],
+            correctIndex: 0,
+            explanation: 'እርከንና እጽዋት አፈር በጎርፍና በነፋስ እንዳይወሰድ ይከላከላሉ።'
+          },
+          {
+            question: 'በዝናብ እጥረት ጊዜ ሰብል ለማምረት የሚረዳው ዘዴ የትኛው ነው?',
+            options: ['መስኖ', 'እረፍት', 'ማጨድ', 'መፈተል'],
+            correctIndex: 0,
+            explanation: 'መስኖ ውኃን በማቅረብ በዓመት ውስጥ በተደጋጋሚ ለማምረት ያስችላል።'
+          },
+          {
+            question: '«የተሻሻለ ዘር ስለተጠቀሙ ምርታቸው ጨመረ» ውስጥ ምክንያቱ የትኛው ነው?',
+            options: ['የተሻሻለ ዘር መጠቀም', 'ምርት መጨመር', 'ዝናብ መዝነብ', 'መንገድ መሠራት'],
+            correctIndex: 0,
+            explanation: 'ምርት እንዲጨምር ያደረገው ምክንያት የተሻሻለ ዘር መጠቀም ነው።'
+          }
+        ]
+      },
+      {
+        id: 'ch4-s2',
+        chapter: 4,
+        chapterTitle: 'ዘመናዊ ግብርና',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፶፫–፷',
+        sessionNumber: 8,
+        title: 'የግብርና ቃላት፣ ገላጭ አንቀጽ እና አያያዥ ቃላት',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'ከግብርና ጋር የተያያዙ ቃላትን በትክክል መጠቀም፣ አንድን ነገር ወይም ሂደት በግልጽ መግለጽ እና ሀሳቦችን በአያያዥ ቃላት ማያያዝ በዚህ ክፍል ይጠናል።',
+        notes: [
+          {
+            heading: 'የግብርና ቃላትና ፍቺያቸው',
+            body: 'ሰብል፣ ማዳበሪያ፣ ዘር፣ አረም፣ አጨዳ፣ መስኖ እና እርከን ከግብርና ጋር በቀጥታ የሚዛመዱ ቃላት ናቸው። እነዚህን ቃላት በትክክል መረዳት የሳይንስና የግብርና ምንባቦችን በቀላሉ ለመረዳት ያግዛል።'
+          },
+          {
+            heading: 'ገላጭ ጽሕፈት (Descriptive Writing)',
+            body: 'ገላጭ ጽሑፍ አንድን ነገር፣ ቦታ ወይም ሂደት በግልጽ ባህሪያቱ አንባቢው በአእምሮው እንዲስለው አድርጎ ይገልጻል። ለምሳሌ፦ አረንጓዴ የሰብል ማሳ ወይም የመስኖ ቦይ አሠራር።'
+          },
+          {
+            heading: 'ሰዋስው፦ አያያዥ ቃላት (Conjunctions)',
+            body: '«እና፣ ግን፣ ወይም፣ ስለዚህ፣ ነገር ግን» የመሳሰሉ ቃላት ቃላትን ወይም ዓረፍተ ነገሮችን ያያይዛሉ። «ግን» እና «ነገር ግን» ልዩነትን ወይም ተቃርኖን ለማሳየት ያገለግላሉ።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ሰብል', meaning: 'በእርሻ የሚዘራና የሚመረት የእህል፣ የአትክልት ወይም የፍራፍሬ ተክል።' },
+          { term: 'አያያዥ ቃል', meaning: 'ቃላትን፣ ሐረጎችን ወይም ዓረፍተ ነገሮችን የሚያገናኝ ቃል።' },
+          { term: 'ገላጭ አንቀጽ', meaning: 'የአንድን ነገር ሁኔታና ባህሪ በዝርዝር የሚያብራራ አንቀጽ።' },
+          { term: 'ማዳበሪያ', meaning: 'የአፈርን ለምነትና የሰብልን እድገት ለመጨመር የሚጨመር ግብዓት።' }
+        ],
+        grammar: {
+          title: 'የ«እና» እና «ግን» ትክክለኛ አጠቃቀም',
+          explanation: 'ተጨማሪ ነገርን ለመደመር «እና» እንጠቀማለን (ለምሳሌ፡- «በቆሎና ስንዴ ዘራ»):: ተቃርኖ ወይም ልዩነት ለማሳየት ደግሞ «ግን» እንጠቀማለን (ለምሳሌ፡- «ዝናቡ አነሰ፤ ግን በመስኖ አለማ»)::'
+        },
+        takeaway: 'ትክክለኛ አያያዥ ቃላት ንግግራችንንና ጽሑፋችንን የተሳሰረ ያደርጋሉ።',
+        flashcards: [
+          { front: '«ግን» የሚለው አያያዥ ቃል ምን ለማሳየት ይጠቅማል?', back: 'በሁለት ሀሳቦች መካከል ያለ ልዩነትን ወይም ተቃርኖን ለማሳየት ይጠቅማል።' },
+          { front: '«እና» ምን ጊዜ እንጠቀማለን?', back: 'ተመሳሳይ ወይም ተጨማሪ ቃላትንና ሀሳቦችን ለማያያዝ እንጠቀማለን።' },
+          { front: '«ገላጭ አንቀጽ» ዋና ተግባር ምንድን ነው?', back: 'የአንድን ነገር ገጽታ፣ ባህሪና ሁኔታ በግልጽ ማሳየት ነው።' },
+          { front: '«ሰብል» ማለት ምን ማለት ነው?', back: 'በእርሻ መሬት የሚለማና የሚሰበሰብ የእርሻ ውጤት ነው።' }
+        ],
+        quiz: [
+          {
+            question: '«ብዙ ደከመ፤ ___ ውጤቱን አላየም» በሚለው ባዶ ቦታ የሚገባው ቃል የትኛው ነው?',
+            options: ['ግን', 'እና', 'ወይም', 'ከዚያ'],
+            correctIndex: 0,
+            explanation: 'ድካምና ውጤት አለማግኘት ተቃርኖ ስለሆነ «ግን» ተገቢ ነው።'
+          },
+          {
+            question: '«ጤፍ፣ ስንዴ እና ገብስ» በሚለው ውስጥ «እና» ምን ሠራ?',
+            options: ['የመጨረሻውን ዝርዝር አያያዘ', 'ተቃርኖ አመጣ', 'ጥያቄ ጠየቀ', 'ነጠላ ሰረዝን አጠፋ'],
+            correctIndex: 0,
+            explanation: '«እና» በዝርዝር ውስጥ ያሉ ቃላትን ለማያያዝ ያገለግላል።'
+          },
+          {
+            question: 'አንድን ቦታ ወይም ሰብል በዝርዝር ባህሪያቱ የሚገልጽ ጽሑፍ ምን ይባላል?',
+            options: ['ገላጭ ጽሑፍ', 'የሂሳብ ቀመር', 'የባንክ ደረሰኝ', 'የመንገድ ህግ'],
+            correctIndex: 0,
+            explanation: 'ገላጭ ጽሑፍ የነገሮችን ሁኔታና ባህሪ በግልጽ ያቀርባል።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 5 (Pages 61–75) ====================
+      {
+        id: 'ch5-s1',
+        chapter: 5,
+        chapterTitle: 'ቱሪዝም',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፷፩–፷፰',
+        sessionNumber: 9,
+        title: 'የቱሪዝም ጽንሰ ሀሳብ እና የኢትዮጵያ የመስህብ ሀብቶች',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'ቱሪዝም ሰዎች ለመዝናናት፣ ለጉብኝት፣ ለባህል ልውውጥ ወይም ለእውቀት ከሚኖሩበት አካባቢ ወደ ሌላ ቦታ የሚያደርጉት እንቅስቃሴ ነው። በምዕራፍ አምስት የቱሪዝም ጥቅሞችንና መስህቦችን በማዳመጥና በማንበብ እንማራለን።',
+        notes: [
+          {
+            heading: 'ቱሪዝም ምንድን ነው? (ሀገር ውስጥና ዓለም አቀፍ)',
+            body: 'ቱሪዝም በሀገር ውስጥ ከአንድ ክልል/ከተማ ወደ ሌላ መጓዝን (የሀገር ውስጥ ቱሪዝም) እንዲሁም ከውጭ ሀገር የሚመጡ ጎብኚዎችን (ዓለም አቀፍ ቱሪዝም) ያጠቃልላል። ኢትዮጵያ በተፈጥሮ፣ በታሪክና በባህል መስህቦች የበለጸገች ናት።'
+          },
+          {
+            heading: 'የቱሪዝም ኢኮኖሚያዊና ማኅበራዊ ጥቅሞች',
+            body: 'ቱሪዝም የሥራ እድል ይፈጥራል፣ የባህል ልውውጥን ያበረታታል፣ የአካባቢ ነዋሪዎችን ተጠቃሚ ያደርጋል እንዲሁም የመሠረተ ልማት እድገትን ያግዛል።'
+          },
+          {
+            heading: 'መስህቦችን መንከባከብና ማስተዋወቅ',
+            body: 'የታሪክ ቅርሶችን፣ ደኖችን፣ ሐይቆችንና ባህላዊ እሴቶችን ሳንበክልና ሳናበላሽ መጠበቅ ለቀጣይ ትውልድ የምናስተላልፈው ታላቅ ስጦታ ነው።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ቱሪዝም', meaning: 'ለጉብኝት፣ ለመዝናናት ወይም ለልዩ ዓላማ የመጓዝና የመጎብኘት እንቅስቃሴ።' },
+          { term: 'መስህብ', meaning: 'ሰዎችን የሚያስደንቅና እንዲጎበኙ የሚስብ የተፈጥሮ፣ የታሪክ ወይም የባህል ሀብት።' },
+          { term: 'ቅርስ', meaning: 'ከቀደሙት ትውልዶች የተላለፈ ታሪካዊ፣ ባህላዊ ወይም የተፈጥሮ ሀብት።' },
+          { term: 'እንግዳ ተቀባይነት', meaning: 'ጎብኚዎችንና እንግዶችን በክብርና በደስታ የማስተናገድ ባህል።' }
+        ],
+        grammar: {
+          title: 'የዋና ሀሳብና ዝርዝር ነጥቦች ልዩነት',
+          explanation: 'አንድ ምንባብ ስናነብ «ቱሪዝም ለሀገር እድገት ጠቃሚ ነው» የሚለው ዋና ሀሳብ ሲሆን «የሥራ እድል ይፈጥራል፣ ባህልን ያስተዋውቃል» የሚሉት ደግሞ ዝርዝር ነጥቦች ናቸው።'
+        },
+        takeaway: 'የሀገራችንን መስህቦች ማወቅና መንከባከብ የሁላችንም የጋራ ኃላፊነት ነው።',
+        flashcards: [
+          { front: '«ቱሪዝም» ማለት ምን ማለት ነው?', back: 'ሰዎች ለመዝናናት፣ ለመጎብኘት ወይም ለባህል/ለእውቀት የሚያደርጉት ጉዞና እንቅስቃሴ ነው።' },
+          { front: 'የቱሪዝም አንድ ዋና ጥቅም ጥቀስ።', back: 'የሥራ እድል ይፈጥራል / ባህልና ታሪክን ያስተዋውቃል / ገቢ ያስገኛል።' },
+          { front: 'የመስህብ ሀብቶች ዓይነቶች ምን ምን ናቸው?', back: 'ተፈጥሯዊ፣ ታሪካዊና ባህላዊ መስህቦች ናቸው።' },
+          { front: 'ጎብኚዎችን በክብር ማስተናገድ ምን ይባላል?', back: 'መልካም እንግዳ ተቀባይነት ይባላል።' }
+        ],
+        quiz: [
+          {
+            question: 'ከሚከተሉት ውስጥ የቱሪዝም ውጤት የሆነው የትኛው ነው?',
+            options: ['የባህል ልውውጥና የሥራ እድል መፈጠር', 'የቅርሶች መውደም', 'የደን መጥፋት', 'የመንገድ መዘጋት'],
+            correctIndex: 0,
+            explanation: 'ቱሪዝም የኢኮኖሚ እንቅስቃሴን፣ የሥራ እድልንና የባህል መተዋወቅን ያሳድጋል።'
+          },
+          {
+            question: 'መስህቦቻችን ለረጅም ጊዜ እንዲቆዩ ምን ማድረግ አለብን?',
+            options: ['መንከባከብ፣ ማጽዳትና መጠበቅ', 'ቆሻሻ መጣል', 'መጉዳት', 'ቸል ማለት'],
+            correctIndex: 0,
+            explanation: 'ቅርሶችንና የተፈጥሮ ሀብቶችን መንከባከብ ለትውልድ እንዲተላለፉ ያደርጋል።'
+          },
+          {
+            question: 'የሀገር ውስጥ ቱሪዝም ማለት ምን ማለት ነው?',
+            options: ['የሀገሪቱ ነዋሪዎች በሀገራቸው ውስጥ ያሉ ቦታዎችን መጎብኘት', 'በአውሮፕላን ወደ ጨረቃ መሄድ', 'ቤት ውስጥ መቀመጥ', 'ትምህርት መተው'],
+            correctIndex: 0,
+            explanation: 'የሀገር ውስጥ ቱሪዝም ዜጎች በገዛ ሀገራቸው ያሉ መስህቦችን የሚጎበኙበት ሂደት ነው።'
+          }
+        ]
+      },
+      {
+        id: 'ch5-s2',
+        chapter: 5,
+        chapterTitle: 'ቱሪዝም',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፷፱–፸፭',
+        sessionNumber: 10,
+        title: 'የጉዞና የቱሪዝም ቃላት፣ የግብዣ/የመረጃ ጽሑፍ እና የነባር/የተሳቢ ስሞች',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'ከቱሪዝም ጋር የተያያዙ ቃላትን ፍቺ መረዳት፣ ስለ አንድ መስህብ አጭር መረጃ/ጥሪ መጻፍ እና በዓረፍተ ነገር ውስጥ የድርጊት ተቀባይን (ተሳቢን) እና የስም ዓይነቶችን መለየት በዚህ ክፍል ይካተታል።',
+        notes: [
+          {
+            heading: 'የቱሪዝም ቃላትና አጠቃቀማቸው',
+            body: 'ጎብኚ፣ ቅርስ፣ መስህብ፣ ባህላዊ፣ ተፈጥሯዊ፣ ስንብትና መስተንግዶ በቱሪዝም ርዕስ ውስጥ በስፋት የሚያጋጥሙ ቃላት ናቸው።'
+          },
+          {
+            heading: 'ስለ መስህብ አጭር መረጃ መጻፍ',
+            body: 'አንድን መስህብ ስናስተዋውቅ መስህቡ የት እንደሚገኝ፣ ምን እንደሚያስደንቅ እና ለምን መጎብኘት እንደሚገባ በግልጽና በሳቢ ቋንቋ መጻፍ ተገቢ ነው።'
+          },
+          {
+            heading: 'ሰዋስው፦ ባለቤትና ተሳቢ',
+            body: 'በዓረፍተ ነገር ውስጥ ድርጊቱን የሚፈጽም አካል «ባለቤት» ሲሆን ድርጊቱ የሚያርፍበት ወይም የሚደረግበት ነገር ደግሞ «ተሳቢ» ይባላል። ለምሳሌ፡- «ጎብኚው ቅርሱን አየ።» («ጎብኚው» = ባለቤት፣ «ቅርሱን» = ተሳቢ)።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ተሳቢ', meaning: 'የግሡ ድርጊት የሚያርፍበት ወይም የሚፈጸምበት የዓረፍተ ነገር ክፍል።' },
+          { term: 'ጎብኚ', meaning: 'ቦታዎችን፣ ቅርሶችን ወይም ክንውኖችን ለማየት የሚመጣ ሰው።' },
+          { term: 'መስተንግዶ', meaning: 'እንግዶችን የማስተናገድና የመንከባከብ አገልግሎት/ባህል።' },
+          { term: 'ቅርስ ጥበቃ', meaning: 'ታሪካዊና ባህላዊ ሀብቶች እንዳይበላሹ የመጠበቅ ተግባር።' }
+        ],
+        grammar: {
+          title: 'ተሳቢን መለየት («ምንን? ማንን?»)',
+          explanation: 'በዓረፍተ ነገር ውስጥ ድርጊቱን ካገኘን በኋላ «ምንን?» ወይም «ማንን?» ብለን ስንጠይቅ የምናገኘው መልስ ተሳቢን ያሳያል። ምሳሌ፡- «ተማሪው መጽሐፍ አነበበ።» (ምን አነበበ? -> መጽሐፍ)።'
+        },
+        takeaway: 'የዓረፍተ ነገር ክፍሎችን ማወቅ ንግግራችንንና ጽሑፋችንን ይበልጥ ግልጽ ያደርጋል።',
+        flashcards: [
+          { front: 'በዓረፍተ ነገር ውስጥ «ተሳቢ» ምንድን ነው?', back: 'የድርጊቱ ተቀባይ ወይም ድርጊቱ የሚያርፍበት የዓረፍተ ነገር አካል ነው።' },
+          { front: '«ልጁ ዛፍ ተከለ» በሚለው ዓረፍተ ነገር ተሳቢው ማን/ምን ነው?', back: '«ዛፍ» ተሳቢ ነው (ምን ተከለ? -> ዛፍ)።' },
+          { front: 'መስህብን ስናስተዋውቅ ምን መግለጽ አለብን?', back: 'የቦታውን ስም፣ የሚገኝበትን አካባቢና ልዩ ባህሪውን መግለጽ አለብን።' },
+          { front: '«ጎብኚ» ማለት ምን ማለት ነው?', back: 'ለጉብኝትና ለመመልከት የሚመጣ ሰው ነው።' }
+        ],
+        quiz: [
+          {
+            question: '«መምህሩ ጥያቄ ጠየቀ» በሚለው ዓረፍተ ነገር ተሳቢው የትኛው ነው?',
+            options: ['ጥያቄ', 'መምህሩ', 'ጠየቀ', 'ባለቤት'],
+            correctIndex: 0,
+            explanation: '«ምን ጠየቀ?» ስንል መልሱ «ጥያቄ» ስለሆነ ተሳቢው «ጥያቄ» ነው።'
+          },
+          {
+            question: 'ተሳቢን ለመለየት የምንጠይቃቸው መሠረታዊ ጥያቄዎች የትኞቹ ናቸው?',
+            options: ['ምንን? / ማንን?', 'ለምን? / እንዴት?', 'መቼ? / የት?', 'ስንት?'],
+            correctIndex: 0,
+            explanation: '«ምንን?» እና «ማንን?» የድርጊቱን ተቀባይ (ተሳቢ) ለመለየት ይረዳሉ።'
+          },
+          {
+            question: 'ስለ ሀገራችን መስህብ ስንጽፍ ዓላማችን ምን መሆን አለበት?',
+            options: ['በትክክለኛ መረጃ ማስተዋወቅና ማድነቅ', 'ሐሰት መጻፍ', 'መስህብን ማጥፋት', 'ግራ ማጋባት'],
+            correctIndex: 0,
+            explanation: 'ትክክለኛ መረጃና አክብሮት የተሞላበት አገላለጽ መልካም ግንዛቤ ይፈጥራል።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 6 (Pages 76–90) ====================
+      {
+        id: 'ch6-s1',
+        chapter: 6,
+        chapterTitle: 'ጸረ-አደንዛዥ ዕፆች',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፸፮–፹፫',
+        sessionNumber: 11,
+        title: 'የአደንዛዥ ዕፆች አደጋ እና ጤናማ ሕይወትን መምረጥ',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'አደንዛዥ ዕፆችና ጎጂ ንጥረ ነገሮች በሰው ልጅ አካል፣ አእምሮ፣ ትምህርትና ማኅበራዊ ሕይወት ላይ ከባድ ጉዳት ያደርሳሉ። በምዕራፍ ስድስት ከጎጂ ነገሮች እራስን መጠበቅና ጤናማ ህይወት መምረጥን እንማራለን።',
+        notes: [
+          {
+            heading: 'አደንዛዥ ዕፆች ምን ጉዳት ያደርሳሉ?',
+            body: 'አደንዛዥ ዕፆች የአእምሮን የማሰብና የማስታወስ ብቃት ይጎዳሉ፣ የትምህርት ትኩረትን ይቀንሳሉ እንዲሁም የአካል ጤንነትንና የቤተሰብ ሰላምን ያውካሉ። በተለይ ሕጻናትና ወጣቶች ከእነዚህ ነገሮች ራሳቸውን መጠበቅ አለባቸው።'
+          },
+          {
+            heading: 'የመከላከልና ጤናማ ልማድ የማዳበር ኃይል',
+            body: 'መልካም ጓደኛ መምረጥ፣ በትምህርት፣ በስፖርት፣ በንባብና በበጎ ፈቃድ ሥራ መጠመድ ከጎጂ ልማዶች ለመራቅ ይረዳል። «አይ» ማለት መቻል የራስን ደህንነት የመጠበቅ ብቃት ነው።'
+          },
+          {
+            heading: 'በውይይት መልዕክት ማስተላለፍ',
+            body: 'ስለ ጤና ጥበቃና ስለ ጎጂ ዕፆች ጉዳት ከጓደኞችና ከቤተሰብ ጋር መነጋገር የጋራ ግንዛቤን ያሰፋል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'አደንዛዥ ዕጽ', meaning: 'የሰውን አእምሮ፣ ስሜትና አካል በመለወጥ ከባድ ጉዳት የሚያስከትል ንጥረ ነገር።' },
+          { term: 'መከላከል', meaning: 'ጉዳት ወይም አደጋ ከመድረሱ በፊት አስቀድሞ ማስወገድ።' },
+          { term: 'ትኩረት', meaning: 'ሀሳብንና አእምሮን በአንድ ነገር ላይ ማሰባሰብ።' },
+          { term: 'ጤናማ ልማድ', meaning: 'ለአካልና ለአእምሮ እድገት ጠቃሚ የሆነ ዘወትራዊ ተግባር።' }
+        ],
+        grammar: {
+          title: 'የማስጠንቀቂያና የምክር ዓረፍተ ነገሮች',
+          explanation: 'በጤናና በደህንነት ጉዳዮች «ከጎጂ ነገሮች ተቆጠቡ»፣ «ጤናችሁን ጠብቁ» የሚሉ የምክርና የማበረታቻ ዓረፍተ ነገሮች ግልጽና ቀጥተኛ መልዕክት ያስተላልፋሉ።'
+        },
+        takeaway: 'ጤናዬ ወርቄ ነው፤ ከጎጂ ዕፆች ራሴን እጠብቃለሁ፣ ለትልቅ ህልም እዘጋጃለሁ።',
+        flashcards: [
+          { front: 'አደንዛዥ ዕፆች በተማሪ ትምህርት ላይ ምን ጉዳት ያደርሳሉ?', back: 'የማስታወስና የማተኮር ብቃትን ይቀንሳሉ፤ የትምህርት ስኬትን ይጎዳሉ።' },
+          { front: 'ከጎጂ ልማዶች እራስን ለመጠበቅ ምን ይረዳል?', back: 'መልካም ጓደኛ መምረጥ፣ በትምህርት/በስፖርት መጠመድና «አይ» ማለት መቻል።' },
+          { front: '«መከላከል» ከ«ማከም» በምን ይለያል?', back: 'መከላከል ጉዳቱ ሳይከሰት አስቀድሞ መጠበቅ ሲሆን ማከም ችግር ከተፈጠረ በኋላ ማዳን ነው።' },
+          { front: 'ለወጣቶችና ለሕጻናት ጤናማ መዝናኛ ምንድን ነው?', back: 'ስፖርት፣ ንባብ፣ ስዕል፣ ሙዚቃና በጎ ፈቃድ ሥራ ናቸው።' }
+        ],
+        quiz: [
+          {
+            question: 'አደንዛዥ ዕፆች በዋነኝነት ከሚጎዱት አካል አንዱ የትኛው ነው?',
+            options: ['አእምሮና የነርቭ ሥርዓት', 'የብዕር ቀለም', 'የደብተር ገጽ', 'የመስኮት መስታወት'],
+            correctIndex: 0,
+            explanation: 'አደንዛዥ ዕፆች የአእምሮን ጤንነት፣ ውሳኔ አሰጣጥና የአካል ደህንነት ይጎዳሉ።'
+          },
+          {
+            question: 'ከጎጂ ንጥረ ነገሮች እራስን ለማራቅ ተገቢው እርምጃ የትኛው ነው?',
+            options: ['በትምህርትና በበጎ ተግባር መጠመድና መራቅ', 'መሞከር', 'በማያውቁት ነገር መታለል', 'ምክር አለመስማት'],
+            correctIndex: 0,
+            explanation: 'አስቀድሞ መራቅና በጠቃሚ ተግባር መጠመድ ደህንነትን ያረጋግጣል።'
+          },
+          {
+            question: '«መከላከል» ማለት ምን ማለት ነው?',
+            options: ['ችግር እንዳይፈጠር አስቀድሞ መጠበቅ', 'ችግርን ማባባስ', 'መዘንጋት', 'መደበቅ'],
+            correctIndex: 0,
+            explanation: 'መከላከል ማለት አደጋ ወይም ጉዳት ከመድረሱ በፊት ማስወገድ ነው።'
+          }
+        ]
+      },
+      {
+        id: 'ch6-s2',
+        chapter: 6,
+        chapterTitle: 'ጸረ-አደንዛዥ ዕፆች',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፹፬–፺',
+        sessionNumber: 12,
+        title: 'የጤና ቃላት፣ የማስገንዘቢያ/የምክር ጽሑፍ እና አሉታዊ ዓረፍተ ነገሮች',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'በዚህ ክፍለ ጊዜ ከጤናና ከደህንነት ጋር የተያያዙ ቃላትን እንማራለን፣ የማስገንዘቢያ ወይም የምክር አንቀጽ እንጽፋለን እና በአማርኛ አሉታዊ ዓረፍተ ነገሮችን («አል-…ም») በትክክል መመሥረት እንለማመዳለን።',
+        notes: [
+          {
+            heading: 'የጤና ጥበቃና የመከላከል ቃላት',
+            body: 'ጥንቃቄ፣ ደህንነት፣ ብቃት፣ ተቆጠበ፣ አስወገደና ጤናማነት በጤና ትምህርት ውስጥ የሚያገለግሉ ቁልፍ ቃላት ናቸው።'
+          },
+          {
+            heading: 'የምክርና የማስገንዘቢያ ጽሕፈት',
+            body: 'ለእኩዮቻችን የምናስተላልፈው የምክር መልዕክት አክብሮት የተሞላበት፣ ግልጽና ጠቃሚ መፍትሔ የሚያመላክት መሆን አለበት።'
+          },
+          {
+            heading: 'ሰዋስው፦ አሉታዊ ዓረፍተ ነገር መመሥረት',
+            body: 'አንድ ድርጊት እንዳልተፈጸመ ወይም እንደማይፈጸም ለማመልከት በአማርኛ አሉታዊ ቅጥያዎችን እንጠቀማለን። ምሳሌ፡- «አልጠጣም»፣ «አልተጠቀመችም»፣ «አንወስድም»።'
+          }
+        ],
+        vocabulary: [
+          { term: 'አሉታዊ ዓረፍተ ነገር', meaning: 'ድርጊት አለመፈጸሙን ወይም አለመኖሩን የሚገልጽ ዓረፍተ ነገር።' },
+          { term: 'ተቆጠበ', meaning: 'ከአንድ ነገር እራስን አገደ ወይም ተከላከለ።' },
+          { term: 'ደህንነት', meaning: 'ከአደጋና ከጉዳት ነጻ መሆን።' },
+          { term: 'እኩያ', meaning: 'በዕድሜ ወይም በደረጃ እኩል የሆነ ጓደኛ/ተማሪ።' }
+        ],
+        grammar: {
+          title: 'አዎንታዊን ወደ አሉታዊ መለወጥ',
+          explanation: '«ትጠቀማለች» (አዎንታዊ) -> «አትጠቀምም» (አሉታዊ)። «ሄዱ» (አዎንታዊ) -> «አልሄዱም» (አሉታዊ)።'
+        },
+        takeaway: 'ግልጽ ምክርና ትክክለኛ የቋንቋ አጠቃቀም መልካም ተጽዕኖ ይፈጥራሉ።',
+        flashcards: [
+          { front: '«አልጠቀመም» የሚለው ቃል ምን ዓይነት አገላለጽ ነው?', back: 'ድርጊት አለመከናወኑን የሚያሳይ አሉታዊ አገላለጽ ነው።' },
+          { front: '«ተቆጠበ» ማለት ምን ማለት ነው?', back: 'ከአንድ ነገር እራሱን አቆመ ወይም ተከላከለ ማለት ነው።' },
+          { front: 'ለእኩዮች ምክር ስንጽፍ ዋና ባህሪው ምን መሆን አለበት?', back: 'ግልጽ፣ አክብሮታዊና አዎንታዊ መፍትሔ የሚያመላክት መሆን አለበት።' },
+          { front: '«ይወስዳል» የሚለውን ወደ አሉታዊ ስንቀይር ምን ይሆናል?', back: '«አይወስድም» ይሆናል።' }
+        ],
+        quiz: [
+          {
+            question: 'ከሚከተሉት ውስጥ አሉታዊ ዓረፍተ ነገር የሆነው የትኛው ነው?',
+            options: ['ተማሪዋ ከጎጂ ነገር ትርቃለች።', 'ተማሪዋ ጎጂ ነገር አልተጠቀመችም።', 'ነገ ትምህርት ቤት ይሄዳል።', 'መጽሐፍ አነበበ።'],
+            correctIndex: 1,
+            explanation: '«አልተጠቀመችም» ድርጊቱ አለመፈጸሙን የሚያመለክት አሉታዊ ግሥ ነው።'
+          },
+          {
+            question: '«ተቆጠበ» ከሚለው ቃል ጋር የሚቀራረብ ፍቺ ያለው የትኛው ነው?',
+            options: ['እራሱን አገደ / ተከላከለ', 'ተቀላቀለ', 'አበረታታ', 'ተሳተፈ'],
+            correctIndex: 0,
+            explanation: 'መቆጠብ ማለት ከተገቢ ያልሆነ ነገር እራስን ማቆም ወይም መጠበቅ ማለት ነው።'
+          },
+          {
+            question: 'አሉታዊ ግሥ በአብዛኛው በምን ይጀምራል ወይም ይጠናቀቃል?',
+            options: ['በ«አል/አት/አይ» ጀምሮ በ«ም» ይጠናቀቃል', 'ሁልጊዜ በ«ና» ያልቃል', 'ምንም ለውጥ የለውም', 'ቁጥር ይሆናል'],
+            correctIndex: 0,
+            explanation: 'በአማርኛ አሉታዊ ግሦች ብዙውን ጊዜ በ«አል/አት/አይ» ተጀምረው በ«ም» ይደመደማሉ።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 7 (Pages 91–105) ====================
+      {
+        id: 'ch7-s1',
+        chapter: 7,
+        chapterTitle: 'የጥላቻ ንግግር',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፺፩–፺፰',
+        sessionNumber: 13,
+        title: 'የጥላቻ ንግግር አደጋ እና አክብሮታዊ መግባቢያ ባህል',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'በሰዎች ወይም በቡድኖች መካከል ጥላቻን፣ ስድብን ወይም መድልዎን የሚቀሰቅሱ ንግግሮች ማኅበራዊ ሰላምንና መከባበርን ይጎዳሉ። በምዕራፍ ሰባት አክብሮታዊ ንግግርንና ሰላማዊ መግባባትን እንማራለን።',
+        notes: [
+          {
+            heading: 'የጥላቻ ንግግር ለምን ጎጂ ነው?',
+            body: 'በቋንቋ፣ በብሔር፣ በአካል ሁኔታ፣ በፆታ ወይም በአመለካከት ምክንያት ጥላቻና ጠብ የሚዘሩ ንግግሮች በሰዎች መካከል ጥርጣሬና ግጭት ይፈጥራሉ። በትምህርት ቤትና በማኅበረሰብ ውስጥ ሁሉንም በእኩልነትና በአክብሮት ማስተናገድ ሰላምን ያሰፍናል።'
+          },
+          {
+            heading: 'የመግባባትና የመከባበር ሥነ ምግባር',
+            body: 'ሀሳባችንን ስንገልጽ ሌሎችን የሚያዋርድ ወይም የሚያቆስል ቃል ከመጠቀም መቆጠብ አለብን። ልዩነቶችን በውይይትና በመደማመጥ መፍታት የሰለጠነ ባህል ነው።'
+          },
+          {
+            heading: 'ሰላማዊ ንግግርን ማስተዋወቅ',
+            body: 'በጓደኝነትና በቡድን ሥራ መልካም፣ አበረታችና አክብሮታዊ ቃላትን መጠቀም ሁሉም ሰው ደህንነት እንዲሰማው ያደርጋል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'የጥላቻ ንግግር', meaning: 'በግለሰብ ወይም በቡድን ላይ ጥላቻ፣ ጠብ ወይም መድልዎ የሚቀሰቅስ ንግግር።' },
+          { term: 'መድልዎ', meaning: 'በምክንያት አልባ ልዩነት አንድን ወገን ማግለል ወይም በተለየ መጥፎ ሁኔታ ማስተናገድ።' },
+          { term: 'መደማመጥ', meaning: 'የሌላውን ሰው ሀሳብና ስሜት በትኩረትና በአክብሮት መቀበል።' },
+          { term: 'ሰላማዊ መግባባት', meaning: 'ያለ ጠብና ያለ ስድብ በመከባበር ሀሳብ መለዋወጥ።' }
+        ],
+        grammar: {
+          title: 'የአክብሮት ቋንቋና ገንቢ ሀሳብ',
+          explanation: 'ሀሳብን በገንቢ መንገድ መግለጽ ችግርን ይፈታል። ለምሳሌ፦ «በዚህ ሀሳብ ላይ የተለየ አመለካከት አለኝ፤ እስኪ እንወያይበት» ማለት ከስድብና ከጠብ ይልቅ የሰላም መንገድ ነው።'
+        },
+        takeaway: 'ቃላት ኃይል አላቸው፤ የሰላም፣ የፍቅርና የመከባበር ቃላትን እንምረጥ።',
+        flashcards: [
+          { front: 'የጥላቻ ንግግር በማኅበረሰብ ላይ ምን ጉዳት ያመጣል?', back: 'መከባበርንና ሰላምን ያናጋል፤ ግጭትና ጥርጣሬ ይፈጥራል።' },
+          { front: 'ልዩነት ሲያጋጥም ምን ማድረግ ይሻላል?', back: 'በውይይት፣ በመደማመጥና በአክብሮት መነጋገር ይሻላል።' },
+          { front: '«መድልዎ» ማለት ምን ማለት ነው?', back: 'ተገቢ ባልሆነ ምክንያት ሰዎችን ማግለል ወይም በእኩልነት አለማስተናገድ ነው።' },
+          { front: 'በትምህርት ቤት ሰላማዊ አካባቢ ለመፍጠር ምን ያግዛል?', back: 'እርስ በርስ መከባበር፣ አክብሮታዊ ቃላት መጠቀምና መተጋገዝ ያግዛል።' }
+        ],
+        quiz: [
+          {
+            question: 'የጥላቻ ንግግርን ለመከላከል የሚረዳው መሠረታዊ ባህርይ የትኛው ነው?',
+            options: ['መከባበርና መደማመጥ', 'መሰዳደብ', 'ማግለል', 'ጠብ መቀስቀስ'],
+            correctIndex: 0,
+            explanation: 'መከባበርና መደማመጥ ሰላማዊ ግንኙነትንና አንድነትን ያጠናክራሉ።'
+          },
+          {
+            question: 'ከሚከተሉት ውስጥ ሰላማዊ መግባባትን የሚያንጸባርቀው የትኛው ነው?',
+            options: ['በአክብሮት ሀሳብን መለዋወጥ', 'ሰዎችን ማዋረድ', 'ሐሰት ማሰራጨት', 'ማስፈራራት'],
+            correctIndex: 0,
+            explanation: 'በአክብሮት መነጋገርና ሀሳብ መለዋወጥ ጤናማ ግንኙነት ይፈጥራል።'
+          },
+          {
+            question: '«መድልዎ» የምን ተቃራኒ አካሄድ ነው?',
+            options: ['የእኩልነትና የፍትሕ', 'የመከባበር', 'የሰላም', 'የትብብር'],
+            correctIndex: 0,
+            explanation: 'መድልዎ ተገቢ ያልሆነ ልዩነት መፍጠር ሲሆን እኩልነት ሁሉንም በክብር ማስተናገድ ነው።'
+          }
+        ]
+      },
+      {
+        id: 'ch7-s2',
+        chapter: 7,
+        chapterTitle: 'የጥላቻ ንግግር',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፺፱–፻፭',
+        sessionNumber: 14,
+        title: 'የስነምግባር ቃላት፣ የሰላም መልዕክት ጽሕፈት እና የጥያቄና የትዕዛዝ ዓረፍተ ነገሮች',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'በዚህ ክፍል የመከባበርና የሰላም ቃላትን እናውቃለን፣ የሰላምና የአንድነት አጭር መልዕክት እንጽፋለን እና የጥያቄና የትዕዛዝ/የምክር ዓረፍተ ነገሮችን አወቃቀር እንማራለን።',
+        notes: [
+          {
+            heading: 'የሰላምና የአንድነት ቃላት',
+            body: 'መቻቻል፣ መከባበር፣ አንድነት፣ ሰላም፣ ትብብርና አብሮነት ማኅበረሰብን የሚያጠናክሩ ቃላት ናቸው።'
+          },
+          {
+            heading: 'የሰላም መልዕክት መጻፍ',
+            body: 'ለጓደኞቻችን ወይም ለትምህርት ቤት ማኅበረሰብ ስለ ሰላምና ስለ መከባበር መልዕክት ስንጽፍ ሀሳባችን ግልጽ፣ አሳታፊና የሚያበረታታ መሆን አለበት።'
+          },
+          {
+            heading: 'ሰዋስው፦ የጥያቄና የትዕዛዝ/ምክር ዓረፍተ ነገሮች',
+            body: 'መረጃ ለመጠየቅ የጥያቄ ዓረፍተ ነገር እንጠቀማለን (ለምሳሌ፡- «በቡድን ሥራ እንዴት እንተባበራለን?»):: ምክር ወይም ትዕዛዝ ለመስጠት ደግሞ የትዕዛዝ/የምክር ቅርጽ እንጠቀማለን (ለምሳሌ፡- «ሁሉንም በክብር አስተናግዱ»)።'
+          }
+        ],
+        vocabulary: [
+          { term: 'መቻቻል', meaning: 'የተለያዩ ሀሳቦችንና ሁኔታዎችን በትዕግሥትና በመከባበር መቀበል።' },
+          { term: 'የጥያቄ ዓረፍተ ነገር', meaning: 'መረጃ ወይም ምላሽ ለማግኘት የሚቀርብ ዓረፍተ ነገር።' },
+          { term: 'ትብብር', meaning: 'ለጋራ ግብ አብሮ መሥራትና መረዳዳት።' },
+          { term: 'አብሮነት', meaning: 'በአንድነትና በመተሳሰብ አብሮ መቆም።' }
+        ],
+        grammar: {
+          title: 'የዓረፍተ ነገር ዓይነቶች (ነባር፣ ጥያቄና ትዕዛዝ)',
+          explanation: 'ዓረፍተ ነገሮች በዓላማቸው ይለያሉ። መረጃ የሚሰጥ ነባር ነው፤ የሚጠይቅ ጥያቄ ነው፤ እንዲደረግ የሚያዝ ወይም የሚመክር ደግሞ ትዕዛዝ/ምክር ነው።'
+        },
+        takeaway: 'ትክክለኛ የዓረፍተ ነገር ዓይነትን መጠቀም ሀሳባችንን በግልጽ ያስተላልፋል።',
+        flashcards: [
+          { front: '«መቻቻል» ማለት ምን ማለት ነው?', back: 'ልዩነቶችን በትዕግሥትና በመከባበር ማስተናገድና በሰላም መኖር ነው።' },
+          { front: 'የጥያቄ ዓረፍተ ነገር ዓላማ ምንድን ነው?', back: 'መረጃ፣ ማብራሪያ ወይም ምላሽ ማግኘት ነው።' },
+          { front: '«ሰላምን በንግግር እናስፋ» ምን ዓይነት አገላለጽ ነው?', back: 'የጋራ ጥሪ / የማበረታቻ / የትዕዛዝ ቅርጽ ያለው አገላለጽ ነው።' },
+          { front: '«ትብብር» ምን ጥቅም አለው?', back: 'የጋራ ግቦችን በቀላሉና በአንድነት ለማሳካት ይረዳል።' }
+        ],
+        quiz: [
+          {
+            question: 'ከሚከተሉት ውስጥ የጥያቄ ዓረፍተ ነገር የሆነው የትኛው ነው?',
+            options: ['በትምህርት ቤት እንዴት ሰላም እናስፍን?', 'ትምህርት ቤታችን ንጹሕ ነው።', 'በትጋት አንብቡ።', 'ደስ የሚል ቀን ነው።'],
+            correctIndex: 0,
+            explanation: '«እንዴት…?» የሚል መጠይቅ ያለው ዓረፍተ ነገር የጥያቄ ዓረፍተ ነገር ነው።'
+          },
+          {
+            question: '«መቻቻል» ለሰላም ምን አስተዋጽኦ ያደርጋል?',
+            options: ['መግባባትንና ሰላማዊ አብሮነትን ያጠናክራል', 'ጠብ ያስነሳል', 'መከባበርን ይቀንሳል', 'ግንኙነት ያቋርጣል'],
+            correctIndex: 0,
+            explanation: 'መቻቻል በሰዎች መካከል ሰላምና መከባበር እንዲሰፍን ያደርጋል።'
+          },
+          {
+            question: '«ትብብር» የሚለው ቃል ፍቺ የትኛው ነው?',
+            options: ['ለጋራ ግብ አብሮ መሥራትና መረዳዳት', 'ብቻን መነጠል', 'መወዳደር ብቻ', 'መከራከር'],
+            correctIndex: 0,
+            explanation: 'ትብብር ማለት በጋራ ዓላማ እጅ ለእጅ ተያይዞ መሥራት ነው።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 8 (Pages 106–120) ====================
+      {
+        id: 'ch8-s1',
+        chapter: 8,
+        chapterTitle: 'ኤችአይቪ/ኤድስ',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፻፮–፻፲፫',
+        sessionNumber: 15,
+        title: 'ስለ ኤችአይቪ/ኤድስ ትክክለኛ ግንዛቤ እና የመከላከል መንገዶች',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'ስለ ኤችአይቪ/ኤድስ ትክክለኛ ሳይንሳዊ መረጃ መያዝ፣ የመከላከል መንገዶችን ማወቅ እና በቫይረሱ የሚኖሩ ሰዎችን በፍቅርና በአክብሮት ማቀፍ በምዕራፍ ስምንት ይብራራል።',
+        notes: [
+          {
+            heading: 'ትክክለኛ መረጃና አፈታሪክን መለየት',
+            body: 'ኤችአይቪ/ኤድስ በአብሮ በመብላት፣ በመጨባበጥ፣ በአንድ ክፍል በመማር ወይም በመጫወት አይተላለፍም። ሐሰተኛ ወሬዎችንና አፈታሪኮችን በትክክለኛ መረጃ ማስተካከል በጣም አስፈላጊ ነው።'
+          },
+          {
+            heading: 'የመከላከልና ጤናን የመጠበቅ ጥንቃቄ',
+            body: 'ስለታማ ነገሮችን (እንደ መርፌ፣ ምላጭ፣ መርፌ መውጊያ) በጋራ አለመጠቀምና ተገቢ የጤና ጥንቃቄ ማድረግ የመከላከል መንገዶች ናቸው።'
+          },
+          {
+            heading: 'ርኅራኄ፣ ፍቅርና ድጋፍ',
+            body: 'በኤችአይቪ የሚኖሩ ወገኖቻችንን ማግለል ወይም ማጣጣል ተገቢ አይደለም። ሁሉም ሰው የክብርና የፍቅር ተገቢ ነው።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ግንዛቤ', meaning: 'ስለ አንድ ጉዳይ ያለ ትክክለኛ እውቀትና ግልጽ የሆነ መረዳት።' },
+          { term: 'አፈታሪክ', meaning: 'በማስረጃ ያልተረጋገጠ የተሳሳተ ልማዳዊ ወሬ ወይም ግምት።' },
+          { term: 'ርኅራኄ', meaning: 'ለሌሎች ሰዎች የሚሰማ አዘኔታ፣ ፍቅርና አሳቢነት።' },
+          { term: 'ጥንቃቄ', meaning: 'አደጋ እንዳይከሰት አስቀድሞ የሚደረግ ጥበቃ።' }
+        ],
+        grammar: {
+          title: 'እውነታን ማረጋገጥና በግልጽ መናገር',
+          explanation: 'ስለ ጤና ጉዳዮች ስንናገር በተረጋገጠ መረጃ ላይ ተመሥርተን ግልጽና የተረጋጋ ቋንቋ መጠቀም ይገባናል።'
+        },
+        takeaway: 'ትክክለኛ እውቀትና ርኅራኄ ማኅበረሰባችንን ጠንካራና አፍቃሪ ያደርጋሉ።',
+        flashcards: [
+          { front: 'ኤችአይቪ በአብሮ በመብላት ወይም በመጫወት ይተላለፋል ወይ?', back: 'አይተላለፍም፤ አብሮ መጫወት፣ መማርና መብላት ደህንነቱ የተጠበቀ ነው።' },
+          { front: 'ከጥንቃቄ መንገዶች አንዱ ምንድን ነው?', back: 'ስለታማ ነገሮችን በጋራ አለመጠቀምና ትክክለኛ መረጃ መያዝ ነው።' },
+          { front: '«ርኅራኄ» ማለት ምን ማለት ነው?', back: 'ለሌሎች ሰዎች አዘኔታ፣ ፍቅርና መልካም ድጋፍ የማሳየት ስሜት ነው።' },
+          { front: 'በቫይረሱ የሚኖሩ ሰዎችን ማግለል ተገቢ ነው ወይ?', back: 'በፍጹም ተገቢ አይደለም፤ ሁሉም ሰው በክብርና በፍቅር መስተናገድ አለበት።' }
+        ],
+        quiz: [
+          {
+            question: 'ከሚከተሉት ውስጥ ስለ ኤችአይቪ ትክክለኛ መረጃ የሆነው የትኛው ነው?',
+            options: ['አብሮ በመጫወትና በመማር አይተላለፍም', 'በአየር ይተላለፋል', 'በመጨባበጥ ይተላለፋል', 'በንባብ ይተላለፋል'],
+            correctIndex: 0,
+            explanation: 'በተለመደ የዕለት ተዕለት ግንኙነት (እንደ መጫወት፣ መማርና መብላት) ኤችአይቪ አይተላለፍም።'
+          },
+          {
+            question: 'የጤና ጥንቃቄን በተመለከተ ተገቢው ተግባር የትኛው ነው?',
+            options: ['ስለታማ መሣሪያዎችን በጋራ አለመጠቀም', 'የተሳሳተ ወሬ ማሰራጨት', 'ጓደኞችን ማግለል', 'መረጃ አለመስማት'],
+            correctIndex: 0,
+            explanation: 'ስለታማ ነገሮችን በጋራ አለመጠቀምና ትክክለኛ እውቀት መያዝ አስፈላጊ ነው።'
+          },
+          {
+            question: '«ርኅራኄ» የሚለው ቃል ምንን ያሳያል?',
+            options: ['አዘኔታን፣ ፍቅርንና ደጋፍን', 'ጥላቻን', 'ንቀትን', 'ግዴለሽነትን'],
+            correctIndex: 0,
+            explanation: 'ርኅራኄ ለሌሎች የሚሰማ መልካም ስሜትና አዘኔታ ነው።'
+          }
+        ]
+      },
+      {
+        id: 'ch8-s2',
+        chapter: 8,
+        chapterTitle: 'ኤችአይቪ/ኤድስ',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፻፲፬–፻፳',
+        sessionNumber: 16,
+        title: 'የግንዛቤ ቃላት፣ የማብራሪያ አንቀጽ መጻፍ እና የቅጽል አጠቃቀም',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'በዚህ ክፍለ ጊዜ የግንዛቤና የጤና ቃላትን እንጠቀማለን፣ ግልጽ የማብራሪያ አንቀጽ እንጽፋለን እና ስሞችን የሚገልጹ ቅጽሎችን («ጎበዝ፣ አስተዋይ፣ ደግ፣ ንጹሕ») በትክክል መጠቀም እንማራለን።',
+        notes: [
+          {
+            heading: 'የግንዛቤ ማስጨበጫ ቃላት',
+            body: 'ድጋፍ፣ እንክብካቤ፣ እውቀት፣ መረጃ፣ ጥንቃቄና አጋርነት በማኅበረሰብ ትምህርት ውስጥ የሚያገለግሉ ጠቃሚ ቃላት ናቸው።'
+          },
+          {
+            heading: 'የማብራሪያ አንቀጽ ማዋቀር',
+            body: 'አንድን ሀሳብ ስናብራራ መጀመሪያ ሀሳቡን እንጠቅሳለን፣ በመቀጠል ማብራሪያና ምሳሌ እንሰጣለን፣ በመጨረሻም ዋና መልዕክቱን እናጠቃልላለን።'
+          },
+          {
+            heading: 'ሰዋስው፦ ቅጽል (Adjectives)',
+            body: 'ቅጽል ስምን የሚገልጽ ወይም ባህሪውን የሚያሳይ የንግግር ክፍል ነው። ለምሳሌ፦ «አስተዋይ ተማሪ»፣ «ንጹሕ አካባቢ»፣ «ደግ ጓደኛ»።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ቅጽል', meaning: 'የስምን ባህሪ፣ ቀለም፣ መጠን ወይም ሁኔታ የሚገልጽ ቃል።' },
+          { term: 'አጋርነት', meaning: 'በችግርም ሆነ በደስታ አብሮ መቆምና መደጋገፍ።' },
+          { term: 'እንክብካቤ', meaning: 'በፍቅርና በጥንቃቄ መንከባከብና መጠበቅ።' },
+          { term: 'ማብራሪያ', meaning: 'አንድን ሀሳብ ወይም ነገር ግልጽና ገላጭ ማድረግ።' }
+        ],
+        grammar: {
+          title: 'ቅጽልን ከስም ጋር ማጣመር',
+          explanation: 'በአማርኛ ቅጽል ብዙውን ጊዜ ከሚገልጸው ስም በፊት ይቀመጣል። ምሳሌ፦ «ጠንካራ ተማሪ»፣ «ታማኝ ጓደኛ»።'
+        },
+        takeaway: 'ቅጽሎችን በአግባቡ መጠቀም ጽሑፋችንንና ንግግራችንን ሕያውና ግልጽ ያደርጋል።',
+        flashcards: [
+          { front: '«ቅጽል» ምን ይሠራል?', back: 'የስምን ባህሪ፣ ሁኔታ ወይም ገጽታ ይገልጻል።' },
+          { front: '«ደግ ልጅ» በሚለው ውስጥ ቅጽሉ የትኛው ነው?', back: '«ደግ» ቅጽል ሲሆን «ልጅ» ስም ነው።' },
+          { front: '«አጋርነት» ማለት ምን ማለት ነው?', back: 'ድጋፍ መስጠት፣ አብሮ መቆምና መተጋገዝ ነው።' },
+          { front: 'የማብራሪያ አንቀጽ እንዴት ይደራጃል?', back: 'ዋና ሀሳብን በመጥቀስ፣ በማብራራትና በማጠቃለል ይደራጃል።' }
+        ],
+        quiz: [
+          {
+            question: 'ከሚከተሉት ውስጥ «ቅጽል» የሆነው ቃል የትኛው ነው?',
+            options: ['አስተዋይ', 'ሮጠ', 'መጽሐፍ', 'በላይ'],
+            correctIndex: 0,
+            explanation: '«አስተዋይ» የሰውን/የተማሪን ባህሪ የሚገልጽ ቅጽል ነው።'
+          },
+          {
+            question: '«ንጹሕ ውኃ ጠጣች» በሚለው ውስጥ ስምን የሚገልጸው ቃል የትኛው ነው?',
+            options: ['ንጹሕ', 'ጠጣች', 'በምን', 'ትናንት'],
+            correctIndex: 0,
+            explanation: '«ንጹሕ» የ«ውኃ»ን ጥራትና ሁኔታ የሚገልጽ ቅጽል ነው።'
+          },
+          {
+            question: '«አጋርነት» ማለት ምን ማለት ነው?',
+            options: ['አብሮ መቆምና መደጋገፍ', 'መራራቅ', 'መጣላት', 'ማዘን ብቻ'],
+            correctIndex: 0,
+            explanation: 'አጋርነት በትብብርና በመደጋገፍ አብሮ መቆምን ያሳያል።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 9 (Pages 121–136) ====================
+      {
+        id: 'ch9-s1',
+        chapter: 9,
+        chapterTitle: 'ልማዳዊ ተግባራት',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፻፳፩–፻፳፰',
+        sessionNumber: 17,
+        title: 'ጠቃሚና ጎጂ ልማዳዊ ተግባራትን መለየት',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'በማኅበረሰብ ውስጥ የሚዘወተሩ ልማዶች ጠቃሚ (መልካም) ወይም ጎጂ ሊሆኑ ይችላሉ። በምዕራፍ ዘጠኝ መልካም ልማዶችን አጠናክሮ ማቆየትና ጎጂ ልማዶችን በማስተዋል ማስወገድን እንማራለን።',
+        notes: [
+          {
+            heading: 'መልካም (ጠቃሚ) ልማዳዊ ተግባራት',
+            body: 'እንግዳ መቀበል፣ አዛውንትን ማክበር፣ መረዳዳት፣ በጋራ መሥራትና መደማመጥ የማኅበረሰባችን ውብና ጠቃሚ ልማዶች ናቸው። እነዚህን ልማዶች መጠበቅና ማስፋፋት ያስፈልጋል።'
+          },
+          {
+            heading: 'ጎጂ ልማዳዊ ተግባራትና ተጽዕኖአቸው',
+            body: 'በጤና፣ በትምህርት፣ በሕጻናት እድገት ወይም በእኩልነት ላይ ጉዳት የሚያስከትሉ ልማዶች ጎጂ ናቸው። ለምሳሌ፦ የሕጻናትን የትምህርት ጊዜ የሚያቋርጡ ወይም ጤናን የሚጎዱ ተግባራት በትምህርትና በግንዛቤ ይወገዳሉ።'
+          },
+          {
+            heading: 'በውይይት ትክክለኛ አቋም መያዝ',
+            body: 'የትኛው ልማድ ጠቃሚ እንደሆነና የትኛው ጎጂ እንደሆነ በማስረጃና በአክብሮት መወያየት ትክክለኛ ውሳኔ ለመወሰን ይረዳል።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ልማዳዊ ተግባር', meaning: 'በማኅበረሰብ ውስጥ ተደጋግሞ የሚፈጸም የተለመደ ባህላዊ ወይም ማኅበራዊ ድርጊት።' },
+          { term: 'መልካም ልማድ', meaning: 'ለሰው ልጅ ጤና፣ ለትምህርት፣ ለሰላምና ለእድገት የሚጠቅም ልማድ።' },
+          { term: 'ጎጂ ልማድ', meaning: 'በጤና፣ በመብት፣ በትምህርት ወይም በደህንነት ላይ ጉዳት የሚያደርስ ልማድ።' },
+          { term: 'ማስተዋል', meaning: 'የነገሮችን ጥቅምና ጉዳት በጥልቀት የመረዳት ብቃት።' }
+        ],
+        grammar: {
+          title: 'ማነጻጸርና ማወዳደር (Comparison)',
+          explanation: 'ሁለት ነገሮችን ስናነጻጽር ተመሳሳይነታቸውንና ልዩነታቸውን እናሳያለን። «ጠቃሚ ልማድ ማኅበረሰብን ያጠናክራል፤ ጎጂ ልማድ ግን ጉዳት ያስከትላል።»'
+        },
+        takeaway: 'መልካም ልማዶቻችንን እናከብራለን፤ ጎጂ ልማዶችን ደግሞ በእውቀት እንቃወማለን።',
+        flashcards: [
+          { front: 'መልካም ልማዳዊ ተግባር ምሳሌ ጥቀስ።', back: 'አዛውንትን ማክበር፣ መረዳዳት፣ እንግዳ ማክበር ወይም በጋራ መሥራት።' },
+          { front: 'አንድ ልማድ «ጎጂ» የሚባለው መቼ ነው?', back: 'በጤና፣ በትምህርት፣ በመብት ወይም በደህንነት ላይ ጉዳት ሲያስከትል።' },
+          { front: 'ጎጂ ልማዶችን ለማስወገድ ምን ይረዳል?', back: 'ትምህርት፣ ግንዛቤ፣ ውይይትና መልካም አርአያነት ይረዳሉ።' },
+          { front: '«ማስተዋል» ማለት ምን ማለት ነው?', back: 'ነገሮችን በጥልቀት ማሰብና ትክክለኛውን መንገድ መለየት ነው።' }
+        ],
+        quiz: [
+          {
+            question: 'ከሚከተሉት ውስጥ ጠቃሚ ልማዳዊ ተግባር የሆነው የትኛው ነው?',
+            options: ['አዛውንትን ማክበርና መረዳዳት', 'የሕጻናትን ትምህርት ማቋረጥ', 'በጤና ላይ ጉዳት ማድረስ', 'መድልዎ ማድረግ'],
+            correctIndex: 0,
+            explanation: 'አዛውንትን ማክበርና መረዳዳት ማኅበረሰብን የሚያስተሳስሩ መልካም ልማዶች ናቸው።'
+          },
+          {
+            question: 'ጎጂ ልማዳዊ ተግባራትን ለመቀነስ ዋናው መሣሪያ ምንድን ነው?',
+            options: ['ትምህርትና ግንዛቤ ማስጨበጥ', 'ዝምታ', 'ቁጣ', 'መዘንጋት'],
+            correctIndex: 0,
+            explanation: 'ግንዛቤና ትምህርት ሰዎች ጎጂ ልማዶችን በማስተዋል እንዲተዉ ያግዛሉ።'
+          },
+          {
+            question: '«ልማዳዊ ተግባር» ማለት ምን ማለት ነው?',
+            options: ['በማኅበረሰብ ውስጥ የሚዘወተር የተለመደ ተግባር', 'የአንድ ቀን ድንገተኛ ዝናብ', 'የሂሳብ ቁጥር', 'የመንገድ ስም'],
+            correctIndex: 0,
+            explanation: 'ልማዳዊ ተግባር በማኅበረሰብ ውስጥ ተደጋግሞ የሚከናወን ባህላዊ/ማኅበራዊ ድርጊት ነው።'
+          }
+        ]
+      },
+      {
+        id: 'ch9-s2',
+        chapter: 9,
+        chapterTitle: 'ልማዳዊ ተግባራት',
+        chapterSub: 'ቃላት፣ ጽሕፈት እና ሰዋስው',
+        pageRange: 'ገጽ ፻፳፱–፻፴፮',
+        sessionNumber: 18,
+        title: 'የባህልና ልማድ ቃላት፣ የንጽጽር ጽሕፈት እና የቅጽል ንጽጽር/አገባብ',
+        mergedNote: 'የቃላት፣ የጽሕፈት እና የሰዋስው ክፍሎች ተዋህደዋል',
+        summary:
+          'በዚህ ክፍለ ጊዜ ከልማድና ከማኅበረሰብ ሕይወት ጋር የተያያዙ ቃላትን እናጠናለን፣ ሁለት ሀሳቦችን የሚያነጻጽር አጭር ጽሑፍ እንጽፋለን እና የቅጽል አገባብንና የንጽጽር አገላለጾችን እንለማመዳለን።',
+        notes: [
+          {
+            heading: 'የማኅበረሰብና የልማድ ቃላት',
+            body: 'ባህል፣ ልማድ፣ ወግ፣ ትውፊት፣ ማኅበረሰብ፣ ግንዛቤና መሻሻል በዚህ ምዕራፍ ውስጥ በስፋት የሚያገለግሉ ቃላት ናቸው።'
+          },
+          {
+            heading: 'የንጽጽር አንቀጽ መጻፍ',
+            body: 'ሁለት ነገሮችን ስናነጻጽር ምን እንደሚያመሳስላቸውና ምን እንደሚለያያቸው በግልጽ ማሳየት አለብን።'
+          },
+          {
+            heading: 'ሰዋስው፦ ቅጽሎችን በትክክል ማስቀመጥ',
+            body: 'ቅጽል ስምን ስለሚገልጽ ከስሙ ጋር ያለው ግንኙነት ግልጽ መሆን አለበት። ለምሳሌ፦ «በጎ ልማድ»፣ «ጠንካራ ማኅበረሰብ»፣ «ግልጽ ሀሳብ»።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ወግ', meaning: 'በማኅበረሰብ ውስጥ የተለመደ ሥርዓት፣ ደንብ ወይም ልማዳዊ አሠራር።' },
+          { term: 'ንጽጽር', meaning: 'የሁለት ወይም ከዚያ በላይ ነገሮችን ተመሳሳይነትና ልዩነት መመልከት።' },
+          { term: 'መሻሻል', meaning: 'ከነበረበት ሁኔታ ወደ ተሻለ ደረጃ መለወጥና ማደግ።' },
+          { term: 'በጎ', meaning: 'መልካም፣ ጠቃሚና ቅን የሆነ።' }
+        ],
+        grammar: {
+          title: 'የንጽጽር አገላለጽ (ከ… ይልቅ / እንደ…)',
+          explanation: '«ጎጂ ልማድን ከመከተል ይልቅ መልካም ልማድን ማበረታታት ይሻላል» ስንል ምርጫችንን በንጽጽር በግልጽ እናሳያለን።'
+        },
+        takeaway: 'ትክክለኛ ንጽጽርና ግልጽ አገላለጽ የማመዛዘን ብቃታችንን ያሳያሉ።',
+        flashcards: [
+          { front: '«ንጽጽር» ምን ማለት ነው?', back: 'የነገሮችን ተመሳሳይነትና ልዩነት በማነጻጸር መመርመር ነው።' },
+          { front: '«በጎ» የሚለው ቃል ፍቺ ምንድን ነው?', back: 'መልካም፣ ጠቃሚ ወይም ቅን የሆነ ማለት ነው።' },
+          { front: '«መሻሻል» ማለት ምን ማለት ነው?', back: 'ወደ የተሻለ ሁኔታ ማደግ ወይም መለወጥ ነው።' },
+          { front: 'በንጽጽር ጽሑፍ ውስጥ ምን ማሳየት ያስፈልጋል?', back: 'ተመሳሳይነቶችንና ልዩነቶችን በግልጽ ማሳየት ያስፈልጋል።' }
+        ],
+        quiz: [
+          {
+            question: '«በጎ ሥራ» በሚለው ሐረግ «በጎ» ማለት ምን ማለት ነው?',
+            options: ['መልካምና ጠቃሚ', 'መጥፎ', 'አስቸጋሪ', 'ያለቀ'],
+            correctIndex: 0,
+            explanation: '«በጎ» ማለት መልካም፣ ጠቃሚ ወይም በጎ ፈቃድ የተሞላ ማለት ነው።'
+          },
+          {
+            question: 'ሁለት ነገሮችን ስናነጻጽር የምንመለከተው ምንድን ነው?',
+            options: ['ተመሳሳይነትና ልዩነት', 'ቀለም ብቻ', 'ስም ብቻ', 'ምንም'],
+            correctIndex: 0,
+            explanation: 'ንጽጽር ተመሳሳይነትንና ልዩነትን በማስተዋል መገንዘብ ነው።'
+          },
+          {
+            question: '«መሻሻል» የሚለው ቃል ምንን ያመለክታል?',
+            options: ['ወደ ተሻለ ደረጃ መለወጥን', 'ወደ ኋላ መመለስን', 'መቋረጥን', 'መጥፋትን'],
+            correctIndex: 0,
+            explanation: 'መሻሻል ማለት ሁኔታን ወደ የተሻለ ደረጃ ማሳደግ ነው።'
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 10 (Pages 137–154) ====================
+      {
+        id: 'ch10-s1',
+        chapter: 10,
+        chapterTitle: 'ሴቶችን ማብቃት',
+        chapterSub: 'ማዳመጥ፣ መናገር እና ንባብ',
+        pageRange: 'ገጽ ፻፴፯–፻፵፬',
+        sessionNumber: 19,
+        title: 'ሴቶችን ማብቃት እና የእኩል ተሳትፎ ጥቅም',
+        mergedNote: 'የማዳመጥ፣ የንግግር እና የንባብ ክፍሎች ተዋህደዋል',
+        summary:
+          'ሴቶችን በትምህርት፣ በኢኮኖሚ፣ በአመራርና በማኅበራዊ ሕይወት ማብቃት ለቤተሰብ፣ ለማኅበረሰብና ለሀገር እድገት ወሳኝ ነው። በምዕራፍ አስር የእኩል እድልና የሴቶች ተሳትፎን አስፈላጊነት እንማራለን።',
+        notes: [
+          {
+            heading: 'ሴቶችን ማብቃት ማለት ምን ማለት ነው?',
+            body: 'ሴቶችና ሴት ልጆች በትምህርት፣ በክህሎት፣ በሥራና በውሳኔ አሰጣጥ እኩል እድል እንዲያገኙ ማድረግና አቅማቸውን እንዲያሳድጉ መደገፍ ማለት ነው። ሴት ልጅ ስትማርና ስትበቃ ቤተሰብና ሀገር በጋራ ይጠቀማሉ።'
+          },
+          {
+            heading: 'የእኩልነትና የአክብሮት ባህል',
+            body: 'ወንዶችና ሴቶች በትምህርት ቤትም ሆነ በቤት ውስጥ በእኩልነትና በመከባበር መሥራት አለባቸው። ሁሉም ተማሪ የሕልሙን ዳርቻ የመድረስ እኩል መብት አለው።'
+          },
+          {
+            heading: 'የንባብና የንግግር ውህደት',
+            body: 'ስለ ሴቶች አበርክቶና ስኬት በማንበብና በመወያየት ማኅበረሰባችንን ያሳደጉ እናቶችን፣ እህቶችንና መሪዎችን እናደንቃለን።'
+          }
+        ],
+        vocabulary: [
+          { term: 'ማብቃት', meaning: 'አቅምን፣ እውቀትንና እድልን በመስጠት ራስን መቻልና መሳተፍ እንዲቻል ማድረግ።' },
+          { term: 'እኩልነት', meaning: 'ሁሉም ሰው በመብት፣ በክብርና በእድል እኩል መሆን።' },
+          { term: 'ተሳትፎ', meaning: 'በትምህርት፣ በሥራ፣ በውይይትና በማኅበራዊ እንቅስቃሴ ንቁ ተካፋይ መሆን።' },
+          { term: 'አበርክቶ', meaning: 'ለአንድ ሥራ ወይም ለማኅበረሰብ እድገት የሚሰጥ ጠቃሚ አስተዋጽኦ።' }
+        ],
+        grammar: {
+          title: 'የዓላማና የጥቅም አገላለጽ',
+          explanation: '«ሴቶችን ማብቃት ሀገርን ለማሳደግ ይረዳል» ስንል የድርጊቱን ዓላማና ውጤት በግልጽ እናሳያለን።'
+        },
+        takeaway: 'ሴቶች ሲበቁ ሀገር ትበቃለች፤ እኩልነትና መከባበር የእድገት መሠረት ናቸው።',
+        flashcards: [
+          { front: '«ሴቶችን ማብቃት» ምንን ያካትታል?', back: 'ትምህርት፣ ክህሎት፣ እኩል እድል፣ አክብሮትና በውሳኔ አሰጣጥ መሳተፍን ያካትታል።' },
+          { front: 'ሴቶች በትምህርትና በሥራ ሲሳተፉ ለማን ይጠቅማል?', back: 'ለራሳቸው፣ ለቤተሰቡ፣ ለማኅበረሰቡና ለመላው ሀገር ይጠቅማል።' },
+          { front: '«አበርክቶ» ማለት ምን ማለት ነው?', back: 'ለአንድ ዓላማ ወይም እድገት የሚበረከት አስተዋጽኦ ነው።' },
+          { front: 'በትምህርት ቤት የእኩልነት መገለጫ ምንድን ነው?', back: 'ወንዶችና ሴቶች በእኩል ክብር፣ እድልና መከባበር መማርና መሳተፍ ነው።' }
+        ],
+        quiz: [
+          {
+            question: 'ሴቶችን በትምህርትና በክህሎት ማብቃት ምን ውጤት ያስገኛል?',
+            options: ['የቤተሰብና የሀገር እድገትን ያፋጥናል', 'እድገትን ያስቆማል', 'ትምህርትን ያደናቅፋል', 'መከባበርን ይቀንሳል'],
+            correctIndex: 0,
+            explanation: 'ሴቶችን ማብቃት ዘላቂ የማኅበረሰብና የሀገር እድገት ያመጣል።'
+          },
+          {
+            question: '«ተሳትፎ» ማለት ምን ማለት ነው?',
+            options: ['በአንድ ተግባር ወይም ጉዳይ ላይ መካፈልና መሳተፍ', 'መራቅ', 'መተኛት', 'መርሳት'],
+            correctIndex: 0,
+            explanation: 'ተሳትፎ ማለት በትምህርት፣ በውይይት ወይም በማኅበራዊ ሥራ መካፈል ነው።'
+          },
+          {
+            question: 'በእኩልነትና በአክብሮት ላይ የተመሠረተ ማኅበረሰብ እንዴት ይሆናል?',
+            options: ['ሰላማዊ፣ ፍትሐዊና የበለጸገ', 'የተከፋፈለ', 'ደካማ', 'ግራ የተጋባ'],
+            correctIndex: 0,
+            explanation: 'እኩልነትና መከባበር የሰላምና የእድገት ዋና ምሰሶዎች ናቸው።'
+          }
+        ]
+      },
+      {
+        id: 'ch10-s2',
+        chapter: 10,
+        chapterTitle: 'ሴቶችን ማብቃት',
+        chapterSub: 'ቃላት፣ ጽሕፈት፣ ሰዋስው እና የተማሪ መጽሐፍ ማጠቃለያ',
+        pageRange: 'ገጽ ፻፵፭–፻፶፬',
+        sessionNumber: 20,
+        title: 'የማጠቃለያ ቃላት፣ አጠቃላይ ድርሰት/አንቀጽ እና የሰዋስው ክለሳ',
+        mergedNote: 'የምዕራፍ ፲ ቃላት፣ ጽሕፈት፣ ሰዋስው እና የመጽሐፉ ማጠቃለያ ተካተዋል',
+        summary:
+          'የመጨረሻው ክፍለ ጊዜ የምዕራፍ አስር ቃላትንና ጽሕፈትን እንዲሁም የመላውን የ፮ኛ ክፍል አማርኛ መጽሐፍ (ገጽ ፩–፻፶፬) ዋና ዋና የቃላት፣ የጽሕፈትና የሰዋስው ክህሎቶችን ያጠቃልላል።',
+        notes: [
+          {
+            heading: 'የንግግርና የጽሕፈት ሀሳብን ማጠቃለል',
+            body: 'አንድን ጽሑፍ ወይም ንግግር ስንጨርስ ዋናውን መልዕክት አጠቃሎ የሚይዝ የመደምደሚያ ሀሳብ እናስቀምጣለን። ይህም አንባቢ ወይም አድማጭ የያዘውን ሀሳብ ያጸናል።'
+          },
+          {
+            heading: 'የ፮ኛ ክፍል አማርኛ ዋና ዋና ክህሎቶች ክለሳ',
+            body: 'በመላው መጽሐፍ፡- (፩) በትኩረት ማዳመጥና በግልጽ መናገር፣ (፪) አንብቦ መረዳትና ቃላትን በአውድ መተርጎም፣ (፫) ቢጋር በማዘጋጀትና ሥርዓተ ነጥብ በመጠቀም መጻፍ፣ (፬) የዓረፍተ ነገር መዋቅር፣ የጊዜ አመልካች ግሦች፣ አያያዥ ቃላትና ቅጽሎችን በትክክል መጠቀም ተምረናል።'
+          },
+          {
+            heading: 'የተጨማሪ ማጣቀሻ ክፍሎች (ገጽ ፻፵፯–፻፶፬)',
+            body: 'በመጽሐፉ መጨረሻ የሚገኙት የቃላት ፍቺ፣ ፈሊጣዊ አነጋገሮች፣ የፊደል ገበታ እና የኢትዮጵያ ቁጥሮች በዕለት ተዕለት ጥናትና ንባብ ውስጥ ቋሚ ማጣቀሻ ሆነው ያገለግላሉ።'
+          }
+        ],
+        vocabulary: [
+          { term: 'መደምደሚያ', meaning: 'የጽሑፍ ወይም የንግግር ዋና ሀሳብ ተጠቃሎ የሚቀርብበት መጨረሻ ክፍል።' },
+          { term: 'ፈሊጣዊ አነጋገር', meaning: 'ከቃላቱ ቀጥተኛ ትርጉም ለየት ያለ ልዩ ምሳሌያዊ ትርጉም የሚሰጥ አገላለጽ።' },
+          { term: 'ክለሳ', meaning: 'የተማሩትን ትምህርቶች መልሶ በማየት ሀሳብን ማጽናትና ማስታወስ።' },
+          { term: 'ማጣቀሻ', meaning: 'መረጃ፣ ፍቺ ወይም ሥርዓት ለማግኘት የሚመለከቱት ሰነድ ወይም ክፍል።' }
+        ],
+        grammar: {
+          title: 'የዓረፍተ ነገር ክለሳ (ባለቤት፣ ተሳቢና ማሰሪያ)',
+          explanation: 'የተሟላ አማርኛ ዓረፍተ ነገር ሀሳቡን በግልጽ ያስተላልፋል፤ ባለቤትና ማሰሪያው ይስማማሉ፤ ተገቢ ሥርዓተ ነጥብ ይኖረዋል።'
+        },
+        takeaway: 'የ፮ኛ ክፍል አማርኛን በጥልቀት ማጥናት ለቀጣይ ክፍሎችና ለሕይወት ጠንካራ መሠረት ይጥላል።',
+        flashcards: [
+          { front: '«ፈሊጣዊ አነጋገር» ምንድን ነው?', back: 'ከነጠላ ቃላቱ ቀጥተኛ ፍቺ የተለየ ልዩ ትርጉም የሚይዝ ባህላዊ አገላለጽ ነው።' },
+          { front: 'የጽሑፍ «መደምደሚያ» ምን ጥቅም አለው?', back: 'ዋናውን ፍሬ ሐሳብ ጠቅልሎ በማስቀመጥ መልዕክቱን ያጸናል።' },
+          { front: 'በመጽሐፉ መጨረሻ ከሚገኙ ማጣቀሻዎች ሁለት ጥቀስ።', back: 'የቃላት ፍቺ፣ ፈሊጣዊ አነጋገሮች፣ የፊደል ገበታ ወይም የኢትዮጵያ ቁጥሮች።' },
+          { front: 'የጥናት ዋና ግብ ምንድን ነው?', back: 'በጥልቀት መረዳት፣ ሀሳብን ማስረጽና በሕይወት መተግበር ነው።' }
+        ],
+        quiz: [
+          {
+            question: 'የአንድ ጽሑፍ ወይም ንግግር መጨረሻ ክፍል ዋና ዓላማ ምንድን ነው?',
+            options: ['ዋና ሀሳብን አጠቃሎ መደምደም', 'አዲስ ርዕስ መጀመር', 'ሀሳብን ማቋረጥ', 'ሥርዓተ ነጥብ ማጥፋት'],
+            correctIndex: 0,
+            explanation: 'መደምደሚያ ዋናውን ሀሳብ አጠቃሎ ያቀርባል፤ አንባቢም በግልጽ ይገነዘባል።'
+          },
+          {
+            question: 'ከሚከተሉት ውስጥ በመጽሐፉ ማጣቀሻ (Appendix) ክፍል የሚገኘው የትኛው ነው?',
+            options: ['የኢትዮጵያ ቁጥሮችና የፊደል ገበታ', 'የሂሳብ ማሽን', 'የአየር ትንበያ', 'የባቡር መርሃ ግብር'],
+            correctIndex: 0,
+            explanation: 'የፊደል ገበታ፣ የኢትዮጵያ ቁጥሮች፣ የቃላት ፍቺና ፈሊጣዊ አነጋገሮች የማጣቀሻ ክፍሎች ናቸው።'
+          },
+          {
+            question: 'የተማርነውን ሀሳብ በራሳችን ቃላት ማስረጽና መተግበር ምን ያደርጋል?',
+            options: ['እውቀታችንን ዘላቂና ጠቃሚ ያደርጋል', 'ይረሳል', 'ያደናግራል', 'ይጎዳል'],
+            correctIndex: 0,
+            explanation: 'በጥልቀት መረዳትና መተግበር እውቀትን ዘላቂ ያደርጋል።'
+          }
+        ]
+      }
+    ];
+
+    // ==================== APPENDIX DATA (ገጽ ፻፵፯–፻፶፬) ====================
+    const GLOSSARY_ITEMS = [
+      { word: 'ትውፊት', meaning: 'ከትውልድ ወደ ትውልድ የሚተላለፍ ባህላዊ እውቀት፣ ልማድና ቅርስ።', chapter: 'ምዕራፍ ፩' },
+      { word: 'ቢጋር', meaning: 'የጽሑፍን ዋና ነጥቦች በቅደም ተከተል የሚያሳይ አጭር እቅድ ወይም ማዕቀፍ።', chapter: 'ምዕራፍ ፩' },
+      { word: 'አርአያ', meaning: 'በመልካም ሥነ ምግባርና በስኬት ለሌሎች መልካም ምሳሌ የሚሆን።', chapter: 'ምዕራፍ ፪' },
+      { word: 'ጽናት', meaning: 'በችግር ወይም በረጅም ልምምድ ሳይንበረከኩ መቆየትና መቀጠል።', chapter: 'ምዕራፍ ፪' },
+      { word: 'ስነቃል', meaning: 'በቃል የሚተላለፉ ግጥሞች፣ ተረቶች፣ ምሳሌዎችና ዘፈኖች።', chapter: 'ምዕራፍ ፫' },
+      { word: 'ምት', meaning: 'በግጥም ወይም በዜማ ውስጥ ያለ የተመጣጠነ ቅצבና እንቅስቃሴ።', chapter: 'ምዕራፍ ፫' },
+      { word: 'ምርታማነት', meaning: 'ከተሰጠ መሬት ወይም ሀብት የሚገኝ የምርት መጠንና ጥራት።', chapter: 'ምዕራፍ ፬' },
+      { term: 'መስኖ', meaning: 'ሰብሎችን በተፈጥሮ ዝናብ ሳይወሰኑ በውኃ ማጠጣት።', word: 'መስኖ', chapter: 'ምዕራፍ ፬' },
+      { word: 'መስህብ', meaning: 'ሰዎችን የሚያስደንቅና እንዲጎበኙ የሚስብ የተፈጥሮ፣ ታሪክ ወይም ባህል ሀብት።', chapter: 'ምዕራፍ ፭' },
+      { word: 'ቅርስ', meaning: 'ከቀደሙት ትውልዶች የተላለፈ ታሪካዊ፣ ባህላዊ ወይም የተፈጥሮ ሀብት።', chapter: 'ምዕራፍ ፭' },
+      { word: 'አደንዛዥ ዕጽ', meaning: 'የአእምሮንና የአካልን ጤንነት የሚጎዳና የሚያሰክር/የሚያደነዝዝ ንጥረ ነገር።', chapter: 'ምዕራፍ ፮' },
+      { word: 'መድልዎ', meaning: 'በምክንያት አልባ ልዩነት አንድን ሰው ወይም ቡድን ማግለል።', chapter: 'ምዕራፍ ፯' },
+      { word: 'መቻቻል', meaning: 'ልዩነቶችን በትዕግሥትና በመከባበር አብሮ መኖርና መደማመጥ።', chapter: 'ምዕራፍ ፯' },
+      { word: 'ርኅራኄ', meaning: 'ለሌሎች የሚሰማ አዘኔታ፣ ፍቅርና ደጋፍ የመስጠት ስሜት።', chapter: 'ምዕራፍ ፰' },
+      { word: 'ቅጽል', meaning: 'የስምን ባህሪ፣ ቀለም፣ መጠን ወይም ሁኔታ የሚገልጽ የንግግር ክፍል።', chapter: 'ምዕራፍ ፰' },
+      { word: 'ልማዳዊ ተግባር', meaning: 'በማኅበረሰብ ውስጥ ተደጋግሞ የሚፈጸም የተለመደ ማኅበራዊ ወይም ባህላዊ ድርጊት።', chapter: 'ምዕራፍ ፱' },
+      { word: 'ማብቃት', meaning: 'በእውቀት፣ በክህሎትና በእድል በመደገፍ ራስን መቻልና መሳተፍ ማስቻል።', chapter: 'ምዕራፍ ፲' },
+      { word: 'ተሳትፎ', meaning: 'በትምህርት፣ በውይይትና በማኅበራዊ እንቅስቃሴ ንቁ ተካፋይ መሆን።', chapter: 'ምዕራፍ ፲' }
+    ];
+
+    const IDIOMS_ITEMS = [
+      { idiom: 'ራስን መቻል', meaning: 'በራስ ጥረት፣ እውቀትና ችሎታ መቆም ወይም መተዳደር።', example: 'በትምህርትና በክህሎት በመበርታት ራስን መቻል ይገባል።' },
+      { idiom: 'እጅ ለእጅ መያያዝ', meaning: 'በአንድነትና በትብብር መረዳዳትና አብሮ መሥራት።', example: 'አካባቢያችንን ለማልማት ሁላችንም እጅ ለእጅ ተያይዘን እንሥራ።' },
+      { idiom: 'ዓይን ማፍጠጥ', meaning: 'በድንጋጤ፣ በቁጣ ወይም በትኩረት በጥብቅ መመልከት።', example: 'ድንገተኛውን ነገር ሲያይ ዓይኑን አፈጠጠ።' },
+      { idiom: 'ቀኝ እጅ መሆን', meaning: 'ታማኝና በጣም የሚያግዝ ዋና ረዳት መሆን።', example: 'በቡድን ሥራው ጊዜ ሁሉ የቡድኑ ቀኝ እጅ ነበረች።' },
+      { idiom: 'ቃል ማጠፍ', meaning: 'የገቡትን ቃል ወይም ስምምነት ማፍረስ።', example: 'ታማኝ ሰው የገባውን ቃል አያጥፍም።' },
+      { idiom: 'ጆሮ ዳባ ልበስ ማለት', meaning: 'ምክርን ወይም ጥሪን ችላ ብሎ አለመስማት።', example: 'የጤና ምክርን ጆሮ ዳባ ልበስ ማለት ጉዳት ያመጣል።' },
+      { idiom: 'ልብ ማለት', meaning: 'በጥሞና ማስተዋል፣ ትኩረት መስጠትና ማሰብ።', example: 'መምህሩ ሲያስተምር በጥንቃቄ ልብ ብሎ ማዳመጥ ያስፈልጋል።' },
+      { idiom: 'ራስን መግዛት', meaning: 'ቁጣንና ስሜትን በማስተዋል መቆጣጠር።', example: 'በውይይት ወቅት ራስን መግዛት ሰላም ያመጣል።' }
+    ];
+
+    // Standard Ethiopic Fidel Chart rows (የፊደል ገበታ) with 7 orders (ግዕዝ፣ ካዕብ፣ ሳልስ፣ ራብዕ፣ ኃምስ፣ ሳድስ፣ ሳብዕ)
+    const FIDEL_ROWS = [
+      ['ሀ', 'ሁ', 'ሂ', 'ሃ', 'ሄ', 'ህ', 'ሆ'],
+      ['ለ', 'ሉ', 'ሊ', 'ላ', 'ሌ', 'ል', 'ሎ'],
+      ['ሐ', 'ሑ', 'ሒ', 'ሓ', 'ሔ', 'ሕ', 'ሐོ'],
+      ['መ', 'ሙ', 'ሚ', 'ማ', 'ሜ', 'ም', 'ሞ'],
+      ['ሠ', 'ሡ', 'ሢ', 'ሤ', 'ሤ', 'ሥ', 'ሡ'],
+      ['ረ', 'ሩ', 'ሪ', 'ራ', 'ሬ', 'ር', 'ሮ'],
+      ['ሰ', 'ሱ', 'ሲ', 'ሳ', 'ሴ', 'ስ', 'ሶ'],
+      ['ሸ', 'ሹ', 'ሺ', 'ሻ', 'ሼ', 'ሽ', 'ሾ'],
+      ['ቀ', 'ቁ', 'ቂ', 'ቃ', 'ቄ', 'ቅ', 'ቆ'],
+      ['በ', 'ቡ', 'ቢ', 'ባ', 'ቤ', 'ብ', 'ቦ'],
+      ['ቨ', 'ቩ', 'ቪ', 'ቫ', 'ቬ', 'ቭ', 'ቮ'],
+      ['ተ', 'ቱ', 'ቲ', 'ታ', 'ቴ', 'ት', 'ቶ'],
+      ['ቸ', 'ቹ', 'ቺ', 'ቻ', 'ቼ', 'ች', 'ቾ'],
+      ['ኃ', 'ሗ', 'ሇ', 'ሇ', 'ሇ', 'ሇ', 'ሇ'],
+      ['ነ', 'ኑ', 'ኒ', 'ና', 'ኔ', 'ን', 'ኖ'],
+      ['ኘ', 'ኙ', 'ኚ', 'ኛ', 'ኜ', 'ኝ', 'ኞ'],
+      ['አ', 'ኡ', 'ኢ', 'ኣ', 'ኤ', 'እ', 'ኦ'],
+      ['ከ', 'ኩ', 'ኪ', 'ካ', 'ኬ', 'ክ', 'ኮ'],
+      ['ኸ', 'ኹ', 'ኺ', 'ኻ', 'ኼ', 'ኽ', 'ኾ'],
+      ['ወ', 'ዉ', 'ዊ', 'ዋ', 'ዌ', 'ው', 'ዎ'],
+      ['ዐ', 'ዑ', 'ዒ', 'ዓ', 'ዔ', 'ዕ', 'ዖ'],
+      ['ዘ', 'ዙ', 'ዚ', 'ዛ', 'ዜ', 'ዝ', 'ዞ'],
+      ['ዠ', 'ዡ', 'ዢ', 'ዣ', 'ዤ', 'ዥ', 'ዦ'],
+      ['የ', 'ዩ', 'ዪ', 'ያ', 'ዬ', 'ይ', 'ዮ'],
+      ['ደ', 'ዱ', 'ዲ', 'ዳ', 'ዴ', 'ድ', 'ዶ'],
+      ['ጀ', 'ጁ', 'ጂ', 'ጃ', 'ጄ', 'ጅ', 'ጆ'],
+      ['ገ', 'ጉ', 'ጊ', 'ጋ', 'ጌ', 'ግ', 'ጎ'],
+      ['ጠ', 'ጡ', 'ጢ', 'ጣ', 'ጤ', 'ጥ', 'ጦ'],
+      ['ጨ', 'ጩ', 'ጪ', 'ጫ', 'ጬ', 'ጭ', 'ጮ'],
+      ['ጰ', 'ጱ', 'ጲ', 'ጳ', 'ጴ', 'ጵ', 'ጶ'],
+      ['ጸ', 'ጹ', 'ጺ', 'ጻ', 'ጼ', 'ጽ', 'ጾ'],
+      ['ፀ', 'ፂ', 'ፂ', 'ፃ', 'ፄ', 'ፅ', 'ፆ'],
+      ['ፈ', 'ፉ', 'ፊ', 'ፋ', 'ፌ', 'ፍ', 'ፎ'],
+      ['ፐ', 'ፑ', 'ፒ', 'ፓ', 'ፔ', 'ፕ', 'ፖ']
+    ];
+
+    const ETHIOPIC_NUMERALS = [
+      { geez: '፩', arabic: '1', amharic: 'አንድ' },
+      { geez: '፪', arabic: '2', amharic: 'ሁለት' },
+      { geez: '፫', arabic: '3', amharic: 'ሦስት' },
+      { geez: '፬', arabic: '4', amharic: 'አራት' },
+      { geez: '፭', arabic: '5', amharic: 'አምስት' },
+      { geez: '፮', arabic: '6', amharic: 'ስድስት' },
+      { geez: '፯', arabic: '7', amharic: 'ሰባት' },
+      { geez: '፰', arabic: '8', amharic: 'ስምንት' },
+      { geez: '፱', arabic: '9', amharic: 'ዘጠኝ' },
+      { geez: '፲', arabic: '10', amharic: 'አሥር' },
+      { geez: '፳', arabic: '20', amharic: 'ሃያ' },
+      { geez: '፴', arabic: '30', amharic: 'ሠላሳ' },
+      { geez: '፵', arabic: '40', amharic: 'አርባ' },
+      { geez: '፶', arabic: '50', amharic: 'ሃምሳ' },
+      { geez: '፷', arabic: '60', amharic: 'ስልሳ' },
+      { geez: '፸', arabic: '70', amharic: 'ሰባ' },
+      { geez: '፸፰', arabic: '78', amharic: 'ሰባ ስምንት' },
+      { geez: '፹', arabic: '80', amharic: 'ሰማንያ' },
+      { geez: '፺', arabic: '90', amharic: 'ዘጠና' },
+      { geez: '፻', arabic: '100', amharic: 'መቶ' },
+      { geez: '፻፶፬', arabic: '154', amharic: 'መቶ ሃምሳ አራት (የመጽሐፉ ገጽ)' }
+    ];
+
+    // ==================== APPLICATION STATE & PERSISTENCE ====================
+    const STORAGE_KEY = 'amharic_g6_study_hub_v1';
+
+    const defaultProgress = () => ({
+      currentView: 'home',
+      activeSessionId: STUDY_SESSIONS[0].id,
+      activeStep: 1, // 1: ማንበብና መረዳት, 2: ፍላሽ ካርዶች, 3: ጥያቄና መልስ
+      completedSessions: [], // array of session IDs
+      starsBySession: {}, // { [sessionId]: number }
+      selectedChapterFilter: 'ALL',
+      roadmapSearch: '',
+      appendixTab: 'glossary', // 'glossary' | 'idioms' | 'fidel' | 'numerals'
+      glossarySearch: '',
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      quizAnswers: {}, // { [sessionId]: { [questionIdx]: chosenIdx } }
+      darkMode: false
+    });
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultProgress();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultProgress(),
+          ...parsed,
+          completedSessions: Array.isArray(parsed.completedSessions) ? parsed.completedSessions : [],
+          starsBySession: parsed.starsBySession && typeof parsed.starsBySession === 'object' ? parsed.starsBySession : {},
+          quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === 'object' ? parsed.quizAnswers : {}
+        };
+      } catch (err) {
+        console.warn('Could not load saved progress:', err);
+        return defaultProgress();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save progress:', err);
+      }
+    }
+
+    function getTotalStars() {
+      return Object.values(state.starsBySession).reduce((acc, v) => acc + (Number(v) || 0), 0);
+    }
+
+    function getActiveSession() {
+      return STUDY_SESSIONS.find((s) => s.id === state.activeSessionId) || STUDY_SESSIONS[0];
+    }
+
+    function showToast(text, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      const iconEl = document.getElementById('toastIcon');
+      const textEl = document.getElementById('toastText');
+      if (!banner || !iconEl || !textEl) return;
+
+      iconEl.textContent = icon;
+      textEl.textContent = text;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2800);
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (state.darkMode) {
+        root.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+    }
+
+    function updateHeaderStats() {
+      const starsEl = document.getElementById('headerStarsCount');
+      const doneEl = document.getElementById('headerCompletedCount');
+      const totalEl = document.getElementById('headerTotalSessionsCount');
+
+      if (starsEl) starsEl.textContent = getTotalStars();
+      if (doneEl) doneEl.textContent = state.completedSessions.length;
+      if (totalEl) totalEl.textContent = STUDY_SESSIONS.length;
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-view') === state.currentView;
+        btn.className = isCurrent
+          ? 'nav-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-600 text-white shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap'
+          : 'nav-tab px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-white/70 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-700/60 transition-all flex items-center gap-1.5 whitespace-nowrap';
+      });
+    }
+
+    // ==================== NAVIGATION ACTIONS ====================
+    function navigateToView(viewName) {
+      state.currentView = viewName;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSession(sessionId, step = 1) {
+      const exists = STUDY_SESSIONS.some((s) => s.id === sessionId);
+      state.activeSessionId = exists ? sessionId : STUDY_SESSIONS[0].id;
+      state.activeStep = step;
+      state.flashcardIndex = 0;
+      state.flashcardFlipped = false;
+      state.currentView = 'session';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function markSessionCompleted(sessionId, earnedStars = 2) {
+      if (!state.completedSessions.includes(sessionId)) {
+        state.completedSessions.push(sessionId);
+      }
+      const prevStars = state.starsBySession[sessionId] || 0;
+      if (earnedStars > prevStars) {
+        state.starsBySession[sessionId] = earnedStars;
+      }
+      saveState();
+      updateHeaderStats();
+    }
+
+    // ==================== VIEW 1: HOME ====================
+    function renderHomeView() {
+      const totalSessions = STUDY_SESSIONS.length;
+      const completedCount = state.completedSessions.length;
+      const completionPct = Math.round((completedCount / totalSessions) * 100);
+      const stars = getTotalStars();
+
+      const nextSession =
+        STUDY_SESSIONS.find((s) => !state.completedSessions.includes(s.id)) ||
+        getActiveSession();
+
+      return `
+        <div class="space-y-8 sm:space-y-10">
+          <!-- Hero Welcome Banner -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white p-6 sm:p-10 shadow-elevated">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-bold text-amber-200 border border-white/20">
+                  <span>📘</span>
+                  <span>የ፮ኛ ክፍል አማርኛ እንደ መጀመሪያ ቋንቋ • ፲ ምዕራፍ (ገጽ ፩–፻፶፬)</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug tracking-tight">
+                  እንኳን ወደ የ፮ኛ ክፍል አማርኛ የጥናት ማዕከል በደህና መጡ!
+                </h1>
+
+                <p class="text-sm sm:text-base text-indigo-100 leading-relaxed max-w-2xl">
+                  ይህ ማዕከል ለፈተና መቀመኛ ብቻ ሳይሆን በእያንዳንዱ የጥናት ክፍለ ጊዜ ሀሳቡን በጥልቀት ለመረዳትና ለማስረጽ የተዘጋጀ ነው።
+                  እያንዳንዱን ርዕስ በ<strong>፫ ደረጃዎች</strong> — ማንበብና መረዳት፣ ፍላሽ ካርዶች እና ጥያቄና መልስ — በራስዎ ፍጥነት ያጥኑ።
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onclick="openSession('${nextSession.id}', 1)"
+                    class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center gap-2"
+                  >
+                    <span>🚀</span>
+                    <span>${completedCount > 0 ? 'ጥናትን ቀጥል' : 'ጥናት ጀምር'} (${nextSession.chapterTitle})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="navigateToView('roadmap')"
+                    class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm sm:text-base border border-white/25 backdrop-blur-sm transition-all flex items-center gap-2"
+                  >
+                    <span>🗺️</span>
+                    <span>የ፲ ምዕራፍ ፍኖተ ካርታ</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Summary Card inside Hero -->
+              <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-indigo-100">የአጠቃላይ ጥናት እድገት</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 text-xs font-extrabold border border-emerald-300/30">
+                    ${completionPct}% ተጠናቋል
+                  </span>
+                </div>
+
+                <div class="w-full h-3.5 rounded-full bg-slate-950/40 overflow-hidden p-0.5">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-emerald-400 transition-all duration-500"
+                    style="width: ${completionPct}%"
+                  ></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="bg-slate-950/30 rounded-2xl p-3 border border-white/10">
+                    <div class="text-xl sm:text-2xl font-extrabold text-amber-300">${stars}</div>
+                    <div class="text-xs text-indigo-100 mt-0.5">ኮከቦች ⭐</div>
+                  </div>
+                  <div class="bg-slate-950/30 rounded-2xl p-3 border border-white/10">
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-300">${completedCount}</div>
+                    <div class="text-xs text-indigo-100 mt-0.5">የተጠናቀቁ</div>
+                  </div>
+                  <div class="bg-slate-950/30 rounded-2xl p-3 border border-white/10">
+                    <div class="text-xl sm:text-2xl font-extrabold text-white">${totalSessions}</div>
+                    <div class="text-xs text-indigo-100 mt-0.5">ክፍለ ጊዜያት</div>
+                  </div>
+                </div>
+
+                <div class="pt-1 border-t border-white/15 text-xs sm:text-sm text-indigo-100 flex items-center justify-between">
+                  <span>ቀጣይ ርዕስ፦ <strong>${nextSession.title}</strong></span>
+                  <span class="text-amber-200 font-bold shrink-0 ml-2">${nextSession.pageRange}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3-Step Study Loop Explanation -->
+          <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                  የአንድ ክፍለ ጊዜ የ፫ ደረጃ ጥናት ሥርዓት
+                </h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                  በአንድ ጊዜ አንድ ርዕስ በጥልቀት በመረዳት ሀሳቡን በአእምሮዎ ያጽኑ
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-card">
+                <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 font-extrabold text-lg flex items-center justify-center mb-4">
+                  ፩
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">
+                  ፩. ማንበብና መረዳት
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ግልጽ የጥናት ማስታወሻዎችን፣ የማዳመጥና የንባብ ማጠቃለያዎችን፣ አዳዲስ ቃላትን፣ የሰዋስው ብልሃቶችንና ዋና ፍሬ ሐሳብን በተረጋጋ ሁኔታ ያንብቡ።
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-card">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-extrabold text-lg flex items-center justify-center mb-4">
+                  ፪
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">
+                  ፪. ፍላሽ ካርዶች
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ካርዶቹን በመገልበጥ (Flip) የተማሩትን ሀሳብና ቃል ፍቺ ራስዎን ጠይቀው ያስታውሱ፤ ትውስታዎን በንቃት ይለማመዱ።
+                </p>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-card">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-extrabold text-lg flex items-center justify-center mb-4">
+                  ፫
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">
+                  ፫. ጥያቄና መልስ
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  የርዕሱን ጥያቄዎች በመመለስ ፈጣን ማብራሪያ ያግኙ፣ የተረዱትን ያረጋግጡ እና ኮከቦችን በመሰብሰብ ክፍለ ጊዜውን ያጠናቅቁ።
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Quick Access to Appendix & Roadmap -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-card flex flex-col justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 mb-3">
+                  ምዕራፍ ፩ – ፲ • ፳ ክፍለ ጊዜያት
+                </span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">
+                  የሙሉ መጽሐፉ የጥናት ፍኖተ ካርታ
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                  ከባህላዊ ልብሶች እስከ ሴቶችን ማብቃት ድረስ ያሉትን አስር ምዕራፎች በንዑስ ርዕስ ደረጃ ይመልከቱ፣ ይፈልጉና ወደሚፈልጉት ክፍለ ጊዜ ይግቡ።
+                </p>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onclick="navigateToView('roadmap')"
+                  class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-colors"
+                >
+                  ፍኖተ ካርታውን ክፈት →
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-card flex flex-col justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 mb-3">
+                  ተጨማሪ ማጣቀሻ • ገጽ ፻፵፯–፻፶፬
+                </span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">
+                  የቃላት ፍቺ፣ ፈሊጣዊ አነጋገር፣ ፊደልና ቁጥሮች
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                  የመጽሐፉን ማጣቀሻ ክፍሎች በአንድ ቦታ ያግኙ፦ የቃላት መዝገብ፣ ፈሊጣዊ አነጋገሮች ከምሳሌ ጋር፣ የፊደል ገበታ እና የኢትዮጵያ ግዕዝ ቁጥሮች።
+                </p>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onclick="navigateToView('appendix')"
+                  class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-brand-700 dark:hover:bg-brand-600 text-white text-sm font-bold transition-colors"
+                >
+                  ማጣቀሻውን ይመልከቱ →
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ==================== VIEW 2: ROADMAP ====================
+    function renderRoadmapView() {
+      const chapters = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const searchLower = (state.roadmapSearch || '').trim().toLowerCase();
+
+      const filteredSessions = STUDY_SESSIONS.filter((s) => {
+        const matchesChapter =
+          state.selectedChapterFilter === 'ALL' || Number(state.selectedChapterFilter) === s.chapter;
+        if (!matchesChapter) return false;
+        if (!searchLower) return true;
+        const haystack = `${s.title} ${s.chapterTitle} ${s.chapterSub} ${s.summary} ${s.pageRange}`.toLowerCase();
+        return haystack.includes(searchLower);
+      });
+
+      return `
+        <div class="space-y-6 sm:space-y-8">
+          <!-- Roadmap Header & Filter Bar -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                  የጥናት ፍኖተ ካርታ (ምዕራፍ ፩ – ፲)
+                </h1>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  አጭር ንዑስ ክፍሎች ለአንድ ክፍለ ጊዜ ተስማሚ እንዲሆኑ ተቀናብረዋል • ጠቅላላ ${STUDY_SESSIONS.length} የጥናት ክፍለ ጊዜያት
+                </p>
+              </div>
+
+              <div class="w-full md:w-72">
+                <input
+                  id="roadmapSearchInput"
+                  type="text"
+                  value="${escapeHtml(state.roadmapSearch)}"
+                  placeholder="ርዕስ ወይም ምዕራፍ ፈልግ..."
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                />
+              </div>
+            </div>
+
+            <!-- Chapter Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              <button
+                type="button"
+                onclick="setChapterFilter('ALL')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
+                  state.selectedChapterFilter === 'ALL'
+                    ? 'bg-brand-600 text-white'
+                    : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                }"
+              >
+                ሁሉም ምዕራፍ (፲)
+              </button>
+              ${chapters
+                .map((ch) => {
+                  const chSessions = STUDY_SESSIONS.filter((s) => s.chapter === ch);
+                  const chTitle = chSessions[0]?.chapterTitle || '';
+                  const active = Number(state.selectedChapterFilter) === ch;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setChapterFilter(${ch})"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
+                        active
+                          ? 'bg-brand-600 text-white'
+                          : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                      }"
+                    >
+                      ምዕራፍ ${ETHIOPIC_CHAPTER_NUMERALS[ch - 1]} • ${chTitle}
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Sessions Grid -->
+          ${
+            filteredSessions.length === 0
+              ? `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800">
+                  <p class="text-lg font-bold text-slate-700 dark:text-slate-300">ምንም የሚመሳሰል ክፍለ ጊዜ አልተገኘም።</p>
+                  <button
+                    type="button"
+                    onclick="resetRoadmapFilters()"
+                    class="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold"
+                  >
+                    ማጣሪያ አጽዳ
+                  </button>
+                </div>
+              `
+              : `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  ${filteredSessions
+                    .map((s) => {
+                      const isDone = state.completedSessions.includes(s.id);
+                      const earned = state.starsBySession[s.id] || 0;
+                      return `
+                        <article class="bg-white dark:bg-slate-900 rounded-3xl p-6 border ${
+                          isDone
+                            ? 'border-emerald-300 dark:border-emerald-700/70'
+                            : 'border-slate-200/80 dark:border-slate-800'
+                        } shadow-card hover:shadow-elevated transition-all flex flex-col justify-between gap-4">
+                          <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-brand-50 text-brand-700 dark:bg-brand-950/70 dark:text-brand-300">
+                                ምዕራፍ ${ETHIOPIC_CHAPTER_NUMERALS[s.chapter - 1]}፦ ${s.chapterTitle}
+                              </span>
+                              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                                ${s.pageRange} • ክፍለ ጊዜ ${s.sessionNumber}
+                              </span>
+                            </div>
+
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                              ${s.title}
+                            </h3>
+
+                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/40 px-3 py-1.5 rounded-xl inline-block">
+                              📌 ${s.mergedNote}
+                            </p>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                              ${s.summary}
+                            </p>
+                          </div>
+
+                          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2 text-xs font-bold">
+                              ${
+                                isDone
+                                  ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">✓ ተጠናቋል</span>`
+                                  : `<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">ለጥናት ዝግጁ</span>`
+                              }
+                              ${
+                                earned > 0
+                                  ? `<span class="text-amber-600 dark:text-amber-400">⭐ ${earned}</span>`
+                                  : ''
+                              }
+                            </div>
+
+                            <button
+                              type="button"
+                              onclick="openSession('${s.id}', 1)"
+                              class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition-colors"
+                            >
+                              ${isDone ? 'እንደገና አጥና' : 'ክፍለ ጊዜውን ጀምር'} →
+                            </button>
+                          </div>
+                        </article>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `
+          }
+        </div>
+      `;
+    }
+
+    // ==================== VIEW 3: ACTIVE STUDY SESSION ====================
+    function renderSessionView() {
+      const session = getActiveSession();
+      const idx = STUDY_SESSIONS.findIndex((s) => s.id === session.id);
+      const prevSession = idx > 0 ? STUDY_SESSIONS[idx - 1] : null;
+      const nextSession = idx < STUDY_SESSIONS.length - 1 ? STUDY_SESSIONS[idx + 1] : null;
+      const isCompleted = state.completedSessions.includes(session.id);
+      const earnedStars = state.starsBySession[session.id] || 0;
+
+      return `
+        <div class="space-y-6 sm:space-y-8">
+          <!-- Top Session Selector & Breadcrumb -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-brand-100 text-brand-800 dark:bg-brand-900/60 dark:text-brand-200">
+                    ምዕራፍ ${ETHIOPIC_CHAPTER_NUMERALS[session.chapter - 1]}፦ ${session.chapterTitle}
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    ${session.pageRange}
+                  </span>
+                  ${
+                    isCompleted
+                      ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">✓ የተጠናቀቀ (${earnedStars} ⭐)</span>`
+                      : ''
+                  }
+                </div>
+
+                <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                  ${session.title}
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  ${session.chapterSub} • ${session.mergedNote}
+                </p>
+              </div>
+
+              <!-- Jump to Any Session Dropdown -->
+              <div class="w-full lg:w-80 shrink-0">
+                <label for="sessionPicker" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+                  የጥናት ክፍለ ጊዜ ይምረጡ (${idx + 1}/${STUDY_SESSIONS.length})
+                </label>
+                <select
+                  id="sessionPicker"
+                  onchange="openSession(this.value, 1)"
+                  class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                >
+                  ${STUDY_SESSIONS.map(
+                    (s) =>
+                      `<option value="${s.id}" ${s.id === session.id ? 'selected' : ''}>${s.sessionNumber}. [ምዕራፍ ${
+                        ETHIOPIC_CHAPTER_NUMERALS[s.chapter - 1]
+                      }] ${s.title}</option>`
+                  ).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- 3-Step Learning Loop Stepper -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              ${[
+                { step: 1, num: '፩', label: 'ማንበብና መረዳት', desc: 'ማስታወሻ፣ ቃላትና ሰዋስው' },
+                { step: 2, num: '፪', label: 'ፍላሽ ካርዶች', desc: 'በራስ መጠየቅና ማስታወስ' },
+                { step: 3, num: '፫', label: 'ጥያቄና መልስ', desc: 'ሀሳብን ማጽናትና ኮከብ ማግኘት' }
+              ]
+                .map((st) => {
+                  const active = state.activeStep === st.step;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setSessionStep(${st.step})"
+                      class="p-3.5 sm:p-4 rounded-2xl text-left border transition-all flex items-center gap-3.5 ${
+                        active
+                          ? 'bg-brand-600 text-white border-brand-600 shadow-md'
+                          : 'bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200/80 dark:border-slate-700'
+                      }"
+                    >
+                      <div class="w-9 h-9 rounded-xl font-extrabold text-base flex items-center justify-center shrink-0 ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : 'bg-brand-100 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300'
+                      }">
+                        ${st.num}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-base font-extrabold truncate">${st.label}</div>
+                        <div class="text-xs truncate ${active ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}">
+                          ${st.desc}
+                        </div>
+                      </div>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Step Content Body -->
+          <div id="stepContentContainer">
+            ${
+              state.activeStep === 1
+                ? renderStepOneNotes(session)
+                : state.activeStep === 2
+                ? renderStepTwoFlashcards(session)
+                : renderStepThreeQuiz(session)
+            }
+          </div>
+
+          <!-- Bottom Session Navigation Bar -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-card flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              ${
+                prevSession
+                  ? `<button
+                      type="button"
+                      onclick="openSession('${prevSession.id}', 1)"
+                      class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      ← ቀዳሚ፦ ${prevSession.title}
+                    </button>`
+                  : `<button
+                      type="button"
+                      onclick="navigateToView('roadmap')"
+                      class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      ← ወደ ፍኖተ ካርታ
+                    </button>`
+              }
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              ${
+                state.activeStep < 3
+                  ? `<button
+                      type="button"
+                      onclick="setSessionStep(${state.activeStep + 1})"
+                      class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold transition-colors"
+                    >
+                      ቀጣይ ደረጃ (${state.activeStep + 1}/፫) →
+                    </button>`
+                  : ''
+              }
+              ${
+                nextSession
+                  ? `<button
+                      type="button"
+                      onclick="openSession('${nextSession.id}', 1)"
+                      class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-700 dark:hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      ቀጣይ ክፍለ ጊዜ →
+                    </button>`
+                  : `<button
+                      type="button"
+                      onclick="navigateToView('appendix')"
+                      class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold transition-colors"
+                    >
+                      📚 ተጨማሪ ማጣቀሻ ይመልከቱ
+                    </button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Step 1: Reading & Understanding Notes ----------
+    function renderStepOneNotes(session) {
+      return `
+        <div class="space-y-6">
+          <!-- Overview Box -->
+          <div class="bg-brand-50/80 dark:bg-brand-950/35 border border-brand-200/80 dark:border-brand-800/60 rounded-3xl p-5 sm:p-6">
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-900 dark:text-brand-200 mb-1.5 flex items-center gap-2">
+              <span>🎯</span>
+              <span>የክፍለ ጊዜው ፍሬ ሐሳብና ዓላማ</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              ${session.summary}
+            </p>
+          </div>
+
+          <!-- Detailed Study Notes -->
+          <div class="space-y-4">
+            ${session.notes
+              .map(
+                (note, i) => `
+                  <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card">
+                    <div class="flex items-center gap-3 mb-2.5">
+                      <span class="w-7 h-7 rounded-xl bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-xs font-extrabold flex items-center justify-center">
+                        ${i + 1}
+                      </span>
+                      <h3 class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                        ${note.heading}
+                      </h3>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-8">
+                      ${note.body}
+                    </p>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+
+          <!-- Key Vocabulary Grid -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-4">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>📝</span>
+              <span>ቁልፍ ቃላትና ፍቺያቸው</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${session.vocabulary
+                .map(
+                  (v) => `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                      <div class="text-base font-extrabold text-brand-700 dark:text-brand-300 mb-1">
+                        ${v.term}
+                      </div>
+                      <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        ${v.meaning}
+                      </p>
+                    </div>
+                  `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Grammar & Practical Takeaway -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-indigo-800 dark:text-indigo-300 flex items-center gap-2">
+                <span>📐</span>
+                <span>የቋንቋና የሰዋስው ማስታወሻ፦ ${session.grammar.title}</span>
+              </h3>
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                ${session.grammar.explanation}
+              </p>
+            </div>
+
+            <div class="bg-emerald-50/90 dark:bg-emerald-950/35 rounded-3xl p-5 sm:p-6 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
+                <span>🌱</span>
+                <span>የሕይወትና የጥናት መልዕክት (Takeaway)</span>
+              </h3>
+              <p class="text-sm sm:text-base font-semibold text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                ${session.takeaway}
+              </p>
+            </div>
+          </div>
+
+          <!-- Proceed to Step 2 Button -->
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="setSessionStep(2)"
+              class="px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm sm:text-base shadow-md transition-all"
+            >
+              ወደ ደረጃ ፪፦ ፍላሽ ካርዶች ይለፉ →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Step 2: Interactive 3D Flashcards ----------
+    function renderStepTwoFlashcards(session) {
+      const cards = session.flashcards || [];
+      const total = cards.length;
+      const safeIdx = Math.max(0, Math.min(state.flashcardIndex, total - 1));
+      const card = cards[safeIdx];
+
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                ፪. የንቁ ማስታወስ ፍላሽ ካርዶች
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                ጥያቄውን ካሰቡ በኋላ ካርዱን በመንካት መልሱን ያረጋግጡ
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200 self-start sm:self-auto">
+              ካርድ ${safeIdx + 1} ከ ${total}
+            </span>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div
+            onclick="toggleFlashcardFlip()"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlashcardFlip();}"
+            class="perspective-1200 cursor-pointer select-none focus:outline-none"
+            aria-label="ፍላሽ ካርድ ገልብጥ"
+          >
+            <div class="flashcard-inner transform-style-3d relative min-h-[250px] sm:min-h-[290px] w-full ${
+              state.flashcardFlipped ? 'rotate-y-180' : ''
+            }">
+              <!-- Front Side (Question / Prompt) -->
+              <div class="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-indigo-900 text-white p-6 sm:p-10 flex flex-col items-center justify-center text-center shadow-elevated">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-amber-200 mb-4">
+                  ጥያቄ / ጽንሰ ሀሳብ
+                </span>
+                <p class="text-lg sm:text-2xl font-extrabold leading-relaxed max-w-2xl">
+                  ${card.front}
+                </p>
+                <span class="mt-6 text-xs text-indigo-200 font-semibold">
+                  ↻ መልሱን ለማየት እዚህ ይጫኑ
+                </span>
+              </div>
+
+              <!-- Back Side (Answer / Explanation) -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 text-white p-6 sm:p-10 flex flex-col items-center justify-center text-center shadow-elevated">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-emerald-100 mb-4">
+                  መልስና ማብራሪያ
+                </span>
+                <p class="text-base sm:text-xl font-bold leading-relaxed max-w-2xl">
+                  ${card.back}
+                </p>
+                <span class="mt-6 text-xs text-emerald-100 font-semibold">
+                  ↻ ወደ ጥያቄው ለመመለስ ይጫኑ
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flashcard Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                onclick="prevFlashcard(${total})"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-bold transition-colors"
+              >
+                ← ቀዳሚ ካርድ
+              </button>
+              <button
+                type="button"
+                onclick="toggleFlashcardFlip()"
+                class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-900 dark:text-amber-200 text-sm font-extrabold transition-colors"
+              >
+                🔄 ገልብጥ
+              </button>
+              <button
+                type="button"
+                onclick="nextFlashcard(${total})"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-bold transition-colors"
+              >
+                ቀጣይ ካርድ →
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="setSessionStep(3)"
+              class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold transition-colors"
+            >
+              ወደ ደረጃ ፫፦ ጥያቄና መልስ →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Step 3: Interactive Quiz & Solidification ----------
+    function renderStepThreeQuiz(session) {
+      const questions = session.quiz || [];
+      const sessionAnswers = state.quizAnswers[session.id] || {};
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      questions.forEach((q, qIdx) => {
+        const chosen = sessionAnswers[qIdx];
+        if (typeof chosen === 'number') {
+          answeredCount += 1;
+          if (chosen === q.correctIndex) correctCount += 1;
+        }
+      });
+
+      const allAnswered = questions.length > 0 && answeredCount === questions.length;
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                ፫. ሀሳብን ማጽናት — ጥያቄና መልስ
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                እያንዳንዱን ጥያቄ ይመልሱና ማብራሪያውን በማንበብ የተማሩትን ያጽኑ
+              </p>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-800 dark:text-brand-200 text-xs sm:text-sm font-extrabold">
+              ውጤት፦ ${correctCount}/${questions.length} ትክክል
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            ${questions
+              .map((q, qIdx) => {
+                const chosen = sessionAnswers[qIdx];
+                const hasAnswered = typeof chosen === 'number';
+                const isCorrect = hasAnswered && chosen === q.correctIndex;
+
+                return `
+                  <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-4">
+                    <div class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                      ${qIdx + 1}. ${q.question}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      ${q.options
+                        .map((opt, oIdx) => {
+                          let btnClass =
+                            'bg-slate-50 hover:bg-brand-50 dark:bg-slate-800/70 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700';
+
+                          if (hasAnswered) {
+                            if (oIdx === q.correctIndex) {
+                              btnClass =
+                                'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-950 dark:text-emerald-200 border-emerald-500 ring-2 ring-emerald-500/30';
+                            } else if (oIdx === chosen) {
+                              btnClass =
+                                'bg-rose-100 dark:bg-rose-950/70 text-rose-950 dark:text-rose-200 border-rose-500';
+                            } else {
+                              btnClass =
+                                'bg-slate-50/60 dark:bg-slate-900 text-slate-400 dark:text-slate-500 border-slate-200/60 dark:border-slate-800';
+                            }
+                          }
+
+                          return `
+                            <button
+                              type="button"
+                              onclick="selectQuizOption('${session.id}', ${qIdx}, ${oIdx})"
+                              class="p-3.5 sm:p-4 rounded-2xl border text-left text-sm sm:text-base font-bold transition-all flex items-center justify-between gap-2 ${btnClass}"
+                            >
+                              <span>${opt}</span>
+                              ${
+                                hasAnswered && oIdx === q.correctIndex
+                                  ? '<span class="text-emerald-600 dark:text-emerald-400 font-extrabold">✓</span>'
+                                  : hasAnswered && oIdx === chosen && oIdx !== q.correctIndex
+                                  ? '<span class="text-rose-600 dark:text-rose-400 font-extrabold">✕</span>'
+                                  : ''
+                              }
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+
+                    ${
+                      hasAnswered
+                        ? `
+                          <div class="p-4 rounded-2xl text-sm leading-relaxed ${
+                            isCorrect
+                              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/60'
+                              : 'bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 border border-amber-200 dark:border-amber-800/60'
+                          }">
+                            <div class="font-extrabold mb-1">
+                              ${isCorrect ? '🎉 ትክክል! በጣም ጥሩ!' : '💡 ማብራሪያ፦'}
+                            </div>
+                            <p>${q.explanation}</p>
+                          </div>
+                        `
+                        : ''
+                    }
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <!-- Session Completion Box -->
+          <div class="bg-gradient-to-r from-brand-700 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 shadow-elevated flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center md:text-left">
+              <h3 class="text-lg sm:text-xl font-extrabold">
+                ${
+                  allAnswered
+                    ? `በርቱ! ${correctCount}/${questions.length} መልሰዋል — ክፍለ ጊዜውን ያጠናቅቁ`
+                    : 'ሁሉንም ጥያቄዎች ሲመልሱ ክፍለ ጊዜውን ያጠናቅቁ'
+                }
+              </h3>
+              <p class="text-xs sm:text-sm text-indigo-100">
+                በትክክለኛ መልሶች መሠረት እስከ ፫ ኮከቦች (⭐⭐⭐) ያገኛሉ፤ የተማሩትን ሀሳብም ያጸናሉ።
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              ${
+                answeredCount > 0
+                  ? `<button
+                      type="button"
+                      onclick="retrySessionQuiz('${session.id}')"
+                      class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      🔄 እንደገና ሞክር
+                    </button>`
+                  : ''
+              }
+              <button
+                type="button"
+                onclick="completeCurrentSession('${session.id}', ${correctCount}, ${questions.length})"
+                class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold shadow-md transition-all"
+              >
+                ⭐ ክፍለ ጊዜውን አጠናቅቅ
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== VIEW 4: APPENDIX (ገጽ ፻፵፯–፻፶፬) ====================
+    function renderAppendixView() {
+      const tab = state.appendixTab || 'glossary';
+
+      return `
+        <div class="space-y-6 sm:space-y-8">
+          <!-- Appendix Header -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200 mb-2">
+                ተጨማሪ ማጣቀሻ • የመጽሐፉ መጨረሻ (ገጽ ፻፵፯–፻፶፬)
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                የቃላት ፍቺ፣ ፈሊጣዊ አነጋገር፣ የፊደል ገበታና የኢትዮጵያ ቁጥሮች
+              </h1>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                በጥናትና በንባብ ጊዜ የሚያስፈልጉ ቋሚ ማጣቀሻዎችን በቀላሉ ይመልከቱ
+              </p>
+            </div>
+
+            <!-- Appendix Sub-tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              ${[
+                { id: 'glossary', label: '📖 የቃላት ፍቺ' },
+                { id: 'idioms', label: '💬 ፈሊጣዊ አነጋገሮች' },
+                { id: 'fidel', label: '🔤 የፊደል ገበታ' },
+                { id: 'numerals', label: '🔢 የኢትዮጵያ ቁጥሮች' }
+              ]
+                .map((t) => {
+                  const active = tab === t.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setAppendixTab('${t.id}')"
+                      class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-colors ${
+                        active
+                          ? 'bg-brand-600 text-white shadow-sm'
+                          : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
+                      }"
+                    >
+                      ${t.label}
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Active Appendix Tab Content -->
+          ${
+            tab === 'glossary'
+              ? renderGlossaryTab()
+              : tab === 'idioms'
+              ? renderIdiomsTab()
+              : tab === 'fidel'
+              ? renderFidelTab()
+              : renderNumeralsTab()
+          }
+        </div>
+      `;
+    }
+
+    function renderGlossaryTab() {
+      const q = (state.glossarySearch || '').trim().toLowerCase();
+      const items = GLOSSARY_ITEMS.filter(
+        (item) =>
+          !q ||
+          item.word.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.chapter.toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              የቁልፍ ቃላት መዝገብ (${items.length} ቃላት)
+            </h2>
+            <input
+              id="glossarySearchInput"
+              type="text"
+              value="${escapeHtml(state.glossarySearch)}"
+              placeholder="ቃል ወይም ፍቺ ፈልግ..."
+              class="w-full sm:w-72 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${items
+              .map(
+                (item) => `
+                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-base font-extrabold text-brand-700 dark:text-brand-300">${item.word}</span>
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                        ${item.chapter}
+                      </span>
+                    </div>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${item.meaning}</p>
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIdiomsTab() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${IDIOMS_ITEMS.map(
+            (item) => `
+              <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-2.5">
+                <div class="text-base sm:text-lg font-extrabold text-brand-700 dark:text-brand-300">
+                  «${item.idiom}»
+                </div>
+                <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <strong>ፍቺ፦</strong> ${item.meaning}
+                </p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/70 p-3 rounded-2xl">
+                  <strong>ምሳሌ፦</strong> ${item.example}
+                </p>
+              </div>
+            `
+          ).join('')}
+        </div>
+      `;
+    }
+
+    function renderFidelTab() {
+      const orders = ['ግዕዝ', 'ካዕብ', 'ሳልስ', 'ራብዕ', 'ኃምስ', 'ሳድስ', 'ሳብዕ'];
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              የአማርኛ የፊደል ገበታ (፯ቱ ቅርጾች)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              ለትክክለኛ አጻጻፍና ንባብ የፊደላትን ቅርጽና ድምጽ በቀላሉ ይከታተሉ
+            </p>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-center border-collapse">
+              <thead>
+                <tr class="bg-brand-600 text-white text-xs sm:text-sm">
+                  <th class="p-2.5 sm:p-3 font-extrabold">መስመር</th>
+                  ${orders.map((o) => `<th class="p-2.5 sm:p-3 font-extrabold">${o}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm sm:text-lg font-bold">
+                ${FIDEL_ROWS.map(
+                  (row, rIdx) => `
+                    <tr class="hover:bg-brand-50/60 dark:hover:bg-slate-800/60 transition-colors">
+                      <td class="p-2 text-xs font-extrabold text-slate-400 bg-slate-50 dark:bg-slate-800/40">${rIdx + 1}</td>
+                      ${row
+                        .map(
+                          (ch) =>
+                            `<td class="p-2 sm:p-2.5 text-slate-900 dark:text-slate-100">${ch}</td>`
+                        )
+                        .join('')}
+                    </tr>
+                  `
+                ).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNumeralsTab() {
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card space-y-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              የኢትዮጵያ (ግዕዝ) ቁጥሮች ማጣቀሻ
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              በመጽሐፉ ውስጥ ያሉትን የምዕራፍና የገጽ ቁጥሮች በቀላሉ ያንብቡ
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+            ${ETHIOPIC_NUMERALS.map(
+              (n) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-center space-y-1">
+                  <div class="text-2xl sm:text-3xl font-extrabold text-brand-700 dark:text-brand-300">${n.geez}</div>
+                  <div class="text-xs font-extrabold text-slate-500 dark:text-slate-400">(${n.arabic})</div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 pt-0.5">${n.amharic}</div>
+                </div>
+              `
+            ).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== EVENT HANDLERS & HELPERS ====================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function setSessionStep(step) {
+      state.activeStep = step;
+      state.flashcardFlipped = false;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFlashcardFlip() {
+      state.flashcardFlipped = !state.flashcardFlipped;
+      saveState();
+      renderApp();
+    }
+
+    function nextFlashcard(total) {
+      state.flashcardIndex = (state.flashcardIndex + 1) % total;
+      state.flashcardFlipped = false;
+      saveState();
+      renderApp();
+    }
+
+    function prevFlashcard(total) {
+      state.flashcardIndex = (state.flashcardIndex - 1 + total) % total;
+      state.flashcardFlipped = false;
+      saveState();
+      renderApp();
+    }
+
+    function selectQuizOption(sessionId, questionIdx, optionIdx) {
+      if (!state.quizAnswers[sessionId]) {
+        state.quizAnswers[sessionId] = {};
+      }
+      state.quizAnswers[sessionId][questionIdx] = optionIdx;
+      saveState();
+      renderApp();
+    }
+
+    function retrySessionQuiz(sessionId) {
+      state.quizAnswers[sessionId] = {};
+      saveState();
+      renderApp();
+      showToast('ጥያቄዎቹን እንደገና መሞከር ይችላሉ።', '🔄');
+    }
+
+    function completeCurrentSession(sessionId, correctCount, totalQuestions) {
+      let starsEarned = 1;
+      if (totalQuestions > 0) {
+        const ratio = correctCount / totalQuestions;
+        if (ratio >= 1) starsEarned = 3;
+        else if (ratio >= 0.66) starsEarned = 2;
+        else starsEarned = 1;
+      }
+
+      markSessionCompleted(sessionId, starsEarned);
+      renderApp();
+      showToast(`ክፍለ ጊዜው ተጠናቋል! ${starsEarned} ኮከብ (⭐) አግኝተዋል።`, '⭐');
+    }
+
+    function setChapterFilter(filterVal) {
+      state.selectedChapterFilter = filterVal;
+      saveState();
+      renderApp();
+    }
+
+    function resetRoadmapFilters() {
+      state.selectedChapterFilter = 'ALL';
+      state.roadmapSearch = '';
+      saveState();
+      renderApp();
+    }
+
+    function setAppendixTab(tabName) {
+      state.appendixTab = tabName;
+      saveState();
+      renderApp();
+    }
+
+    function attachDynamicListeners() {
+      const roadmapInput = document.getElementById('roadmapSearchInput');
+      if (roadmapInput) {
+        roadmapInput.addEventListener('input', (e) => {
+          state.roadmapSearch = e.target.value;
+          saveState();
+          renderApp();
+          // Restore focus & caret to end
+          const updated = document.getElementById('roadmapSearchInput');
+          if (updated) {
+            updated.focus();
+            const len = updated.value.length;
+            updated.setSelectionRange(len, len);
+          }
+        });
+      }
+
+      const glossaryInput = document.getElementById('glossarySearchInput');
+      if (glossaryInput) {
+        glossaryInput.addEventListener('input', (e) => {
+          state.glossarySearch = e.target.value;
+          saveState();
+          renderApp();
+          const updated = document.getElementById('glossarySearchInput');
+          if (updated) {
+            updated.focus();
+            const len = updated.value.length;
+            updated.setSelectionRange(len, len);
+          }
+        });
+      }
+    }
+
+    function renderApp() {
+      applyTheme();
+      updateHeaderStats();
+
+      const mainEl = document.getElementById('appMain');
+      if (!mainEl) return;
+
+      if (state.currentView === 'roadmap') {
+        mainEl.innerHTML = renderRoadmapView();
+      } else if (state.currentView === 'session') {
+        mainEl.innerHTML = renderSessionView();
+      } else if (state.currentView === 'appendix') {
+        mainEl.innerHTML = renderAppendixView();
+      } else {
+        mainEl.innerHTML = renderHomeView();
+      }
+
+      attachDynamicListeners();
+    }
+
+    // ==================== GLOBAL CONTROLS INITIALIZATION ====================
+    function initGlobalControls() {
+      document.getElementById('brandHomeBtn')?.addEventListener('click', () => navigateToView('home'));
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetView = btn.getAttribute('data-view');
+          if (targetView) navigateToView(targetView);
+        });
+      });
+
+      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+        showToast(state.darkMode ? 'የሌሊት ገጽታ ተመርጧል' : 'የቀን ገጽታ ተመርጧል', state.darkMode ? '🌙' : '☀️');
+      });
+
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('openResetModalBtn')?.addEventListener('click', () => {
+        resetModal?.classList.remove('hidden');
+        resetModal?.classList.add('flex');
+      });
+
+      document.getElementById('cancelResetBtn')?.addEventListener('click', () => {
+        resetModal?.classList.add('hidden');
+        resetModal?.classList.remove('flex');
+      });
+
+      document.getElementById('confirmResetBtn')?.addEventListener('click', () => {
+        const keepDark = state.darkMode;
+        state = {
+          ...defaultProgress(),
+          darkMode: keepDark
+        };
+        saveState();
+        resetModal?.classList.add('hidden');
+        resetModal?.classList.remove('flex');
+        renderApp();
+        showToast('የጥናት እድገቱ ዳግም ተጀምሯል።', '🗑️');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initGlobalControls();
+      renderApp();
+    });
+  </script>
+</body>
+</html>

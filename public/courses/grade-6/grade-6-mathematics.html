@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="am" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ሒሳብ የተማሪ መጽሐፍ 6ኛ ክፍል — የራስ ጥናት መተግበሪያ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font: Noto Sans Ethiopic for crisp Amharic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            ethiopic: ['"Noto Sans Ethiopic"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Noto Sans Ethiopic"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              800: '#312e81',
+              900: '#1e1b4b',
+            },
+            accent: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            warm: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 25px -5px rgba(30, 27, 75, 0.08), 0 8px 10px -6px rgba(30, 27, 75, 0.04)',
+            card: '0 4px 16px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      font-family: 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* 3D Flashcard Flip Mechanics */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Subtle entrance animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 0.28s ease-out forwards;
+    }
+
+    /* Custom math table styling */
+    .math-table th {
+      background-color: #eef2ff;
+      color: #1e1b4b;
+      font-weight: 700;
+    }
+
+    .math-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION HEADER                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 sm:h-16 sm:py-0">
+
+        <!-- Brand Logo & Title -->
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="flex items-center gap-2.5 text-left rounded-xl p-1.5 hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-brand-500"
+          aria-label="ወደ መነሻ ይሂዱ"
+        >
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 via-indigo-600 to-accent-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            ∑₆
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm sm:text-base text-slate-900">ሒሳብ ፮ኛ ክፍል</span>
+              <span class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800">
+                2015 ዓ.ም.
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+              የራስ ጥናት ማዕከል • አዲስ አበባ
+            </p>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Links -->
+        <nav class="flex items-center gap-1 sm:gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center sm:justify-start pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100" aria-label="ዋና ማውጫ">
+          <button
+            id="nav-home"
+            type="button"
+            onclick="navigateTo('home')"
+            class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition min-h-[40px]"
+          >
+            <span>🏠</span>
+            <span>መነሻ</span>
+          </button>
+          <button
+            id="nav-roadmap"
+            type="button"
+            onclick="navigateTo('roadmap')"
+            class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition min-h-[40px]"
+          >
+            <span>🗺️</span>
+            <span>የጥናት ፍኖት</span>
+          </button>
+          <button
+            id="nav-glossary"
+            type="button"
+            onclick="navigateTo('glossary')"
+            class="nav-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition min-h-[40px]"
+          >
+            <span>📖</span>
+            <span>መዝገበ-ቃላት</span>
+          </button>
+        </nav>
+
+        <!-- Live Stats & Reset Button -->
+        <div class="flex items-center gap-2 order-2 sm:order-3">
+          <!-- Stars Counter -->
+          <div
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-warm-50 border border-warm-200 text-warm-700 font-extrabold text-xs sm:text-sm"
+            title="የተሰበሰቡ ኮከቦች"
+          >
+            <span>⭐</span>
+            <span id="header-stars">0</span>
+            <span class="text-[11px] font-semibold text-warm-600 hidden sm:inline">ኮከብ</span>
+          </div>
+
+          <!-- Completed Sessions Counter -->
+          <div
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-accent-50 border border-accent-200 text-accent-700 font-extrabold text-xs sm:text-sm"
+            title="የተጠናቀቁ ክፍለ-ጊዜያት"
+          >
+            <span>✅</span>
+            <span id="header-completed">0/11</span>
+          </div>
+
+          <!-- Reset Trigger Button (Opens Custom Modal) -->
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition min-h-[36px]"
+            title="ሁሉንም ውጤት ወደ መጀመሪያ መልስ"
+          >
+            ዳግም አስጀምር
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION CONTAINER                                            -->
+  <!-- ===================================================================== -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Dynamic views render here -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+      <p class="text-center sm:text-left">
+        <strong class="text-slate-800">ሒሳብ የተማሪ መጽሐፍ 6ኛ ክፍል</strong> — የአዲስ አበባ ከተማ አስተዳደር ትምህርት ቢሮ (2015 ዓ.ም.) • የራስ ጥናት ማዕከል
+      </p>
+      <p class="text-slate-500 font-medium">
+        የተያዘው የPDF ክፍል፡ ምዕራፍ 1–4 (ገጽ 1–95) • ውጤት በአሳሽዎ ይቀመጣል
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM CONFIRMATION MODAL FOR "ዳግም አስጀምር" (NO window.confirm)       -->
+  <!-- ===================================================================== -->
+  <div
+    id="reset-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl shrink-0">
+          ⚠️
+        </div>
+        <div>
+          <h3 id="reset-modal-title" class="text-lg font-extrabold text-slate-900">
+            ጥናቱን ዳግም ማስጀመር ይፈልጋሉ?
+          </h3>
+          <p class="text-xs text-slate-500">ይህ እርምጃ የአሁኑን ጥናት ሂደት ያጸዳል</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed mb-6">
+        የሰበሰቡት <strong>ኮከቦች (⭐)</strong>፣ የተጠናቀቁ <strong>ክፍለ-ጊዜያት</strong> እና የመልመጃ ውጤቶች ሁሉ ወደ ዜሮ ይመለሳሉ። እርግጠኛ ነዎት መቀጠል ይፈልጋሉ?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
+        >
+          ይቅር / ተመለስ
+        </button>
+        <button
+          type="button"
+          onclick="confirmResetProgress()"
+          class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition"
+        >
+          አዎ፣ ዳግም አስጀምር
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CURRICULUM DATA & APPLICATION LOGIC                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Storage key dedicated to Grade 6 Hisab Self-Study App
+     */
+    const STORAGE_KEY = 'grade6_hisab_self_study_v1';
+
+    /**
+     * Rank tiers earned as students collect stars across the 11 study sessions
+     * (Max stars = 11 sessions * 3 stars = 33 stars)
+     */
+    const RANK_TIERS = [
+      {
+        minStars: 0,
+        title: 'ጀማሪ ሂሳብ ተማሪ',
+        badge: '🌱',
+        desc: 'የሂሳብ ጉዞዎን ገና ጀምረዋል! የመጀመሪያውን ክፍለ-ጊዜ በማጥናት ኮከቦችን ይሰብስቡ።',
+        colorClass: 'bg-slate-100 text-slate-800 border-slate-300',
+      },
+      {
+        minStars: 5,
+        title: 'ታታሪ ቁጥር አሳሽ',
+        badge: '✏️',
+        desc: 'ጥሩ ጅምር! የተካፋይነት ደንቦችንና መሰረታዊ ጽንሰ-ሀሳቦችን እየተቆጣጠሩ ነው።',
+        colorClass: 'bg-sky-100 text-sky-900 border-sky-300',
+      },
+      {
+        minStars: 13,
+        title: 'ብልህ ክፍልፋይ ፈቺ',
+        badge: '📐',
+        desc: 'በጣም ጥሩ! ክፍልፋዮችን፣ አስርዮሾችን እና መቶኛዎችን በትክክል እየተረዱ ነው።',
+        colorClass: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+      },
+      {
+        minStars: 22,
+        title: 'የስሌት ሻምፒዮን',
+        badge: '🏅',
+        desc: 'አስደናቂ ውጤት! አራቱን መሰረታዊ ስሌቶችና የ10 ርቢዎችን በብቃት እየፈቱ ነው።',
+        colorClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+      },
+      {
+        minStars: 29,
+        title: 'የ6ኛ ክፍል ሒሳብ ሊቅ',
+        badge: '👑',
+        desc: 'የላቀ ብቃት! ያለእኩልነት ዓረፍተ-ነገሮችንና ወደረኝነትን በከፍተኛ ደረጃ ተረድተዋል።',
+        colorClass: 'bg-amber-100 text-amber-900 border-amber-400',
+      },
+    ];
+
+    /**
+     * Chapters & Study Sessions Data
+     * Source: ሒሳብ የተማሪ መጽሐፍ 6ኛ ክፍል (አዲስ አበባ ከተማ አስተዳደር ትምህርት ቢሮ፣ 2015 ዓ.ም.)
+     * Attached GRADE 6 HISAB.pdf contains Chapters 1 to 4 (pages 1–95 of PDF;
+     * Chapter 4 ends at 4.4.2 / page 95; Chapters 5 and 6 are not in the attached PDF).
+     */
+    const CHAPTERS = [
+      {
+        id: 'ch1',
+        number: 1,
+        title: 'ምዕራፍ 1፡ የሙሉ ቁጥሮች ተካፋይነት',
+        pages: 'ገጽ 1–33 (በPDF)',
+        color: 'brand',
+        summary: 'ተጋማሽና ኢ-ተጋማሽ ቁጥሮች፣ የተካፋይነት ደንቦች፣ ብዜቶች፣ አካፋዮች፣ ብቸኛ ቁጥሮች፣ ት.ጋ.አ እና ት.ጋ.ብ።',
+      },
+      {
+        id: 'ch2',
+        number: 2,
+        title: 'ምዕራፍ 2፡ ክፍልፋዮች፣ አስርዮሾች እና መቶኛዎች',
+        pages: 'ገጽ 34–58 (በPDF)',
+        color: 'emerald',
+        summary: 'በክፍልፋዮች፣ በአስርዮሾች እና በመቶኛዎች መካከል መለዋወጥ፣ ማወዳደርና በቅደም ተከተል ማስቀመጥ፣ እንዲሁም መቶኛን መተግበር።',
+      },
+      {
+        id: 'ch3',
+        number: 3,
+        title: 'ምዕራፍ 3፡ ክፍልፋዮች፣ አስርዮሾችና አራቱ መሰረታዊ ስሌቶች',
+        pages: 'ገጽ 59–75 (በPDF)',
+        color: 'amber',
+        summary: 'ክፍልፋዮችንና አስርዮሾችን መደመር፣ መቀነስ፣ ማባዛትና ማካፈል፣ እንዲሁም መቁጠሪያ ቁጥሮችን በ10 ርቢ መግለጽ።',
+      },
+      {
+        id: 'ch4',
+        number: 4,
+        title: 'ምዕራፍ 4፡ ያለእኩልነት ዓረፍተ-ነገሮች እና ወደረኝነት',
+        pages: 'ገጽ 76–95 (በPDF — እስከ 4.4.2)',
+        color: 'purple',
+        summary: 'መስመራዊ ያለእኩልነት ዓረፍተ-ነገሮችን መፍታትና በቁጥር ጨረር ማመልከት፣ ርቱዕ እና ኢ-ርቱዕ ወደረኝነት።',
+      },
+    ];
+
+    /**
+     * 11 Balanced Study Sessions across Chapters 1–4
+     */
+    const STUDY_SESSIONS = [
+      // ==================== ምዕራፍ 1 ====================
+      {
+        id: 's1_1',
+        chapterId: 'ch1',
+        code: 'ክፍለ-ጊዜ 1.1',
+        subtopics: '1.1 & 1.2',
+        title: 'ተጋማሽ እና ኢ-ተጋማሽ ቁጥሮች እና የተካፋይነት ደንቦች',
+        pages: 'ገጽ 1–12',
+        duration: '20–25 ደቂቃ',
+        notes: {
+          intro: 'በዚህ ክፍለ-ጊዜ ሙሉ ቁጥሮች እንዴት እንደሚካፈሉ፣ ተጋማሽና ኢ-ተጋማሽ ቁጥሮችን እንዴት እንደምንለይ፣ እንዲሁም ረዣዥም ቁጥሮችን በ2፣ 3፣ 4፣ 5፣ 6፣ 7፣ 8፣ 9 እና 10 ያለቀሪ መካፈል አለመካፈላቸውን በቀላሉ የምናውቅባቸውን ደንቦች እንማራለን።',
+          sections: [
+            {
+              heading: '1. ተጋማሽ (Even) እና ኢ-ተጋማሽ (Odd) ቁጥሮች',
+              paragraphs: [
+                'በ2 ያለቀሪ የሚካፈሉ ሙሉ ቁጥሮች <strong>ተጋማሽ ቁጥሮች</strong> ይባላሉ። የአንድ ቤት (የመጨረሻ) አሃዛቸው <strong>0፣ 2፣ 4፣ 6 ወይም 8</strong> ነው። ምሳሌ፡ 0፣ 2፣ 14፣ 108።',
+                'በ2 ሲካፈሉ ቀሪ 1 የሚያስቀሩ ሙሉ ቁጥሮች <strong>ኢ-ተጋማሽ ቁጥሮች</strong> ይባላሉ። የአንድ ቤት አሃዛቸው <strong>1፣ 3፣ 5፣ 7 ወይም 9</strong> ነው። ምሳሌ፡ 1፣ 7፣ 25፣ 399።',
+              ],
+              list: [
+                'ተጋማሽ + ተጋማሽ = ተጋማሽ (ምሳሌ፡ 6 + 4 = 10)',
+                'ኢ-ተጋማሽ + ኢ-ተጋማሽ = ተጋማሽ (ምሳሌ፡ 7 + 5 = 12)',
+                'ተጋማሽ + ኢ-ተጋማሽ = ኢ-ተጋማሽ (ምሳሌ፡ 8 + 3 = 11)',
+              ],
+            },
+            {
+              heading: '2. የተካፋይነት ደንቦች (በ2፣ 3፣ 4፣ 5፣ 6፣ 8፣ 9 እና 10)',
+              paragraphs: [
+                'ረጅም ስሌት ሳንሰራ አንድ ቁጥር በሌላ ቁጥር ያለቀሪ እንደሚካፈል ለማወቅ የተካፋይነት ደንቦች ይረዱናል።',
+              ],
+              table: {
+                headers: ['አካፋይ', 'የተካፋይነት ደንብ', 'ምሳሌ'],
+                rows: [
+                  ['በ 2', 'የመጨረሻው አሃዝ 0፣ 2፣ 4፣ 6 ወይም 8 ሲሆን', '426 → በ2 ይካፈላል'],
+                  ['በ 3', 'የአሃዞቹ ድምር በ3 ሲካፈል', '534 → 5+3+4 = 12 (በ3 ይካፈላል)'],
+                  ['በ 4', 'የመጨረሻዎቹ ሁለት አሃዞች የፈጠሩት ቁጥር በ4 ሲካፈል ወይም በ00 ሲያልቅ', '1,316 → 16 በ4 ይካፈላል'],
+                  ['በ 5', 'የመጨረሻው አሃዝ 0 ወይም 5 ሲሆን', '8,455 → በ5 ይካፈላል'],
+                  ['በ 6', 'በ2 እና በ3 በአንድ ጊዜ ሲካፈል', '234 → ተጋማሽ ነው (በ2) እና 2+3+4=9 (በ3)'],
+                  ['በ 8', 'የመጨረሻዎቹ ሶስት አሃዞች የፈጠሩት ቁጥር በ8 ሲካፈል ወይም በ000 ሲያልቅ', '5,120 → 120 ÷ 8 = 15'],
+                  ['በ 9', 'የአሃዞቹ ድምር በ9 ሲካፈል', '7,299 → 7+2+9+9 = 27 (በ9 ይካፈላል)'],
+                  ['በ 10', 'የመጨረሻው አሃዝ 0 ሲሆን', '9,400 → በ10 ይካፈላል'],
+                ],
+              },
+            },
+            {
+              heading: '3. በ7፣ በ1 እና በ0 የመካፈል ሁኔታ',
+              paragraphs: [
+                '<strong>በ7 ተካፋይነት፡</strong> የመጨረሻውን አሃዝ በ2 አባዝቶ ከቀሪው አሃዞች በመቀነስ የሚገኘው ውጤት በ7 ቢካፈል (ወይም 0 ቢሆን) ዋናው ቁጥር በ7 ይካፈላል። ለምሳሌ <strong>203</strong>፡ 3 × 2 = 6፤ 20 − 6 = 14። 14 በ7 ስለሚካፈል 203 በ7 ይካፈላል።',
+                '<strong>በ1 መካፈል፡</strong> ማንኛውም ሙሉ ቁጥር በ1 ያለቀሪ ይካፈላል (n ÷ 1 = n)።',
+                '<strong>በ0 አለመካፈል፡</strong> ማንኛውንም ቁጥር በ0 ማካፈል <strong>ትርጉም የለውም (አይቻልም)</strong>፤ ምክንያቱም ከ0 ጋር ተባዝቶ የሚሰጠን ቁጥር የለም። ነገር ግን 0 በማንኛውም ዜሮ ባልሆነ ቁጥር ሲካፈል 0 ይሆናል (0 ÷ 5 = 0)።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ ባዶ ሳጥኑን መሙላት',
+            problem: 'ቁጥሩ 3,72□ በ6 እና በ5 በአንድ ጊዜ ያለቀሪ እንዲካፈል □ ቦታ ላይ የሚገባውን አሃዝ ፈልግ።',
+            steps: [
+              'ደረጃ 1 (በ5 ተካፋይነት)፡ አንድ ቁጥር በ5 እንዲካፈል የመጨረሻው አሃዝ 0 ወይም 5 መሆን አለበት።',
+              'ደረጃ 2 (በ6 ተካፋይነት)፡ በ6 ለመካፈል ቁጥሩ ተጋማሽ (በ2 ተካፋይ) መሆን አለበት። 5 ኢ-ተጋማሽ ስለሆነ የመጨረሻው አሃዝ <strong>0</strong> ብቻ መሆን ይችላል።',
+              'ደረጃ 3 (በ3 ተካፋይነት ማረጋገጥ)፡ ቁጥሩ 3,720 ሲሆን የአሃዞቹ ድምር 3 + 7 + 2 + 0 = 12 ነው። 12 በ3 ስለሚካፈል 3,720 በ6ም በ5ም በትክክል ይካፈላል።',
+            ],
+          },
+          vocabulary: [
+            { term: 'ተጋማሽ ቁጥር (Even Number)', def: 'በ2 ያለቀሪ የሚካፈል ሙሉ ቁጥር፤ የመጨረሻ አሃዙ 0፣ 2፣ 4፣ 6 ወይም 8 ነው።' },
+            { term: 'ኢ-ተጋማሽ ቁጥር (Odd Number)', def: 'በ2 ሲካፈል ቀሪ 1 የሚያስቀር ሙሉ ቁጥር፤ የመጨረሻ አሃዙ 1፣ 3፣ 5፣ 7 ወይም 9 ነው።' },
+            { term: 'ተካፋይነት (Divisibility)', def: 'አንድ ቁጥር በሌላ ቁጥር ሲካፈል ምንም ቀሪ ሳይኖር (ቀሪው 0 ሆኖ) የሚገኝ ሁኔታ።' },
+          ],
+          takeaway: 'ረጅም ቁጥር ስታዩ በችኮላ ረጅም ክፍፍል ከመስራት ይልቅ የመጨረሻውን አሃዝና የአሃዞቹን ድምር መመልከት ጊዜን ይቆጥባል፤ ስህተትንም ይቀንሳል።',
+        },
+        flashcards: [
+          { front: 'ተጋማሽ ቁጥር ማለት ምንድን ነው? ምሳሌ ስጥ።', back: 'በ2 ያለቀሪ የሚካፈል ሙሉ ቁጥር ነው። የመጨረሻ አሃዙ 0፣ 2፣ 4፣ 6 ወይም 8 ነው። ምሳሌ፡ 18፣ 102።' },
+          { front: 'አንድ ቁጥር በ3 ለመካፈል ምን መሆን አለበት?', back: 'የቁጥሩ አሃዞች ድምር በ3 ያለቀሪ መካፈል አለበት። ምሳሌ፡ 456 → 4+5+6 = 15 (በ3 ይካፈላል)።' },
+          { front: 'ቁጥርን በ0 ማካፈል ይቻላል? ለምን?', back: 'አይቻልም፤ ትርጉም የለውም። ምክንያቱም ከ0 ጋር ተባዝቶ ማንኛውንም ዜሮ ያልሆነ ቁጥር የሚሰጥ ቁጥር የለም።' },
+          { front: 'በ6 የሚካፈል ቁጥር ምን ሁኔታ ማሟላት አለበት?', back: 'በ2 እና በ3 በአንድ ጊዜ መካፈል አለበት (ተጋማሽ መሆንና የአሃዞቹ ድምር በ3 መካፈል አለበት)።' },
+          { front: '203 በ7 ይካፈላል? እንዴት ይረጋገጣል?', back: 'አዎ ይካፈላል። የመጨረሻውን አሃዝ 3 × 2 = 6 አድርገን ከ20 ስንቀንስ 14 ይሆናል፤ 14 ደግሞ በ7 ይካፈላል።' },
+          { front: 'በ4 እና በ8 የተካፋይነት ልዩነት ምንድን ነው?', back: 'በ4 ለመካፈል የመጨረሻዎቹ 2 አሃዞች በ4 ይካፈላሉ፤ በ8 ለመካፈል ደግሞ የመጨረሻዎቹ 3 አሃዞች በ8 ይካፈላሉ።' },
+        ],
+        quiz: [
+          {
+            q: 'ከሚከተሉት ውስጥ ተጋማሽ ቁጥር የትኛው ነው?',
+            options: ['341', '578', '905', '127'],
+            answer: 1,
+            explanation: '578 የመጨረሻ አሃዙ 8 ስለሆነ በ2 ያለቀሪ ይካፈላል፤ ስለዚህ ተጋማሽ ቁጥር ነው።',
+          },
+          {
+            q: 'የቁጥሩ 6,42□ የአሃዞች ድምር በ9 እንዲካፈል □ ውስጥ ምን መግባት አለበት?',
+            options: ['3', '5', '6', '9'],
+            answer: 2,
+            explanation: '6 + 4 + 2 = 12 ነው። 12 + 6 = 18 ሲሆን 18 ደግሞ በ9 ያለቀሪ ይካፈላል።',
+          },
+          {
+            q: 'እውነት ወይም ሐሰት፡ ማንኛውንም ሙሉ ቁጥር በ0 ማካፈል ውጤቱ 0 ነው።',
+            options: ['እውነት', 'ሐሰት (ትርጉም የለውም)', 'በቁጥሩ ይወሰናል', 'በተጋማሽ ቁጥሮች ብቻ እውነት ነው'],
+            answer: 1,
+            explanation: 'ሐሰት ነው። ማንኛውንም ቁጥር በ0 ማካፈል ትርጉም የለውም (አይቻልም)። (0 ÷ ቁጥር ግን 0 ይሆናል)።',
+          },
+          {
+            q: 'ከሚከተሉት ውስጥ በ6 ያለቀሪ የሚካፈለው የትኛው ነው?',
+            options: ['124', '213', '312', '415'],
+            answer: 2,
+            explanation: '312 የመጨረሻው 2 ስለሆነ በ2 ይካፈላል፤ 3+1+2 = 6 ስለሆነም በ3 ይካፈላል። በ2 እና በ3 ስለሚካፈል በ6 ይካፈላል።',
+          },
+          {
+            q: 'የመጨረሻዎቹ ሁለት አሃዞች 24 የሆኑ ቁጥሮች ሁልጊዜ በምን ይካፈላሉ?',
+            options: ['በ4', 'በ5', 'በ9', 'በ10'],
+            answer: 0,
+            explanation: '24 በ4 ያለቀሪ ስለሚካፈል (24 ÷ 4 = 6)፣ የመጨረሻ ሁለት አሃዞቹ 24 የሆኑ ሙሉ ቁጥሮች ሁሉ በ4 ይካፈላሉ።',
+          },
+          {
+            q: 'በ10 እና በ5 በአንድ ጊዜ የሚካፈል ቁጥር የመጨረሻ አሃዙ ምን መሆን አለበት?',
+            options: ['5 ብቻ', '0 ብቻ', '2 ወይም 4', 'ማንኛውም ቁጥር'],
+            answer: 1,
+            explanation: 'በ10 ለመካፈል የመጨረሻ አሃዝ 0 መሆን አለበት፤ 0 ደግሞ በ5ም ያለቀሪ ስለሚካፈል መልሱ 0 ነው።',
+          },
+        ],
+      },
+
+      // ክፍለ-ጊዜ 1.2
+      {
+        id: 's1_2',
+        chapterId: 'ch1',
+        code: 'ክፍለ-ጊዜ 1.2',
+        subtopics: '1.3.1, 1.3.2 & 1.3.3',
+        title: 'ብዜቶች፣ አካፋዮች፣ ብቸኛና ተተንታኝ ቁጥሮች እና ብቸኛ ትንትን',
+        pages: 'ገጽ 13–22',
+        duration: '25 ደቂቃ',
+        notes: {
+          intro: 'በዚህ ክፍለ-ጊዜ የአንድ ቁጥር ብዜቶችና አካፋዮች ምን እንደሆኑ፣ ከ1 በላይ የሆኑ ሙሉ ቁጥሮች በአካፋዮቻቸው ብዛት መሰረት ወደ <strong>ብቸኛ ቁጥሮች</strong> እና <strong>ተተንታኝ ቁጥሮች</strong> እንዴት እንደሚከፈሉ፣ እንዲሁም ማንኛውንም ተተንታኝ ቁጥር በ<strong>አብዢ ዛፍ</strong> ወይም በ<strong>ማካፈል ዘዴ</strong> ወደ ብቸኛ አብዢዎች መተንተን እንማራለን።',
+          sections: [
+            {
+              heading: '1. ብዜት (Multiple) እና አካፋይ (Factor / Divisor)',
+              paragraphs: [
+                'አንድን ቁጥር በተለያዩ መቁጠሪያ ቁጥሮች (1፣ 2፣ 3፣ …) ስናባዛ የምናገኘው ውጤት የዚያ ቁጥር <strong>ብዜት</strong> ይባላል። የ4 የመጀመሪያ አራት ብዜቶች፡ <strong>4፣ 8፣ 12፣ 16</strong> ናቸው።',
+                'አንድን ቁጥር ያለቀሪ የሚያካፍል ቁጥር የዚያ ቁጥር <strong>አካፋይ</strong> ይባላል። የ12 አካፋዮች፡ <strong>1፣ 2፣ 3፣ 4፣ 6፣ 12</strong> ናቸው።',
+              ],
+            },
+            {
+              heading: '2. ብቸኛ (Prime) እና ተተንታኝ (Composite) ቁጥሮች',
+              paragraphs: [
+                '<strong>ብቸኛ ቁጥር፡</strong> ከ1 በላይ ሆኖ በ<strong>1 እና በራሱ ብቻ</strong> የሚካፈል (በትክክል ሁለት አካፋዮች ብቻ ያሉት) ቁጥር ነው። የመጀመሪያዎቹ ብቸኛ ቁጥሮች፡ <strong>2፣ 3፣ 5፣ 7፣ 11፣ 13፣ 17፣ 19</strong> ናቸው። (ማስታወሻ፡ <strong>2</strong> ብቸኛው ተጋማሽ ብቸኛ ቁጥር ነው፤ <strong>1</strong> ደግሞ ብቸኛም ተተንታኝም አይደለም!)።',
+                '<strong>ተተንታኝ ቁጥር፡</strong> ከ1 በላይ ሆኖ ከሁለት በላይ አካፋዮች ያሉት ቁጥር ነው። ምሳሌ፡ 4፣ 6፣ 8፣ 9፣ 10፣ 12።',
+              ],
+            },
+            {
+              heading: '3. ብቸኛ ትንትን (Prime Factorization)',
+              paragraphs: [
+                'ማንኛውንም ተተንታኝ ቁጥር የብቸኛ ቁጥሮች ብዜት አድርጎ መጻፍ <strong>ብቸኛ ትንትን</strong> ይባላል።',
+              ],
+              list: [
+                '<strong>የአብዢ ዛፍ ዘዴ (Factor Tree)፡</strong> ቁጥሩን በሁለት አካፋዮች ከፋፍሎ እስከ ብቸኛ ቁጥሮች ድረስ ማውረድ። ምሳሌ፡ 24 = 4 × 6 = (2 × 2) × (2 × 3) = 2 × 2 × 2 × 3።',
+                '<strong>የማካፈል ዘዴ (Division Method)፡</strong> በትንሹ ብቸኛ አካፋይ በተደጋጋሚ እያካፈሉ ኢድ (1) እስኪገኝ መቀጠል።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ የ60 ብቸኛ ትንትን በማካፈል ዘዴ',
+            problem: '60ን ወደ ብቸኛ አብዢዎች ተንትን።',
+            steps: [
+              '60 ÷ <strong>2</strong> = 30 (2 ብቸኛ ቁጥር ነው)',
+              '30 ÷ <strong>2</strong> = 15 (እንደገና በ2 ተካፈለ)',
+              '15 ÷ <strong>3</strong> = 5 (15 በ2 ስለማይካፈል ወደ ቀጣዩ ብቸኛ ቁጥር 3 አልፈናል)',
+              '5 ÷ <strong>5</strong> = 1 (ውጤቱ 1 ስለደረሰ አቆምን)። ስለዚህ <strong>60 = 2 × 2 × 3 × 5</strong>።',
+            ],
+          },
+          vocabulary: [
+            { term: 'ብቸኛ ቁጥር (Prime Number)', def: 'ከ1 በላይ ሆኖ በ1 እና በራሱ ብቻ የሚካፈል ቁጥር (2 አካፋዮች ብቻ ያሉት)።' },
+            { term: 'ተተንታኝ ቁጥር (Composite Number)', def: 'ከ1 በላይ ሆኖ ከሁለት በላይ አካፋዮች ያሉት ቁጥር።' },
+            { term: 'ብቸኛ ትንትን (Prime Factorization)', def: 'ቁጥርን የብቸኛ ቁጥሮች ብዜት አድርጎ የመጻፍ ሂደት።' },
+          ],
+          takeaway: 'ቁጥር 1 በአካፋይነት ለሁሉም ቁጥሮች ቢኖርም፣ በሂሳብ ስምምነት ብቸኛ ቁጥር አይባልም፤ ምክንያቱም ብቸኛ ቁጥር በትክክል ሁለት ልዩ አካፋዮች ያሉት መሆን አለበት።',
+        },
+        flashcards: [
+          { front: 'ብቸኛ ቁጥር ማለት ምንድን ነው? የመጀመሪያዎቹን 5 ጥቀስ።', back: 'ከ1 በላይ ሆኖ በ1 እና በራሱ ብቻ የሚካፈል ቁጥር ነው። የመጀመሪያዎቹ 5፡ 2፣ 3፣ 5፣ 7፣ 11።' },
+          { front: 'ቁጥር 1 ብቸኛ ነው ወይስ ተተንታኝ?', back: 'ሁለቱም አይደለም። አንድ አካፋይ ብቻ ስላለው ወደ ብቸኛም ወደ ተተንታኝም አይመደብም።' },
+          { front: 'ተጋማሽ የሆነ ብቸኛ ቁጥር የትኛው ነው?', back: 'ቁጥር 2 ብቻ ነው። ከ2 ውጭ ያሉ ተጋማሽ ቁጥሮች በ2 ስለሚካፈሉ ተተንታኝ ናቸው።' },
+          { front: 'የ18 ብቸኛ ትንትን ምንድን ነው?', back: '18 = 2 × 3 × 3 (ሁሉም 2 እና 3 ብቸኛ ቁጥሮች ናቸው)።' },
+          { front: 'የአንድ ቁጥር ብዜት እና አካፋይ ምን ይለያያሉ?', back: 'ብዜት ቁጥሩን በ1፣ 2፣ 3… ስናባዛ የምናገኘው ነው (12፣ 24፣ 36…)፤ አካፋይ ደግሞ ቁጥሩን ያለቀሪ የሚያካፍል ቁጥር ነው (የ12 አካፋዮች፡ 1፣ 2፣ 3፣ 4፣ 6፣ 12)።' },
+          { front: 'የ30 ብቸኛ ትንትን ስንት ነው?', back: '30 = 2 × 3 × 5።' },
+        ],
+        quiz: [
+          {
+            q: 'ከሚከተሉት ውስጥ ብቸኛ ቁጥር የትኛው ነው?',
+            options: ['1', '9', '17', '21'],
+            answer: 2,
+            explanation: '17 በ1 እና በ17 ብቻ ስለሚካፈል ብቸኛ ቁጥር ነው። 9 (÷3)፣ 21 (÷3, ÷7) ተተንታኝ ናቸው፤ 1 ደግሞ ብቸኛ አይደለም።',
+          },
+          {
+            q: 'የ24 ብቸኛ ትንትን ትክክለኛው የትኛው ነው?',
+            options: ['2 × 2 × 6', '2 × 2 × 2 × 3', '3 × 8', '4 × 6'],
+            answer: 1,
+            explanation: 'በብቸኛ ትንትን ውስጥ ሁሉም አብዢዎች ብቸኛ ቁጥሮች መሆን አለባቸው። 2 × 2 × 2 × 3 = 24 እና ሁሉም ብቸኛ ናቸው።',
+          },
+          {
+            q: 'ከ10 እስከ 20 ባሉ ቁጥሮች መካከል ስንት ብቸኛ ቁጥሮች አሉ?',
+            options: ['3', '4', '5', '6'],
+            answer: 1,
+            explanation: 'ከ10 እስከ 20 ያሉ ብቸኛ ቁጥሮች 11፣ 13፣ 17 እና 19 ናቸው — በድምሩ 4 ቁጥሮች።',
+          },
+          {
+            q: 'የ8 የመጀመሪያዎቹ ሶስት ብዜቶች የትኞቹ ናቸው?',
+            options: ['1፣ 2፣ 4', '8፣ 16፣ 24', '2፣ 4፣ 8', '8፣ 12፣ 16'],
+            answer: 1,
+            explanation: '8 × 1 = 8፣ 8 × 2 = 16፣ 8 × 3 = 24።',
+          },
+          {
+            q: 'የሚከተሉትን ቃላት አዛምድ፡ ቁጥር 15 ምን ይባላል?',
+            options: ['ብቸኛ ቁጥር', 'ተተንታኝ ቁጥር', 'ት.ጋ.አ', 'ት.ጋ.ብ'],
+            answer: 1,
+            explanation: '15 አካፋዮቹ 1፣ 3፣ 5፣ 15 ስለሆኑ (ከሁለት በላይ አካፋዮች ስላሉት) ተተንታኝ ቁጥር ነው።',
+          },
+          {
+            q: '2 × 3 × 5 × 7 ብዜት ስንት ይሆናል?',
+            options: ['105', '210', '140', '70'],
+            answer: 1,
+            explanation: '2 × 3 = 6፤ 6 × 5 = 30፤ 30 × 7 = 210።',
+          },
+        ],
+      },
+
+      // ==================== ክፍለ-ጊዜ 1.3 ====================
+      {
+        id: 's1_3',
+        chapterId: 'ch1',
+        code: 'ክፍለ-ጊዜ 1.3',
+        subtopics: '1.3.4, 1.3.5 & 1.4',
+        title: 'የጋራ አካፋዮች (ት.ጋ.አ)፣ የጋራ ብዜቶች (ት.ጋ.ብ)፣ ዝምድናቸው እና የቃላት ፕሮብሌሞች',
+        pages: 'ገጽ 23–33',
+        duration: '25–30 ደቂቃ',
+        notes: {
+          intro: 'በዚህ የምዕራፍ 1 ማጠቃለያ ክፍለ-ጊዜ የሁለት ወይም ከዚያ በላይ ቁጥሮችን <strong>ትልቁ የጋራ አካፋይ (ት.ጋ.አ / GCF)</strong> እና <strong>ትንሹ የጋራ ብዜት (ት.ጋ.ብ / LCM)</strong> እንዴት እንደምናገኝ፣ በት.ጋ.አ እና በት.ጋ.ብ መካከል ያለውን አስገራሚ ዝምድና፣ እንዲሁም በዕለት ተዕለት የቃላት ፕሮብሌሞች እንዴት እንደምንጠቀም እንማራለን።',
+          sections: [
+            {
+              heading: '1. ትልቁ የጋራ አካፋይ (ት.ጋ.አ) እና ትንሹ የጋራ ብዜት (ት.ጋ.ብ)',
+              paragraphs: [
+                '<strong>ት.ጋ.አ (Greatest Common Factor):</strong> ሁለት ወይም ከዚያ በላይ ቁጥሮችን ያለቀሪ የሚያካፍሉ የጋራ አካፋዮች መካከል <strong>ትልቁ</strong> ቁጥር ነው። በብቸኛ ትንትን ስንሰራ የጋራ የሆኑትን ብቸኛ አብዢዎች በትንሽ ርቢያቸው (በጋራ የሚገኙትን) እናባዛለን።',
+                '<strong>ት.ጋ.ብ (Least Common Multiple):</strong> ሁለት ወይም ከዚያ በላይ ቁጥሮች ያለቀሪ የሚካፈሉባቸው የጋራ ብዜቶች መካከል <strong>ትንሹ</strong> ቁጥር ነው። በብቸኛ ትንትን ስንሰራ በቁጥሮቹ ውስጥ የሚታዩትን ብቸኛ አብዢዎች ሁሉ በ<strong>ትልቁ ብዛታቸው/ርቢያቸው</strong> እናባዛለን።',
+              ],
+            },
+            {
+              heading: '2. የት.ጋ.አ እና የት.ጋ.ብ ዝምድና ለማንኛውም ሁለት ቁጥሮች (a እና b)',
+              paragraphs: [
+                'ለማንኛውም ሁለት ሙሉ ቁጥሮች <strong>a</strong> እና <strong>b</strong>፡ የሁለቱ ቁጥሮች ብዜት ከት.ጋ.አ እና ከት.ጋ.ብ ብዜት ጋር እኩል ነው፡',
+                '<strong>ት.ጋ.አ(a, b) × ት.ጋ.ብ(a, b) = a × b</strong>',
+                'ይህንን ቀመር በመጠቀም አንዱን ካወቅን ሌላውን በቀላሉ ማስላት እንችላለን።',
+              ],
+            },
+            {
+              heading: '3. የቃላት ፕሮብሌሞችን እንዴት እንለይ?',
+              paragraphs: [
+                'በቃላት ፕሮብሌሞች ውስጥ ፍንጮችን መለየት ይረዳናል፡',
+              ],
+              list: [
+                '<strong>ት.ጋ.አ መቼ እንጠቀማለን?</strong> አንድን ትልቅ ነገር (እርዝመት፣ ብዛት፣ እቃ) በእኩል መጠን ስንከፋፍል ወይም "ትልቁ እኩል መጠን" ስንፈልግ።',
+                '<strong>ት.ጋ.ብ መቼ እንጠቀማለን?</strong> ሁለት ወይም ከዚያ በላይ ክስተቶች (ደወል፣ መብራት፣ አውቶቡስ) እንደገና በተመሳሳይ ጊዜ መቼ እንደሚገናኙ ስንፈልግ።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ የት.ጋ.አ፣ ት.ጋ.ብ እና ዝምድናቸው',
+            problem: 'የ12 እና የ18 ት.ጋ.አ እና ት.ጋ.ብ ፈልግ፤ ከዚያም ት.ጋ.አ(12, 18) × ት.ጋ.ብ(12, 18) = 12 × 18 መሆኑን አረጋግጥ።',
+            steps: [
+              '1. ብቸኛ ትንትን፡ 12 = 2 × 2 × 3 (2² × 3) እና 18 = 2 × 3 × 3 (2 × 3²)።',
+              '2. <strong>ት.ጋ.አ(12, 18)</strong> = 2 × 3 = <strong>6</strong> (በሁለቱም የሚገኙ የጋራ አብዢዎች)።',
+              '3. <strong>ት.ጋ.ብ(12, 18)</strong> = 2 × 2 × 3 × 3 = <strong>36</strong>።',
+              '4. ማረጋገጫ፡ ት.ጋ.አ × ት.ጋ.ብ = 6 × 36 = <strong>216</strong>፤ 12 × 18 = <strong>216</strong>። እኩል ሆነዋል!',
+            ],
+          },
+          vocabulary: [
+            { term: 'ት.ጋ.አ (ትልቁ የጋራ አካፋይ)', def: 'ሁለት ወይም ከዚያ በላይ ቁጥሮችን ያለቀሪ የሚያካፍል ትልቁ የጋራ አካፋይ።' },
+            { term: 'ት.ጋ.ብ (ትንሹ የጋራ ብዜት)', def: 'ሁለት ወይም ከዚያ በላይ ቁጥሮች ያለቀሪ የሚካፈሉበት ትንሹ የጋራ ብዜት።' },
+            { term: 'የብዜት ዝምድና', def: 'ለሁለት ቁጥሮች a እና b፣ ት.ጋ.አ(a, b) × ት.ጋ.ብ(a, b) = a × b ነው።' },
+          ],
+          takeaway: 'የቃላት ፕሮብሌም ስትሰሩ መጀመሪያ ጠያቂው "በእኩል መከፋፈልን" ይፈልጋል ወይስ "በድጋሚ በአንድ ጊዜ መገናኘትን" ብላችሁ አስቡ።',
+        },
+        flashcards: [
+          { front: 'የ8 እና የ12 ት.ጋ.አ ስንት ነው?', back: 'የ8 አካፋዮች፡ 1, 2, 4, 8፤ የ12 አካፋዮች፡ 1, 2, 3, 4, 6, 12። ትልቁ የጋራ አካፋይ 4 ነው።' },
+          { front: 'የ6 እና የ8 ት.ጋ.ብ ስንት ነው?', back: 'የ6 ብዜቶች፡ 6, 12, 18, 24, 30…፤ የ8 ብዜቶች፡ 8, 16, 24, 32…። ትንሹ የጋራ ብዜት 24 ነው።' },
+          { front: 'ለሁለት ቁጥሮች a እና b፣ ት.ጋ.አ × ት.ጋ.ብ ከምን ጋር እኩል ነው?', back: 'ከሁለቱ ቁጥሮች ብዜት (a × b) ጋር እኩል ነው።' },
+          { front: 'ሁለት ደወሎች በየ10 ደቂቃ እና በየ15 ደቂቃ ይደወላሉ። አንድ ላይ መልሰው የሚደወሉት ስንት ደቂቃ ቆይተው ነው?', back: 'የ10 እና የ15 ት.ጋ.ብ እንፈልጋለን፤ እሱም 30 ደቂቃ ነው።' },
+          { front: 'ምንም የጋራ ቀጥተኛ ብቸኛ አብዢ የሌላቸው ሁለት ቁጥሮች (ለምሳሌ 4 እና 9) ት.ጋ.አ ስንት ይሆናል?', back: '1 ይሆናል (ተጋጭ / coprime ቁጥሮች ይባላሉ)።' },
+          { front: 'የ5 እና የ10 ት.ጋ.ብ ስንት ነው?', back: '10 ነው (10 የ5 ብዜትም ስለሆነ)።' },
+        ],
+        quiz: [
+          {
+            q: 'የ16 እና የ24 ት.ጋ.አ ስንት ነው?',
+            options: ['4', '6', '8', '48'],
+            answer: 2,
+            explanation: '16 = 2⁴ እና 24 = 2³ × 3። የጋራ ትንሹ 2³ = 8 ስለሆነ ት.ጋ.አ(16, 24) = 8 ነው።',
+          },
+          {
+            q: 'የ4 እና የ6 ት.ጋ.ብ ስንት ነው?',
+            options: ['2', '12', '24', '48'],
+            answer: 1,
+            explanation: 'የ4 ብዜቶች፡ 4, 8, 12, 16… እና የ6 ብዜቶች፡ 6, 12, 18…። ትንሹ የጋራ ብዜት 12 ነው።',
+          },
+          {
+            q: 'የሁለት ቁጥሮች ብዜት 60 ቢሆን እና ት.ጋ.አ-ቸው 3 ቢሆን፣ ት.ጋ.ብ-ቸው ስንት ይሆናል?',
+            options: ['15', '20', '30', '180'],
+            answer: 1,
+            explanation: 'ት.ጋ.አ × ት.ጋ.ብ = 60 → 3 × ት.ጋ.ብ = 60 → ት.ጋ.ብ = 60 ÷ 3 = 20።',
+          },
+          {
+            q: '36 ስኳር እና 48 ብስኩት ለተማሪዎች በእኩል ብዛት ሳይተርፍ ለማከፋፈል የሚያስፈልገው ከፍተኛው የቡድን ብዛት ስንት ነው?',
+            options: ['6', '12', '24', '144'],
+            answer: 1,
+            explanation: 'በእኩል ለማከፋፈል ት.ጋ.አ(36, 48) እንፈልጋለን፤ የ36 እና 48 ትልቁ የጋራ አካፋይ 12 ነው።',
+          },
+          {
+            q: 'የ3 እና የ5 ት.ጋ.ብ ስንት ነው?',
+            options: ['1', '8', '15', '30'],
+            answer: 2,
+            explanation: '3 እና 5 የጋራ አካፋያቸው 1 ብቻ ስለሆነ ት.ጋ.ብ-ቸው 3 × 5 = 15 ነው።',
+          },
+          {
+            q: 'እውነት ወይም ሐሰት፡ የሁለት ቁጥሮች ት.ጋ.አ ሁልጊዜ ከት.ጋ.ብ-ቸው ያንሳል ወይም እኩል ይሆናል።',
+            options: ['እውነት', 'ሐሰት'],
+            answer: 0,
+            explanation: 'እውነት ነው። ት.ጋ.አ የቁጥሮቹ አካፋይ ሲሆን ት.ጋ.ብ ደግሞ ብዜታቸው ስለሆነ ት.ጋ.አ ≤ ት.ጋ.ብ ነው።',
+          },
+        ],
+      },
+
+      // ==================== ምዕራፍ 2 ====================
+      {
+        id: 's2_1',
+        chapterId: 'ch2',
+        code: 'ክፍለ-ጊዜ 2.1',
+        subtopics: '2.1 & 2.2',
+        title: 'ክፍልፋዮችን ወደ ዝቅተኛ ሂሳባዊ ቃል፣ ወደ አስርዮሽ (አክታሚና ኢ-አክታሚ) እና ወደ መቶኛ መለወጥ',
+        pages: 'ገጽ 34–42',
+        duration: '25 ደቂቃ',
+        notes: {
+          intro: 'በምዕራፍ 2 አንድን መጠን በተለያዩ መልኮች — እንደ <strong>ክፍልፋይ</strong>፣ <strong>አስርዮሽ</strong> እና <strong>መቶኛ</strong> — መግለጽ እንማራለን። በዚህ ክፍለ-ጊዜ ክፍልፋዮችን ወደ ዝቅተኛ ሂሳባዊ ቃል ማቅለል፣ ወደ አክታሚ ወይም ተደጋጋሚ (ኢ-አክታሚ) አስርዮሽ መቀየር እና ወደ መቶኛ መለወጥን እንመለከታለን።',
+          sections: [
+            {
+              heading: '1. ክፍልፋይን ወደ ዝቅተኛ ሂሳባዊ ቃል መለወጥ',
+              paragraphs: [
+                'የክፍልፋዩን ላዕል እና ታህት በ<strong>ት.ጋ.አ-ቸው</strong> ስናካፍል ከዚህ በላይ መቅለል የማይችል <strong>ዝቅተኛ ሂሳባዊ ቃል (Lowest Terms)</strong> እናገኛለን። ምሳሌ፡ 18/24ን በ6 ስናካፍል <strong>3/4</strong> ይሆናል።',
+              ],
+            },
+            {
+              heading: '2. ክፍልፋይን ወደ አስርዮሽ መለወጥ (አክታሚ እና ተደጋጋሚ)',
+              paragraphs: [
+                'ላዕሉን በታህቱ በማካፈል ክፍልፋይን ወደ አስርዮሽ እንቀይራለን፡',
+              ],
+              list: [
+                '<strong>አክታሚ አስርዮሽ (Terminating Decimal)፡</strong> ክፍፍሉ ቀሪው 0 ሆኖ ሲያልቅ። ምሳሌ፡ 3/4 = <strong>0.75</strong>፣ 1/8 = <strong>0.125</strong>።',
+                '<strong>ተደጋጋሚ / ኢ-አክታሚ አስርዮሽ (Repeating Decimal)፡</strong> አንድ ወይም ከዚያ በላይ አሃዞች ያለማቋረጥ ሲደጋገሙ። ምሳሌ፡ 1/3 = 0.333… = <strong>0.3̄</strong>፣ 2/11 = 0.1818… = <strong>0.18̄</strong>።',
+              ],
+            },
+            {
+              heading: '3. ክፍልፋይን ወደ መቶኛ መለወጥ',
+              paragraphs: [
+                'ክፍልፋይን ወደ መቶኛ (%) ለመለወጥ በ<strong>100%</strong> እናባዛለን (ወይም ታህቱን ወደ 100 በመቀየር ላዕሉን እንወስዳለን)። ምሳሌ፡ 3/5 × 100% = 300%/5 = <strong>60%</strong>።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ የ 3/8 አስርዮሽ እና መቶኛ መልክ',
+            problem: '3/8ን ወደ አስርዮሽ እና ወደ መቶኛ ቀይር።',
+            steps: [
+              '1. ዝቅተኛ ቃል፡ 3 እና 8 የጋራ አካፋያቸው 1 ስለሆነ 3/8 አስቀድሞ በዝቅተኛ ቃል ነው።',
+              '2. ወደ አስርዮሽ፡ 3 ÷ 8 = <strong>0.375</strong> (ቀሪ 0 ስለሆነ አክታሚ አስርዮሽ ነው)።',
+              '3. ወደ መቶኛ፡ 0.375 × 100% = <strong>37.5%</strong>።',
+            ],
+          },
+          vocabulary: [
+            { term: 'ዝቅተኛ ሂሳባዊ ቃል', def: 'የላዕልና የታህት የጋራ አካፋይ 1 ብቻ የሆነበት የክፍልፋይ ቀላል ቅርጽ።' },
+            { term: 'አክታሚ አስርዮሽ', def: 'በማካፈል ሂደት ቀሪው 0 ሆኖ የሚቋረጥ አስርዮሽ ቁጥር።' },
+            { term: 'ተደጋጋሚ አስርዮሽ', def: 'ከነጥብ በኋላ አንድ ወይም ከዚያ በላይ አሃዞች ያለማቋረጥ የሚደጋገሙበት አስርዮሽ (በባር ̅ ይመለከታል)።' },
+          ],
+          takeaway: 'መቶኛ ማለት "ከመቶ ውስጥ" (per cent) ማለት ነው፤ ስለዚህ 100% ሁልጊዜ ከ1 (ወይም 1.00) ጋር እኩል ነው።',
+        },
+        flashcards: [
+          { front: '20/30ን ወደ ዝቅተኛ ሂሳባዊ ቃል አቅልል።', back: 'የ20 እና 30 ት.ጋ.አ 10 ነው። 20÷10 / 30÷10 = 2/3።' },
+          { front: '1/4 ወደ አስርዮሽ እና ወደ መቶኛ ስንት ይሆናል?', back: 'አስርዮሽ፡ 0.25፤ መቶኛ፡ 25%።' },
+          { front: '1/3 ምን አይነት አስርዮሽ ይፈጥራል?', back: 'ተደጋጋሚ አስርዮሽ (0.333… = 0.3̄) ይፈጥራል።' },
+          { front: '4/5 ወደ መቶኛ ስንት ነው?', back: '(4/5) × 100% = 80%።' },
+          { front: 'አክታሚ አስርዮሽ እና ተደጋጋሚ አስርዮሽ ምን ይለያያሉ?', back: 'አክታሚ ቀሪው 0 ሆኖ ያበቃል (እንደ 0.5)፤ ተደጋጋሚ ደግሞ አሃዞቹ ያለማቋረጥ ይደጋገማሉ (እንደ 0.6̄)።' },
+          { front: '1/2 ወደ መቶኛ ስንት ነው?', back: '50%።' },
+        ],
+        quiz: [
+          {
+            q: 'የ15/25 ዝቅተኛ ሂሳባዊ ቃል የትኛው ነው?',
+            options: ['3/5', '5/3', '1/5', '3/4'],
+            answer: 0,
+            explanation: 'ላዕልና ታህትን በ5 ስናካፍል 15÷5 = 3 እና 25÷5 = 5 ይሆናል → 3/5።',
+          },
+          {
+            q: '3/4 ወደ አስርዮሽ ሲቀየር ስንት ይሆናል?',
+            options: ['0.34', '0.75', '1.25', '0.43'],
+            answer: 1,
+            explanation: '3 ÷ 4 = 0.75 ነው።',
+          },
+          {
+            q: '7/10 ወደ መቶኛ ሲቀየር ስንት ይሆናል?',
+            options: ['7%', '17%', '70%', '700%'],
+            answer: 2,
+            explanation: '(7/10) × 100% = 70% ነው።',
+          },
+          {
+            q: 'ከሚከተሉት ውስጥ ተደጋጋሚ አስርዮሽ የሚፈጥረው የትኛው ነው?',
+            options: ['1/2', '3/5', '2/3', '1/8'],
+            answer: 2,
+            explanation: '2 ÷ 3 = 0.666… ስለሆነ ተደጋጋሚ አስርዮሽ ነው።',
+          },
+          {
+            q: '1/8 ወደ አስርዮሽ ስንት ነው?',
+            options: ['0.8', '0.18', '0.125', '0.25'],
+            answer: 2,
+            explanation: '1 ÷ 8 = 0.125 ነው።',
+          },
+          {
+            q: '100% በመደበኛ ክፍልፋይ ሲጻፍ ስንት ይሆናል?',
+            options: ['1/10', '1/100', '1/1 (1)', '100/1'],
+            answer: 2,
+            explanation: '100% = 100/100 = 1 ነው።',
+          },
+        ],
+      },
+
+      // ክፍለ-ጊዜ 2.2
+      {
+        id: 's2_2',
+        chapterId: 'ch2',
+        code: 'ክፍለ-ጊዜ 2.2',
+        subtopics: '2.3 & 2.4',
+        title: 'አስርዮሾችን ወደ ክፍልፋይና መቶኛ መለወጥ እና መቶኛን ወደ ክፍልፋይና አስርዮሽ መለወጥ',
+        pages: 'ገጽ 43–50',
+        duration: '20–25 ደቂቃ',
+        notes: {
+          intro: 'በክፍለ-ጊዜ 2.1 ከክፍልፋይ ወደ አስርዮሽና መቶኛ መሄድን አይተናል። አሁን ደግሞ በተቃራኒው <strong>ከአስርዮሽ ወደ ክፍልፋይና መቶኛ</strong>፣ እንዲሁም <strong>ከመቶኛ ወደ ክፍልፋይና አስርዮሽ</strong> በቀላሉ እንዴት እንደምንለውጥ እንማራለን።',
+          sections: [
+            {
+              heading: '1. አስርዮሽን ወደ ክፍልፋይ እና ወደ መቶኛ መለወጥ',
+              paragraphs: [
+                '<strong>ወደ ክፍልፋይ፡</strong> የአስርዮሽ ነጥብን በመመልከት ታህቱን እንደ 10፣ 100፣ 1,000 አድርጎ መጻፍ እና ማቅለል። ምሳሌ፡ <strong>0.45</strong> = 45/100 = <strong>9/20</strong> (በ5 ስናቃልል)።',
+                '<strong>ወደ መቶኛ፡</strong> አስርዮሹን በ<strong>100%</strong> ማባዛት (የነጥቡን ቦታ 2 ቤቶች ወደ ቀኝ ማንቀሳቀስ)። ምሳሌ፡ 0.6 × 100% = <strong>60%</strong>፤ 0.045 × 100% = <strong>4.5%</strong>።',
+              ],
+            },
+            {
+              heading: '2. መቶኛን ወደ ክፍልፋይ እና ወደ አስርዮሽ መለወጥ',
+              paragraphs: [
+                '<strong>ወደ ክፍልፋይ፡</strong> የመቶኛ ቁጥሩን በ100 አካፍሎ (እንደ x/100 ጽፎ) ወደ ዝቅተኛ ቃል ማቅለል። ምሳሌ፡ <strong>35%</strong> = 35/100 = <strong>7/20</strong>።',
+                '<strong>ወደ አስርዮሽ፡</strong> በ100 ማካፈል (የነጥቡን ቦታ 2 ቤቶች ወደ ግራ ማንቀሳቀስ)። ምሳሌ፡ <strong>8%</strong> = 8 ÷ 100 = <strong>0.08</strong>፤ <strong>125%</strong> = 125 ÷ 100 = <strong>1.25</strong>።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ የ 0.16 አስርዮሽ ልወጣ',
+            problem: '0.16ን ወደ (ሀ) መቶኛ እና (ለ) ዝቅተኛ ክፍልፋይ ለውጥ።',
+            steps: [
+              '(ሀ) ወደ መቶኛ፡ 0.16 × 100% = <strong>16%</strong>።',
+              '(ለ) ወደ ክፍልፋይ፡ 0.16 = 16/100። ላዕልና ታህትን በ4 ስናካፍል 16÷4 / 100÷4 = <strong>4/25</strong> ይሆናል።',
+            ],
+          },
+          vocabulary: [
+            { term: 'የአስርዮሽ ቤት ዋጋ', def: 'ከነጥብ በቀኝ ያሉ ቦታዎች አስረኛ (1/10)፣ መቶኛ (1/100)፣ ሺህኛ (1/1000) ይባላሉ።' },
+            { term: 'መቶኛ (%)', def: 'ማንኛውንም መጠን ከ100 አንጻር የሚገልጽ ምልክት።' },
+          ],
+          takeaway: '8% እና 80% ተመሳሳይ አይደሉም! 8% = 0.08 ሲሆን 80% ደግሞ 0.80 (0.8) ነው። የነጥብ ቦታን በጥንቃቄ ማስተካከል አስፈላጊ ነው።',
+        },
+        flashcards: [
+          { front: '0.75 ወደ ዝቅተኛ ክፍልፋይ ስንት ይሆናል?', back: '75/100 → በ25 ስናካፍል 3/4 ይሆናል።' },
+          { front: '0.05 ወደ መቶኛ ስንት ነው?', back: '5% (0.05 × 100% = 5%)።' },
+          { front: '45% ወደ አስርዮሽ ሲቀየር ስንት ይሆናል?', back: '0.45 (45 ÷ 100 = 0.45)።' },
+          { front: '6% ወደ ዝቅተኛ ክፍልፋይ ስንት ይሆናል?', back: '6/100 → በ2 ስናካፍል 3/50 ይሆናል።' },
+          { front: '1.5 ወደ መቶኛ ስንት ነው?', back: '150% (1.5 × 100% = 150%)።' },
+          { front: '2.5% ወደ አስርዮሽ ስንት ይሆናል?', back: '0.025 (2.5 ÷ 100 = 0.025)።' },
+        ],
+        quiz: [
+          {
+            q: '0.4 ወደ መቶኛ ሲቀየር ስንት ይሆናል?',
+            options: ['4%', '40%', '0.4%', '400%'],
+            answer: 1,
+            explanation: '0.4 × 100% = 40% ነው።',
+          },
+          {
+            q: '25% በዝቅተኛ ክፍልፋይ ሲጻፍ የትኛው ነው?',
+            options: ['1/25', '1/4', '1/5', '25/10'],
+            answer: 1,
+            explanation: '25/100 በ25 ሲቃልል 1/4 ይሆናል።',
+          },
+          {
+            q: '9% ወደ አስርዮሽ ሲቀየር የትኛው ነው?',
+            options: ['0.9', '0.09', '0.009', '9.0'],
+            answer: 1,
+            explanation: '9 ÷ 100 = 0.09 ነው።',
+          },
+          {
+            q: '0.625 ወደ ዝቅተኛ ክፍልፋይ ሲቀየር ስንት ይሆናል?',
+            options: ['5/8', '3/8', '6/25', '1/4'],
+            answer: 0,
+            explanation: '625/1000ን በ125 ስናካፍል 5/8 ይሆናል።',
+          },
+          {
+            q: '120% ወደ አስርዮሽ ስንት ይሆናል?',
+            options: ['0.12', '1.2', '12.0', '0.012'],
+            answer: 1,
+            explanation: '120 ÷ 100 = 1.2 ነው።',
+          },
+          {
+            q: '0.12 ወደ ዝቅተኛ ክፍልፋይ ሲቀየር ስንት ይሆናል?',
+            options: ['12/10', '3/25', '6/25', '1/12'],
+            answer: 1,
+            explanation: '12/100ን በ4 ስናካፍል 3/25 ይሆናል።',
+          },
+        ],
+      },
+
+      // ==================== ክፍለ-ጊዜ 2.3 ====================
+      {
+        id: 's2_3',
+        chapterId: 'ch2',
+        code: 'ክፍለ-ጊዜ 2.3',
+        subtopics: '2.5 & 2.6',
+        title: 'ክፍልፋዮችንና አስርዮሾችን ማወዳደርና በቅደም ተከተል ማስቀመጥ እና መቶኛዎችን መተግበር',
+        pages: 'ገጽ 51–58',
+        duration: '25 ደቂቃ',
+        notes: {
+          intro: 'በዚህ ክፍለ-ጊዜ የተለያዩ ክፍልፋዮችንና አስርዮሾችን ማን እንደሚበልጥ ወይም እንደሚያንስ እንዴት እንደምናወዳድርና ከትንሽ ወደ ትልቅ (ወይም ከትልቅ ወደ ትንሽ) እንደምናስቀምጥ፣ እንዲሁም <strong>የአንድ ቁጥር መቶኛ</strong> እና <strong>መቶኛን በዕለት ተዕለት ህይወት (ቅናሽ፣ ቁጠባ፣ ብዛት)</strong> እንዴት እንደምናሰላ እንማራለን።',
+          sections: [
+            {
+              heading: '1. ማወዳደር እና በቅደም ተከተል ማስቀመጥ',
+              paragraphs: [
+                'ክፍልፋዮችን ለማወዳደር <strong>ጋራ ታህት</strong> መፍጠር ወይም ሁሉንም ወደ <strong>አስርዮሽ</strong> መቀየር ቀላል ያደርገዋል።',
+                'አስርዮሾችን ስናወዳድር ከግራ ወደ ቀኝ በየቤቱ ያለውን አሃዝ እናነጻጽራለን (ለምሳሌ 0.50 ከ0.45 ይበልጣል፤ 0.308 ከ0.38 ያንሳል ምክንያቱም በመቶኛ ቤት 0 < 8)።',
+              ],
+            },
+            {
+              heading: '2. መቶኛን መተግበር (የመጠን መቶኛ ማግኘት)',
+              paragraphs: [
+                'የአንድ ቁጥር <strong>P%</strong> ለማግኘት መቶኛውን ወደ ክፍልፋይ (P/100) ወይም ወደ አስርዮሽ ቀይረን በቁጥሩ እናባዛለን።',
+                'ቀመር፡ <strong>የመቶኛ መጠን = (መቶኛ ÷ 100) × ጠቅላላ መጠን</strong>።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ የክፍል ተማሪዎች ብዛት እና በቅደም ተከተል ማስቀመጥ',
+            problem: 'በ6ኛ ክፍል 40 ተማሪዎች አሉ። 75%ቱ በእግር ወደ ትምህርት ቤት ይመጣሉ። ስንት ተማሪዎች በእግር ይመጣሉ?',
+            steps: [
+              '1. 75%ን ወደ አስርዮሽ ወይም ክፍልፋይ እንቀይራለን፡ 75% = 75/100 = 3/4።',
+              '2. በጠቅላላ ተማሪዎች ብዛት እናባዛለን፡ (3/4) × 40 = (3 × 40) ÷ 4 = 120 ÷ 4 = <strong>30 ተማሪዎች</strong>።',
+            ],
+          },
+          vocabulary: [
+            { term: 'ማወዳደር (Comparing)', def: 'በሁለት ቁጥሮች መካከል የትኛው እንደሚበልጥ (>)፣ እንደሚያንስ (<) ወይም እኩል (=) እንደሆነ መለየት።' },
+            { term: 'የመቶኛ መተግበሪያ', def: 'መቶኛን በመጠቀም የአንድን ክፍል መጠን፣ ቅናሽ ወይም ድርሻ ማስላት።' },
+          ],
+          takeaway: 'አስርዮሾችን ስታወዳድሩ ባዶ ዜሮዎችን በመጨመር የአሃዝ ቦታዎችን ማመጣጠን (ለምሳሌ 0.4 = 0.40) ስህተትን ያስወግዳል።',
+        },
+        flashcards: [
+          { front: '2/3 እና 3/5 የትኛው ይበልጣል?', back: 'ጋራ ታህት 15 ብንወስድ 2/3 = 10/15 እና 3/5 = 9/15። ስለዚህ 2/3 ይበልጣል።' },
+          { front: '0.65 እና 0.7 የትኛው ይበልጣል?', back: '0.7 = 0.70 ስለሆነ 0.7 ይበልጣል (0.7 > 0.65)።' },
+          { front: 'የ200 10% ስንት ነው?', back: '(10/100) × 200 = 20 ነው።' },
+          { front: 'የ60 50% ስንት ነው?', back: '30 (ግማሹ) ነው።' },
+          { front: '1/2፣ 0.25 እና 75% ከትንሽ ወደ ትልቅ ሲደረደሩ እንዴት ይሆናሉ?', back: '0.25 (25%) < 1/2 (50%) < 75% (0.75)።' },
+          { front: 'የ80 25% ስንት ነው?', back: '(1/4) × 80 = 20 ነው።' },
+        ],
+        quiz: [
+          {
+            q: 'ከሚከተሉት ውስጥ ትልቁ የትኛው ነው?',
+            options: ['0.45', '1/2', '0.39', '25%'],
+            answer: 1,
+            explanation: '1/2 = 0.50 (50%) ነው፤ 0.45፣ 0.39 እና 25% (0.25) ሁሉም ከ0.50 ያንሳሉ።',
+          },
+          {
+            q: 'የ120 25% ስንት ነው?',
+            options: ['25', '30', '40', '60'],
+            answer: 1,
+            explanation: '25% = 1/4። (1/4) × 120 = 30 ነው።',
+          },
+          {
+            q: '0.08፣ 0.8 እና 0.18 ከትንሽ ወደ ትልቅ ሲቀመጡ ትክክለኛው የትኛው ነው?',
+            options: ['0.08, 0.18, 0.8', '0.8, 0.18, 0.08', '0.18, 0.08, 0.8', '0.08, 0.8, 0.18'],
+            answer: 0,
+            explanation: '0.08 < 0.18 < 0.80 ነው።',
+          },
+          {
+            q: 'አንድ ደብተር 50 ብር ነበር፤ በ10% ቅናሽ ቢሸጥ ስንት ብር ይቀነሳል?',
+            options: ['5 ብር', '10 ብር', '15 ብር', '45 ብር'],
+            answer: 0,
+            explanation: 'የ50 10% = (10/100) × 50 = 5 ብር ቅናሽ ነው።',
+          },
+          {
+            q: '3/4 ከ60% ጋር ሲነጻጸር ምንድን ነው?',
+            options: ['ያንሳል (<)', 'እኩል ነው (=)', 'ይበልጣል (>)', 'ማወዳደር አይቻልም'],
+            answer: 2,
+            explanation: '3/4 = 75% ሲሆን 75% > 60% ስለሆነ ይበልጣል።',
+          },
+          {
+            q: 'የ500 20% ስንት ነው?',
+            options: ['50', '100', '120', '200'],
+            answer: 1,
+            explanation: '(20/100) × 500 = 100 ነው።',
+          },
+        ],
+      },
+
+      // ==================== ምዕራፍ 3 ====================
+      {
+        id: 's3_1',
+        chapterId: 'ch3',
+        code: 'ክፍለ-ጊዜ 3.1',
+        subtopics: '3.1 & 3.2',
+        title: 'ክፍልፋዮችን እና አስርዮሾችን መደመር እና መቀነስ (በክፍልፋይና በአስርዮሽ ውጤት)',
+        pages: 'ገጽ 59–65',
+        duration: '25 ደቂቃ',
+        notes: {
+          intro: 'በምዕራፍ 3 ክፍልፋዮችንና አስርዮሾችን በመደመር፣ በመቀነስ፣ በማባዛትና በማካፈል አራቱን መሰረታዊ ስሌቶች እንሰራለን። በዚህ ክፍለ-ጊዜ መደመርና መቀነስን — በክፍልፋይም ሆነ በአስርዮሽ — በጥንቃቄ እንማራለን።',
+          sections: [
+            {
+              heading: '1. ክፍልፋዮችን መደመር እና መቀነስ',
+              paragraphs: [
+                '<strong>ተመሳሳይ ታህት ካላቸው፡</strong> ታህቱን እንደያዘ ላዕሎቹን ብቻ እንደምር ወይም እንቀንስ። ምሳሌ፡ 3/7 + 2/7 = <strong>5/7</strong>።',
+                '<strong>የተለያየ ታህት ካላቸው፡</strong> መጀመሪያ የታህቶቹን <strong>ት.ጋ.ብ</strong> እንደ ጋራ ታህት በመውሰድ ተመጣጣኝ ክፍልፋዮች እንፍጠር፤ ከዚያ እንደምር ወይም እንቀንስ። ውጤቱን ወደ ዝቅተኛ ቃል እና ድብልቅ ቁጥር (አስፈላጊ ከሆነ) እንለውጥ።',
+              ],
+            },
+            {
+              heading: '2. አስርዮሾችን መደመር እና መቀነስ',
+              paragraphs: [
+                'አስርዮሾችን ስንደምር ወይም ስንቀንስ <strong>የአስርዮሽ ነጥቦችን በአንድ ቀጥተኛ መስመር (አንድ ከአንድ፣ አስረኛ ከአስረኛ፣ መቶኛ ከመቶኛ)</strong> ማስተካከል ወሳኝ ነው። አስፈላጊ ከሆነ ባዶ ቦታዎችን በ0 እንሙላ።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ የተለያየ ታህት ያላቸው ክፍልፋዮች ድምር',
+            problem: '2/3 + 1/4 አስላ።',
+            steps: [
+              '1. የ3 እና የ4 ት.ጋ.ብ = 12 ነው።',
+              '2. 2/3 = 8/12 እና 1/4 = 3/12።',
+              '3. እንደምራለን፡ 8/12 + 3/12 = <strong>11/12</strong>።',
+            ],
+          },
+          vocabulary: [
+            { term: 'ጋራ ታህት', def: 'ሁለት ወይም ከዚያ በላይ ክፍልፋዮችን ለመደመር ወይም ለመቀነስ የሚመረጥ የጋራ ብዜት ታህት።' },
+            { term: 'ነጥብ ማስተካከል', def: 'በአስርዮሽ መደመርና መቀነስ ወቅት የነጥብ ቦታዎችን በቀጥታ መስመር ማስቀመጥ።' },
+          ],
+          takeaway: 'በአስርዮሽ መደመር/መቀነስ 5.4 + 2.38 ስትሰሩ 5.40 + 2.38 ብላችሁ ብትጽፉ አሃዞቹ አይምታቱባችሁም፤ ውጤቱም 7.78 ይሆናል።',
+        },
+        flashcards: [
+          { front: '3/5 + 1/5 ስንት ነው?', back: '4/5 (ታህቱ 5 ስለሆነ 3 + 1 = 4)።' },
+          { front: '1/2 − 1/3 ስንት ነው?', back: '3/6 − 2/6 = 1/6።' },
+          { front: '4.5 + 2.75 ስንት ነው?', back: '4.50 + 2.75 = 7.25።' },
+          { front: '10 − 3.6 ስንት ነው?', back: '10.0 − 3.6 = 6.4።' },
+          { front: '7/8 − 3/8 ወደ ዝቅተኛ ቃል ስንት ይሆናል?', back: '4/8 = 1/2።' },
+          { front: '1.25 + 0.75 ስንት ነው?', back: '2.00 = 2።' },
+        ],
+        quiz: [
+          {
+            q: '1/4 + 2/4 ስንት ይሆናል?',
+            options: ['3/8', '3/4', '1/2', '2/4'],
+            answer: 1,
+            explanation: '1/4 + 2/4 = 3/4 ነው።',
+          },
+          {
+            q: '5/6 − 1/3 ስንት ይሆናል?',
+            options: ['4/3', '1/2', '4/6', '2/3'],
+            answer: 1,
+            explanation: '1/3 = 2/6 ስለሆነ 5/6 − 2/6 = 3/6 = 1/2 ነው።',
+          },
+          {
+            q: '12.5 + 3.45 ስንት ነው?',
+            options: ['15.95', '15.50', '16.00', '14.95'],
+            answer: 0,
+            explanation: '12.50 + 3.45 = 15.95 ነው።',
+          },
+          {
+            q: '8.2 − 4.75 ስንት ነው?',
+            options: ['4.55', '3.45', '3.55', '4.45'],
+            answer: 1,
+            explanation: '8.20 − 4.75 = 3.45 ነው።',
+          },
+          {
+            q: '3/5 + 1/2 ስንት ይሆናል?',
+            options: ['4/7', '11/10 (1 1/10)', '1/10', '9/10'],
+            answer: 1,
+            explanation: 'ጋራ ታህት 10፡ 6/10 + 5/10 = 11/10 = 1 1/10።',
+          },
+          {
+            q: '0.9 + 0.19 ስንት ነው?',
+            options: ['0.28', '1.09', '1.9', '0.109'],
+            answer: 1,
+            explanation: '0.90 + 0.19 = 1.09 ነው።',
+          },
+        ],
+      },
+
+      // ==================== ክፍለ-ጊዜ 3.2 ====================
+      {
+        id: 's3_2',
+        chapterId: 'ch3',
+        code: 'ክፍለ-ጊዜ 3.2',
+        subtopics: '3.3 & 3.4',
+        title: 'ክፍልፋዮችን እና አስርዮሾችን ማባዛት እና ማካፈል (ተገላቢጦሽ፣ የቅይይር ባህሪ)',
+        pages: 'ገጽ 66–71',
+        duration: '25 ደቂቃ',
+        notes: {
+          intro: 'በዚህ ክፍለ-ጊዜ ክፍልፋዮችንና አስርዮሾችን ማባዛትና ማካፈልን እንማራለን። በክፍልፋይ ክፍፍል ውስጥ የሚረዳንን <strong>ተገላቢጦሽ (Reciprocal)</strong> እና የማባዛት <strong>የቅይይር ባህሪ (Commutative Property)</strong> በግልጽ እንረዳለን።',
+          sections: [
+            {
+              heading: '1. ክፍልፋዮችን ማባዛት እና የቅይይር ባህሪ',
+              paragraphs: [
+                'ክፍልፋዮችን ስናባዛ <strong>ላዕልን በላዕል፣ ታህትን በታህት</strong> እናባዛለን፤ ከዚያ ዝቅተኛ ቃል እናደርጋለን።',
+                '<strong>የቅይይር ባህሪ (Commutative Property):</strong> በማባዛት ውስጥ የቁጥሮችን ቅደም ተከተል መቀየር ውጤቱን አይለውጠውም፡ <strong>a/b × c/d = c/d × a/b</strong>።',
+              ],
+            },
+            {
+              heading: '2. ተገላቢጦሽ (Reciprocal) እና ክፍልፋዮችን ማካፈል',
+              paragraphs: [
+                'የአንድ ዜሮ ያልሆነ ክፍልፋይ <strong>ተገላቢጦሽ</strong> ላዕልና ታህቱን ስንገለባብጥ የምናገኘው ነው (ብዜታቸው ሁልጊዜ 1 ነው፤ ምሳሌ፡ የ 3/4 ተገላቢጦሽ <strong>4/3</strong> ነው፤ 3/4 × 4/3 = 1)።',
+                'አንድን ክፍልፋይ በሌላ ክፍልፋይ ስናካፍል፣ <strong>የመጀመሪያውን ክፍልፋይ በሁለተኛው ተገላቢጦሽ እናባዛለን</strong> (በእንግሊዝኛው "Keep, Change, Flip" የሚባለው መርህ)።',
+              ],
+            },
+            {
+              heading: '3. አስርዮሾችን ማባዛት እና ማካፈል',
+              paragraphs: [
+                '<strong>አስርዮሽ ማባዛት፡</strong> ነጥቡን ሳንቆጥር እንደ መደበኛ ቁጥሮች አባዝተን፣ በውጤቱ ውስጥ ከነጥብ በኋላ ያሉትን አሃዞች ድምር ያህል ቦታ ወደ ግራ ነጥብ እናስቀምጣለን።',
+                '<strong>አስርዮሽ ማካፈል፡</strong> አካፋዩን (divisor) ወደ ሙሉ ቁጥር ለመቀየር ነጥቡን በ10፣ 100 ወይም 1000 ብዜት ወደ ቀኝ ስናንቀሳቅስ፣ ተካፋዩንም (dividend) በተመሳሳይ ቁጥር እናንቀሳቅሳለን።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ ክፍልፋይ ማካፈል እና አስርዮሽ ማባዛት',
+            problem: '(ሀ) 2/3 ÷ 4/5 አስላ፤ (ለ) 0.3 × 0.4 አስላ።',
+            steps: [
+              '(ሀ) የ 4/5 ተገላቢጦሽ 5/4 ነው። ስለዚህ 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = <strong>5/6</strong>።',
+              '(ለ) 3 × 4 = 12። ከነጥብ በኋላ 1 + 1 = 2 አሃዞች ስላሉ ውጤቱ <strong>0.12</strong> ይሆናል።',
+            ],
+          },
+          vocabulary: [
+            { term: 'ተገላቢጦሽ (Reciprocal)', def: 'የአንድን ክፍልፋይ ላዕልና ታህት ስንለዋውጥ የምናገኘው ቁጥር (ከዋናው ጋር ሲባዛ 1 ይሰጣል)።' },
+            { term: 'የቅይይር ባህሪ', def: 'በመደመር ወይም በማባዛት የቁጥሮችን ቦታ መቀየር ውጤቱን አለመቀየሩ (a × b = b × a)።' },
+          ],
+          takeaway: '0.3 × 0.4 ስንሰራ 3 × 4 = 12 ብሎ 1.2 ብሎ መጻፍ የተለመደ ስህተት ነው፤ ከነጥብ በኋላ ያሉትን አሃዞች መቁጠር ፈጽሞ አይዘንጉ (0.12)።',
+        },
+        flashcards: [
+          { front: 'የ 2/7 ተገላቢጦሽ ስንት ነው?', back: '7/2 (2/7 × 7/2 = 1)።' },
+          { front: '3/4 × 2/3 ስንት ይሆናል?', back: '6/12 = 1/2።' },
+          { front: '1/2 ÷ 1/4 ስንት ነው?', back: '1/2 × 4/1 = 4/2 = 2።' },
+          { front: '0.2 × 0.5 ስንት ነው?', back: '0.10 = 0.1።' },
+          { front: 'የቅይይር ባህሪ በምን ዓይነት ስሌቶች ይሰራል?', back: 'በመደመር እና በማባዛት ይሰራል (በመቀነስና በማካፈል አይሰራም)።' },
+          { front: '1.2 ÷ 0.4 ስንት ነው?', back: '12 ÷ 4 = 3።' },
+        ],
+        quiz: [
+          {
+            q: 'የ 5/9 ተገላቢጦሽ የትኛው ነው?',
+            options: ['-5/9', '9/5', '5/9', '1/5'],
+            answer: 1,
+            explanation: 'ላዕልና ታህትን ስንቀይር የ 5/9 ተገላቢጦሽ 9/5 ይሆናል።',
+          },
+          {
+            q: '2/5 × 3/4 ስንት ይሆናል?',
+            options: ['5/9', '6/20 (3/10)', '8/15', '6/9'],
+            answer: 1,
+            explanation: '(2 × 3) / (5 × 4) = 6/20 = 3/10 ነው።',
+          },
+          {
+            q: '3/4 ÷ 3/2 ስንት ይሆናል?',
+            options: ['9/8', '1/2', '2', '1/8'],
+            answer: 1,
+            explanation: '3/4 × 2/3 = 6/12 = 1/2 ነው።',
+          },
+          {
+            q: '0.06 × 0.2 ስንት ይሆናል?',
+            options: ['0.12', '0.012', '0.0012', '1.2'],
+            answer: 1,
+            explanation: '6 × 2 = 12፤ ከነጥብ በኋላ 2 + 1 = 3 አሃዞች ስለሚኖሩ 0.012 ይሆናል።',
+          },
+          {
+            q: '0.6 ÷ 0.3 ስንት ነው?',
+            options: ['0.2', '2', '20', '0.02'],
+            answer: 1,
+            explanation: '6 ÷ 3 = 2 ነው።',
+          },
+          {
+            q: 'ከሚከተሉት ውስጥ የቅይይር ባህሪን የሚያሳይ የትኛው ነው?',
+            options: ['(2 × 3) × 4 = 2 × (3 × 4)', '3/4 × 1/5 = 1/5 × 3/4', '8 − 3 ≠ 3 − 8', '5 × (2 + 1) = 10 + 5'],
+            answer: 1,
+            explanation: 'ሁለት ቁጥሮችን በተገላቢጦሽ ቅደም ተከተል ማባዛት (a × b = b × a) የቅይይር ባህሪ ነው።',
+          },
+        ],
+      },
+
+      // ክፍለ-ጊዜ 3.3
+      {
+        id: 's3_3',
+        chapterId: 'ch3',
+        code: 'ክፍለ-ጊዜ 3.3',
+        subtopics: '3.5',
+        title: 'መቁጠሪያ ቁጥሮችን በ10 ርቢ (ብዜት) መግለጽ እና ማነጻጸር',
+        pages: 'ገጽ 72–75',
+        duration: '20 ደቂቃ',
+        notes: {
+          intro: 'በዚህ ክፍለ-ጊዜ ትላልቅ ቁጥሮችን በ<strong>10 ርቢ (Powers of 10)</strong> በመጠቀም እንዴት እንደምንጽፍ፣ የርቢ (exponent) እና የመሰረት (base) ትርጉም፣ እንዲሁም በ10 ርቢ የተገለጹ ቁጥሮችን እንዴት እንደምናነጻጽር እንማራለን።',
+          sections: [
+            {
+              heading: '1. የ10 ርቢ (10ⁿ) ማለት ምንድን ነው?',
+              paragraphs: [
+                'በ<strong>10ⁿ</strong> ውስጥ <strong>10 መሰረት (Base)</strong> ሲሆን <strong>n ርቢ / ገላጭ (Exponent)</strong> ነው። 10ን በራሱ n ጊዜ ማባዛትን ያመለክታል (በ10ⁿ ውስጥ አብዛኛውን ጊዜ ከ1 በኋላ <strong>n ዜሮዎች</strong> ይኖራሉ)።',
+              ],
+              table: {
+                headers: ['የ10 ርቢ አጻጻፍ', 'የማባዛት ቅርጽ', 'መደበኛ ቁጥር'],
+                rows: [
+                  ['10¹', '10', '10'],
+                  ['10²', '10 × 10', '100'],
+                  ['10³', '10 × 10 × 10', '1,000'],
+                  ['10⁴', '10 × 10 × 10 × 10', '10,000'],
+                  ['10⁶', '6 ዜሮዎች ያሉት', '1,000,000 (አንድ ሚሊዮን)'],
+                ],
+              },
+            },
+            {
+              heading: '2. ቁጥሮችን በ10 ርቢ መግለጽ እና ማነጻጸር',
+              paragraphs: [
+                'ለምሳሌ <strong>45,000 = 45 × 1,000 = 45 × 10³</strong> (ወይም በሳይንሳዊ/መደበኛ የ10 ርቢ መልክ 4.5 × 10⁴)።',
+                'በ10 ርቢ የተገለጹ ቁጥሮችን ስናነጻጽር መጀመሪያ የ10 ርቢውን (ትልቁን n) እንመለከታለን፤ የ10 ርቢው እኩል ከሆነ የሚባዛውን ቁጥር እናነጻጽራለን።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ የህዝብ ብዛትን በ10 ርቢ መጻፍና ማነጻጸር',
+            problem: 'የከተማ ሀ ህዝብ 3 × 10⁵ እና የከተማ ለ ህዝብ 8 × 10⁴ ቢሆን፣ የትኛው ከተማ የበለጠ ህዝብ አለው? በስንት ይበልጣል?',
+            steps: [
+              '1. ርቢዎችን እናነጻጽራለን፡ 10⁵ = 100,000 ሲሆን 10⁴ = 10,000 ነው።',
+              '2. ከተማ ሀ፡ 3 × 100,000 = <strong>300,000</strong>፤ ከተማ ለ፡ 8 × 10,000 = <strong>80,000</strong>።',
+              '3. <strong>ከተማ ሀ</strong> ይበልጣል፤ ልዩነቱ፡ 300,000 − 80,000 = <strong>220,000</strong>።',
+            ],
+          },
+          vocabulary: [
+            { term: 'መሰረት (Base)', def: 'በራሱ ተደጋግሞ የሚባዛው ቁጥር (እዚህ 10)።' },
+            { term: 'ርቢ / ገላጭ (Exponent)', def: 'መሰረቱ በራሱ ስንት ጊዜ እንደሚባዛ የሚያሳይ ትንሽ የላይኛ ቁጥር።' },
+            { term: 'የ10 ርቢ', def: '10ን በራሱ በተደጋጋሚ በማባዛት የሚገኝ ቁጥር (10ⁿ)።' },
+          ],
+          takeaway: '10³ ማለት 10 × 3 ማለት አይደለም (10 × 3 = 30 ነው)፤ 10³ ማለት 10 × 10 × 10 = 1,000 ነው!',
+        },
+        flashcards: [
+          { front: '10⁴ ስንት ነው?', back: '10 × 10 × 10 × 10 = 10,000 (1 ከ4 ዜሮዎች ጋር)።' },
+          { front: '7,000ን በ10 ርቢ ስንት ብለን እንጽፋለን?', back: '7 × 10³።' },
+          { front: 'በ 5 × 10² ውስጥ 5 እና 2 ምን ይባላሉ?', back: '5 የማባዛት አሃዝ ሲሆን 2 የ10 ርቢ (ገላጭ / exponent) ነው።' },
+          { front: '2 × 10⁴ እና 9 × 10³ የትኛው ይበልጣል?', back: '2 × 10⁴ = 20,000 ሲሆን 9 × 10³ = 9,000 ነው፤ ስለዚህ 2 × 10⁴ ይበልጣል።' },
+          { front: '10⁰ ወይም 10¹ ስንት ነው?', back: '10¹ = 10 ነው።' },
+          { front: '500,000 በ10 ርቢ ስንት ይሆናል?', back: '5 × 10⁵ (ወይም 50 × 10⁴)።' },
+        ],
+        quiz: [
+          {
+            q: '10³ ስንት ይሆናል?',
+            options: ['30', '300', '1,000', '10,000'],
+            answer: 2,
+            explanation: '10³ = 10 × 10 × 10 = 1,000 ነው።',
+          },
+          {
+            q: '90,000 በ10 ርቢ ሲጻፍ የትኛው ትክክል ነው?',
+            options: ['9 × 10³', '9 × 10⁴', '9 × 10⁵', '90 × 10⁴'],
+            answer: 1,
+            explanation: '90,000 = 9 × 10,000 = 9 × 10⁴ ነው።',
+          },
+          {
+            q: '4 × 10³ + 2 × 10³ ስንት ይሆናል?',
+            options: ['6 × 10⁶', '6 × 10³', '8 × 10³', '6 × 10⁹'],
+            answer: 1,
+            explanation: '4,000 + 2,000 = 6,000 = 6 × 10³ ነው።',
+          },
+          {
+            q: 'ከሚከተሉት ውስጥ ትንሹ የትኛው ነው?',
+            options: ['1 × 10⁴', '8 × 10²', '2 × 10³', '5 × 10³'],
+            answer: 1,
+            explanation: '8 × 10² = 800 ሲሆን ሌሎቹ ሁሉ ከ1,000 በላይ ናቸው።',
+          },
+          {
+            q: 'በ 6 × 10⁵ ውስጥ የርቢው ዋጋ ስንት ነው?',
+            options: ['6', '10', '5', '100,000'],
+            answer: 2,
+            explanation: 'ርቢው (exponent) 5 ነው።',
+          },
+          {
+            q: '1,000,000 (አንድ ሚሊዮን) በ10 ርቢ ስንት ነው?',
+            options: ['10⁵', '10⁶', '10⁷', '10⁴'],
+            answer: 1,
+            explanation: 'አንድ ሚሊዮን 6 ዜሮዎች ስላሉት 10⁶ ነው።',
+          },
+        ],
+      },
+
+      // ==================== ምዕራፍ 4 ====================
+      {
+        id: 's4_1',
+        chapterId: 'ch4',
+        code: 'ክፍለ-ጊዜ 4.1',
+        subtopics: '4.1, 4.2 & 4.3',
+        title: 'መስመራዊ የእኩልነት ዓረፍተ-ነገሮች ክለሳ እና መስመራዊ ያለእኩልነት ዓረፍተ-ነገሮችን በመተካትና በአንድ ሂደት አሰራር መፍታት (በቁጥር ጨረር ማመልከት)',
+        pages: 'ገጽ 76–86 (በPDF)',
+        duration: '25–30 ደቂቃ',
+        notes: {
+          intro: 'በምዕራፍ 4 ከእኩልነት (=) ወደ <strong>ያለእኩልነት (<፣ >፣ ≤፣ ≥)</strong> ዓረፍተ-ነገሮች እንሸጋገራለን። በዚህ ክፍለ-ጊዜ መስመራዊ እኩልታዎችን በአጭሩ ከከለስን በኋላ፣ መስመራዊ ያለእኩልነቶችን በ<strong>መተካት (Substitution)</strong> እና በ<strong>አንድ ሂደት አሰራር (One-step operations)</strong> እንዴት እንደምንፈታ እና በ<strong>ቁጥር ጨረር (Number Line)</strong> እንደምናመለክት እንማራለን።',
+          sections: [
+            {
+              heading: '1. የእኩልነት እና የያለእኩልነት ምልክቶች',
+              paragraphs: [
+                'በእኩልነት ዓረፍተ-ነገር (ለምሳሌ x + 3 = 8) ውስጥ <strong>=</strong> ይገባል። በያለእኩልነት ዓረፍተ-ነገር ውስጥ ደግሞ የሚከተሉት ምልክቶች ይገባሉ፡',
+              ],
+              list: [
+                '<strong><</strong> : ያንሳል (Less than)',
+                '<strong>></strong> : ይበልጣል (Greater than)',
+                '<strong>≤</strong> : ያንሳል ወይም እኩል ነው (Less than or equal to)',
+                '<strong>≥</strong> : ይበልጣል ወይም እኩል ነው (Greater than or equal to)',
+              ],
+            },
+            {
+              heading: '2. በመተካት እና በአንድ ሂደት መፍታት',
+              paragraphs: [
+                '<strong>በመተካት ማረጋገጥ፡</strong> ለተለዋዋጭ (ለምሳሌ x) የተሰጠን ቁጥር አስገብተን ያለእኩልነቱ እውነት መሆኑን ማየት። ምሳሌ፡ ለ <strong>x + 4 > 9</strong>፣ x = 6 ብንተካ 6 + 4 = 10 > 9 (እውነት ነው!)።',
+                '<strong>በአንድ ሂደት መፍታት፡</strong> በሁለቱም በኩል ተመሳሳይ ቁጥር በመደመር ወይም በመቀነስ (ወይም በአዎንታዊ ቁጥር በማካፈል/በማባዛት) xን ብቻውን ማስቀረት። ምሳሌ፡ x − 3 < 7 → በሁለቱም +3 ስንደምር <strong>x < 10</strong>።',
+              ],
+            },
+            {
+              heading: '3. በቁጥር ጨረር (Number Line) ማመልከት',
+              paragraphs: [
+                '<strong>< ወይም ></strong> ሲሆን የድንበሩ ቁጥር <strong>ክፍት ክብ (○)</strong> ይሆናል (ቁጥሩ ራሱ አይካተትም)።',
+                '<strong>≤ ወይም ≥</strong> ሲሆን የድንበሩ ቁጥር <strong>የተሞላ ክብ (●)</strong> ይሆናል (ቁጥሩ ራሱ ይካተታል)። ከዚያ የቀስት መስመሩን መፍትሄው ወዳለበት አቅጣጫ እንስባለን።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ ያለእኩልነት መፍታት እና በቁጥር ጨረር መረዳት',
+            problem: 'x + 5 ≥ 12 የሚለውን ያለእኩልነት ፍታ እና የመፍትሄውን ባህሪ ግለጽ።',
+            steps: [
+              '1. ከሁለቱም በኩል 5 እንቀንሳለን፡ x + 5 − 5 ≥ 12 − 5።',
+              '2. ውጤቱ፡ <strong>x ≥ 7</strong>።',
+              '3. በቁጥር ጨረር፡ በ <strong>7</strong> ላይ <strong>የተሞላ ክብ (●)</strong> እናደርጋለን (7 ስለሚካተት) እና ቀስቱን ወደ ቀኝ (ወደ 8፣ 9፣ 10…) እንሰራለን።',
+            ],
+          },
+          vocabulary: [
+            { term: 'መስመራዊ ያለእኩልነት', def: 'የ<፣ >፣ ≤ ወይም ≥ ምልክት ያለው እና ተለዋዋጩ (እንደ x) የ1ኛ ርቢ የሆነ የሂሳብ ዓረፍተ-ነገር።' },
+            { term: 'መተካት (Substitution)', def: 'በተለዋዋጭ ቦታ ቁጥር በማስገባት ዓረፍተ-ነገሩ እውነት መሆኑን መፈተሽ።' },
+            { term: 'የቁጥር ጨረር', def: 'መፍትሄዎችን በቀጥታ መስመርና በክብ ምልክት የምናሳይበት ስዕላዊ መንገድ።' },
+          ],
+          takeaway: '≥ እና ≤ ውስጥ "ወይም እኩል ነው" የሚለው ቃል ስላለ ድንበር ቁጥሩም የመፍትሄው አካል ነው፤ በቁጥር ጨረር ሲሳል መሞላቱን አትርሱ።',
+        },
+        flashcards: [
+          { front: 'x + 4 < 10 ሲፈታ ምን ይሆናል?', back: 'x < 10 − 4 → x < 6።' },
+          { front: 'በቁጥር ጨረር "≥" ሲታይ የድንበር ቁጥሩ ክፍት ክብ ነው ወይስ የተሞላ ክብ?', back: 'የተሞላ ክብ (●) ነው፤ ምክንያቱም እኩልነትንም ስለሚያካትት።' },
+          { front: 'ለ x − 2 > 5፣ x = 8 መፍትሄ ነው?', back: '8 − 2 = 6 እና 6 > 5 እውነት ስለሆነ መፍትሄ ነው።' },
+          { front: '2x < 14 ሲፈታ x ምን ይሆናል?', back: 'x < 14 ÷ 2 → x < 7።' },
+          { front: '"ከ12 ያልበለጠ ቁጥር (y)" በያለእኩልነት እንዴት ይጻፋል?', back: 'y ≤ 12።' },
+          { front: 'በቁጥር ጨረር "<" ሲሆን ቀስቱ ወዴት ይሄዳል?', back: 'ከድንበር ቁጥሩ ወደ ግራ (ወደ ትናንሽ ቁጥሮች) ይሄዳል።' },
+        ],
+        quiz: [
+          {
+            q: 'x + 7 > 15 የሚለውን ያለእኩልነት ስንፈታ ትክክለኛው መልስ የትኛው ነው?',
+            options: ['x > 22', 'x > 8', 'x < 8', 'x = 8'],
+            answer: 1,
+            explanation: '15 − 7 = 8 ስለሆነ x > 8 ነው።',
+          },
+          {
+            q: 'x − 6 ≤ 4 ቢሆን፣ x ከሚከተሉት ውስጥ ምን ሊሆን ይችላል?',
+            options: ['12', '11', '10', '15'],
+            answer: 2,
+            explanation: 'x ≤ 4 + 6 → x ≤ 10። ስለዚህ 10 (እና ከ10 በታች ያሉ) መፍትሄ ናቸው።',
+          },
+          {
+            q: 'ለ 3x < 18፣ x = 6 መፍትሄ ነው?',
+            options: ['አዎ', 'አይደለም (3×6 = 18 ከ18 አያንስም)', 'በከፊል', 'አይታወቅም'],
+            answer: 1,
+            explanation: '3 × 6 = 18 ነው፤ 18 ደግሞ ከ18 አያንስም (< 18 ሐሰት ነው)። መፍትሄው x < 6 ነው።',
+          },
+          {
+            q: '"አንድ ቁጥር n ከ5 በላይ ነው" በሂሳብ ዓረፍተ-ነገር እንዴት ይጻፋል?',
+            options: ['n < 5', 'n > 5', 'n ≤ 5', 'n = 5'],
+            answer: 1,
+            explanation: '"ከ5 በላይ" ማለት n > 5 ነው።',
+          },
+          {
+            q: 'x + 9 = 14 ቢሆን የ x ዋጋ ስንት ነው?',
+            options: ['23', '5', '6', '4'],
+            answer: 1,
+            explanation: '14 − 9 = 5 ነው።',
+          },
+          {
+            q: 'በቁጥር ጨረር ላይ የ x > 3 መፍትሄ የሚወከለው እንዴት ነው?',
+            options: ['በ3 የተሞላ ክብና ወደ ግራ ቀስት', 'በ3 ክፍት ክብና ወደ ቀኝ ቀስት', 'በ3 የተሞላ ክብና ወደ ቀኝ ቀስት', 'በ3 ክፍት ክብና ወደ ግራ ቀስት'],
+            answer: 1,
+            explanation: '> ስለሆነ በ3 ክፍት ክብ (○) ሆኖ ከ3 የሚበልጡት ወደ ቀኝ ስለሚገኙ ቀስቱ ወደ ቀኝ ይሄዳል።',
+          },
+        ],
+      },
+
+      // ክፍለ-ጊዜ 4.2
+      {
+        id: 's4_2',
+        chapterId: 'ch4',
+        code: 'ክፍለ-ጊዜ 4.2',
+        subtopics: '4.4.1 & 4.4.2',
+        title: 'ወደረኛነት — ርቱዕ ወደረኝነት (ቀ = ጠሸ፣ ሥርዓተ-ውቅር፣ ግራፍ) እና ኢ-ርቱዕ ወደረኝነት (ቀ = ጠ/ሸ)',
+        pages: 'ገጽ 87–95 (በPDF — እስከ መጽሐፉ መጨረሻ በPDF)',
+        duration: '25–30 ደቂቃ',
+        notes: {
+          intro: 'በዚህ የምዕራፍ 4 (እና በተያዘው PDF የመጨረሻ) ክፍለ-ጊዜ ሁለት መጠኖች እንዴት እንደሚዛመዱ — ማለትም <strong>ርቱዕ ወደረኝነት (Direct Proportion)</strong> እና <strong>ኢ-ርቱዕ ወደረኝነት (Inverse Proportion)</strong> — በሂሳብ ቀመር (<strong>ቀ = ጠሸ</strong> እና <strong>ቀ = ጠ/ሸ</strong>)፣ በሠንጠረዥ/ሥርዓተ-ውቅር እና በግራፍ እንማራለን።',
+          sections: [
+            {
+              heading: '1. ርቱዕ ወደረኝነት (Direct Proportion፡ ቀ = ጠሸ)',
+              paragraphs: [
+                'አንድ መጠን (<strong>ቀ</strong>) ሲጨምር ሌላው መጠን (<strong>ሸ</strong>) በተመሳሳይ መጠን የሚጨምር (ወይም አንዱ ሲቀንስ ሌላው የሚቀንስ) ሲሆን <strong>ርቱዕ ወደረኝነት</strong> ይባላል።',
+                'ቀመሩ፡ <strong>ቀ = ጠ × ሸ</strong> (ወይም y = kx) ሲሆን <strong>ጠ (k)</strong> የወደረኝነት ቋሚ (Constant of proportionality) ነው፡ <strong>ጠ = ቀ / ሸ</strong>።',
+                '<strong>ግራፉ፡</strong> በመነሻ ነጥብ (0, 0) የሚያልፍ ቀጥተኛ መስመር ይፈጥራል።',
+              ],
+            },
+            {
+              heading: '2. ኢ-ርቱዕ ወደረኝነት (Inverse Proportion፡ ቀ = ጠ/ሸ)',
+              paragraphs: [
+                'አንድ መጠን (<strong>ሸ</strong>) ሲጨምር ሌላው መጠን (<strong>ቀ</strong>) በተመጣጣኝ መጠን የሚቀንስ (ወይም አንዱ ሲቀንስ ሌላው የሚጨምር) ሲሆን <strong>ኢ-ርቱዕ ወደረኝነት</strong> ይባላል።',
+                'ቀመሩ፡ <strong>ቀ = ጠ / ሸ</strong> (ወይም ቀ × ሸ = ጠ) ሲሆን የሁለቱ ብዜት <strong>ጠ</strong> ቋሚ ነው።',
+              ],
+            },
+            {
+              heading: '3. ርቱዕ እና ኢ-ርቱዕን እንዴት እንለይ?',
+              paragraphs: [
+                'ለምሳሌ፡ ብዙ ብስኩት ስንገዛ ዋጋውም ይጨምራል → <strong>ርቱዕ ወደረኝነት</strong>። ነገር ግን የተወሰነ ስራን ብዙ ሰራተኞች በጋራ ሲሰሩ የሚወስደው ጊዜ ይቀንሳል → <strong>ኢ-ርቱዕ ወደረኝነት</strong>።',
+              ],
+            },
+          ],
+          caseStudy: {
+            title: 'ተግባራዊ ምሳሌ፡ ርቱዕ እና ኢ-ርቱዕ ወደረኝነትን ማስላት',
+            problem: '(ሀ) 3 ደብተር 90 ብር ቢሆን፣ የወደረኝነት ቋሚው (ጠ) ስንት ነው? (ለ) አንድ ጉዞ በ60 ኪ.ሜ/ሰዓት ፍጥነት 4 ሰዓት ቢፈጅ፣ በ80 ኪ.ሜ/ሰዓት ፍጥነት ስንት ሰዓት ይፈጃል?',
+            steps: [
+              '(ሀ) ርቱዕ ወደረኝነት (ቀ = ጠሸ)፡ 90 = ጠ × 3 → <strong>ጠ = 30</strong> (አንድ ደብተር 30 ብር)።',
+              '(ለ) ኢ-ርቱዕ ወደረኝነት (ፍጥነት ሲጨምር ጊዜ ይቀንሳል)፡ ጠቅላላ ርቀት = 60 × 4 = 240 ኪ.ሜ። ጊዜ = 240 ÷ 80 = <strong>3 ሰዓት</strong>።',
+            ],
+          },
+          vocabulary: [
+            { term: 'ርቱዕ ወደረኝነት (ቀ = ጠሸ)', def: 'ሁለት መጠኖች በተመሳሳይ አቅጣጫ የሚለዋወጡበት ግንኙነት፤ ጥምርታቸው (ቀ/ሸ = ጠ) ቋሚ ነው።' },
+            { term: 'ኢ-ርቱዕ ወደረኝነት (ቀ = ጠ/ሸ)', def: 'አንዱ መጠን ሲጨምር ሌላው የሚቀንስበት ግንኙነት፤ ብዜታቸው (ቀ × ሸ = ጠ) ቋሚ ነው።' },
+            { term: 'የወደረኝነት ቋሚ (ጠ)', def: 'በወደረኝነት ግንኙነት ውስጥ የማይለወጥ ቁጥር።' },
+          ],
+          takeaway: 'በርቱዕ ወደረኝነት የመነሻ ነጥብ (0, 0) ላይ ተጨማሪ ቋሚ ክፍያ ከሌለ ግራፉ ከዜሮ ይነሳል፤ በኢ-ርቱዕ ወደረኝነት ደግሞ ብዜቱ (ቀ × ሸ) ቋሚ መሆኑን ያረጋግጡ።',
+        },
+        flashcards: [
+          { front: 'የርቱዕ ወደረኝነት ቀመር ምንድን ነው?', back: 'ቀ = ጠሸ (ወይም y = kx) ሲሆን ጠ የወደረኝነት ቋሚ ነው።' },
+          { front: 'የኢ-ርቱዕ ወደረኝነት ቀመር ምንድን ነው?', back: 'ቀ = ጠ / ሸ (ወይም ቀ × ሸ = ጠ)።' },
+          { front: 'የርቱዕ ወደረኝነት ግራፍ ምን አይነት ቅርጽ አለው?', back: 'በመነሻ ነጥብ (0, 0) የሚያልፍ ቀጥተኛ መስመር ይፈጥራል።' },
+          { front: '2 ሰራተኞች አንድን ስራ በ12 ቀን ቢጨርሱ፣ 4 ሰራተኞች በስንት ቀን ይጨርሳሉ?', back: 'ኢ-ርቱዕ ወደረኝነት ነው (2 × 12 = 24፤ 24 ÷ 4 = 6 ቀን)።' },
+          { front: 'ቀ = 5ሸ ቢሆን፣ ሸ = 4 ሲሆን ቀ ስንት ይሆናል?', back: 'ቀ = 5 × 4 = 20።' },
+          { front: 'በኢ-ርቱዕ ወደረኝነት ሸ ሲጨምር ቀ ምን ይሆናል?', back: 'ቀ ይቀንሳል።' },
+        ],
+        quiz: [
+          {
+            q: 'የርቱዕ ወደረኝነት ትክክለኛ ቀመር የትኛው ነው?',
+            options: ['ቀ = ጠ / ሸ', 'ቀ = ጠሸ', 'ቀ = ጠ + ሸ', 'ቀ = ጠ − ሸ'],
+            answer: 1,
+            explanation: 'ርቱዕ ወደረኝነት በ ቀ = ጠሸ ይገለጻል።',
+          },
+          {
+            q: 'የኢ-ርቱዕ ወደረኝነት ግንኙነት በምን ይገለጻል?',
+            options: ['ቀ = ጠሸ', 'ቀ = ጠ / ሸ', 'ቀ + ሸ = ጠ', 'ቀ − ሸ = ጠ'],
+            answer: 1,
+            explanation: 'በኢ-ርቱዕ ወደረኝነት ቀ = ጠ / ሸ (ወይም ቀ × ሸ = ጠ) ነው።',
+          },
+          {
+            q: 'ቀ = 6ሸ ቢሆን እና ቀ = 24 ቢሆን፣ የ ሸ ዋጋ ስንት ነው?',
+            options: ['18', '144', '4', '6'],
+            answer: 2,
+            explanation: '24 = 6 × ሸ → ሸ = 24 ÷ 6 = 4።',
+          },
+          {
+            q: 'ከሚከተሉት ውስጥ ኢ-ርቱዕ ወደረኝነትን የሚያሳይ የትኛው ነው?',
+            options: [
+              'የብርቱካን ብዛት ሲጨምር ዋጋ መጨመር',
+              'የመኪና ፍጥነት ሲጨምር ተመሳሳይ ርቀትን ለመጓዝ የሚፈጀው ጊዜ መቀነስ',
+              'የስራ ሰዓት ሲጨምር ደሞዝ መጨመር',
+              'የደብተር ብዛት ሲጨምር ገጾቹ መጨመር',
+            ],
+            answer: 1,
+            explanation: 'ፍጥነት ሲጨምር ጊዜ መቀነሱ ኢ-ርቱዕ ወደረኝነት ነው።',
+          },
+          {
+            q: 'በኢ-ርቱዕ ወደረኝነት ቀ × ሸ = 30 ቢሆን እና ሸ = 5 ቢሆን፣ ቀ ስንት ነው?',
+            options: ['25', '150', '6', '35'],
+            answer: 2,
+            explanation: 'ቀ × 5 = 30 → ቀ = 30 ÷ 5 = 6።',
+          },
+          {
+            q: 'በርቱዕ ወደረኝነት ጠ = 8 እና ሸ = 3 ቢሆን፣ ቀ ስንት ይሆናል?',
+            options: ['11', '24', '5', '8/3'],
+            answer: 1,
+            explanation: 'ቀ = ጠ × ሸ = 8 × 3 = 24።',
+          },
+        ],
+      },
+    ];
+
+    /**
+     * Default state structure persisted under STORAGE_KEY
+     */
+    function getDefaultState() {
+      return {
+        view: 'home', // 'home' | 'roadmap' | 'session' | 'glossary'
+        activeSessionId: STUDY_SESSIONS[0].id,
+        activeStep: 'notes', // 'notes' | 'flashcards' | 'quiz'
+        flashcardIndex: 0,
+        flashcardFlipped: false,
+        quizAnswers: {}, // { questionIndex: optionIndex }
+        quizSubmitted: false,
+        glossarySearch: '',
+        glossaryChapter: 'all',
+        progress: {
+          // sessionId: { completed: boolean, stars: number (0..3), bestScore: number, totalQuestions: number }
+        },
+      };
+    }
+
+    /**
+     * Load state safely from localStorage with fallback
+     */
+    function loadState() {
+      const fallback = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return {
+          ...fallback,
+          ...parsed,
+          progress: parsed && typeof parsed.progress === 'object' ? parsed.progress : {},
+        };
+      } catch (err) {
+        console.error('Failed to read localStorage:', err);
+        return fallback;
+      }
+    }
+
+    /**
+     * Save state safely to localStorage
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Failed to write localStorage:', err);
+      }
+    }
+
+    let appState = loadState();
+
+    // =======================================================================
+    // STATS & RANK HELPERS
+    // =======================================================================
+    function getTotalStars() {
+      return Object.values(appState.progress).reduce((sum, item) => sum + (Number(item?.stars) || 0), 0);
+    }
+
+    function getCompletedCount() {
+      return Object.values(appState.progress).filter((item) => item?.completed).length;
+    }
+
+    function getCurrentRank(stars = getTotalStars()) {
+      let current = RANK_TIERS[0];
+      for (const tier of RANK_TIERS) {
+        if (stars >= tier.minStars) {
+          current = tier;
+        }
+      }
+      return current;
+    }
+
+    function getNextRank(stars = getTotalStars()) {
+      for (const tier of RANK_TIERS) {
+        if (stars < tier.minStars) {
+          return tier;
+        }
+      }
+      return null;
+    }
+
+    function updateHeaderStats() {
+      const starsEl = document.getElementById('header-stars');
+      const compEl = document.getElementById('header-completed');
+      if (starsEl) starsEl.textContent = String(getTotalStars());
+      if (compEl) compEl.textContent = `${getCompletedCount()}/${STUDY_SESSIONS.length}`;
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive =
+          (btn.id === 'nav-home' && appState.view === 'home') ||
+          (btn.id === 'nav-roadmap' && (appState.view === 'roadmap' || appState.view === 'session')) ||
+          (btn.id === 'nav-glossary' && appState.view === 'glossary');
+
+        btn.classList.toggle('bg-brand-600', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('shadow-xs', isActive);
+        btn.classList.toggle('text-slate-700', !isActive);
+        btn.classList.toggle('hover:bg-slate-100', !isActive);
+      });
+    }
+
+    // =======================================================================
+    // NAVIGATION & SESSION ACTIONS
+    // =======================================================================
+    function navigateTo(viewName) {
+      appState.view = viewName;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSession(sessionId, step = 'notes') {
+      const exists = STUDY_SESSIONS.some((s) => s.id === sessionId);
+      appState.activeSessionId = exists ? sessionId : STUDY_SESSIONS[0].id;
+      appState.activeStep = step;
+      appState.flashcardIndex = 0;
+      appState.flashcardFlipped = false;
+      appState.quizAnswers = {};
+      appState.quizSubmitted = false;
+      appState.view = 'session';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSessionStep(step) {
+      appState.activeStep = step;
+      if (step === 'flashcards') {
+        appState.flashcardFlipped = false;
+      }
+      saveState();
+      renderApp();
+    }
+
+    function getNextSession(currentId) {
+      const idx = STUDY_SESSIONS.findIndex((s) => s.id === currentId);
+      if (idx >= 0 && idx < STUDY_SESSIONS.length - 1) {
+        return STUDY_SESSIONS[idx + 1];
+      }
+      return null;
+    }
+
+    // =======================================================================
+    // RESET MODAL HANDLERS (NO alert() OR confirm())
+    // =======================================================================
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmResetProgress() {
+      const currentView = appState.view === 'session' ? 'roadmap' : appState.view;
+      appState = {
+        ...getDefaultState(),
+        view: currentView,
+      };
+      saveState();
+      closeResetModal();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =======================================================================
+    // FLASHCARD CONTROLS
+    // =======================================================================
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      saveState();
+      renderApp();
+    }
+
+    function prevFlashcard(total) {
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + total) % total;
+      appState.flashcardFlipped = false;
+      saveState();
+      renderApp();
+    }
+
+    function nextFlashcard(total) {
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % total;
+      appState.flashcardFlipped = false;
+      saveState();
+      renderApp();
+    }
+
+    // =======================================================================
+    // QUIZ CONTROLS & STAR CALCULATION
+    // =======================================================================
+    function selectQuizOption(qIndex, optIndex) {
+      if (appState.quizSubmitted) return;
+      appState.quizAnswers[qIndex] = optIndex;
+      saveState();
+      renderApp();
+    }
+
+    function submitQuiz(session) {
+      const total = session.quiz.length;
+      let correctCount = 0;
+      session.quiz.forEach((item, idx) => {
+        if (appState.quizAnswers[idx] === item.answer) {
+          correctCount += 1;
+        }
+      });
+
+      const pct = correctCount / total;
+      // Award 1 to 3 stars on quiz submission (minimum 1 star for completing the quiz)
+      let earnedStars = 1;
+      if (pct >= 0.8) {
+        earnedStars = 3;
+      } else if (pct >= 0.5) {
+        earnedStars = 2;
+      }
+
+      const prev = appState.progress[session.id] || { stars: 0, bestScore: 0, completed: false };
+      const bestStars = Math.max(prev.stars || 0, earnedStars);
+      const bestScore = Math.max(prev.bestScore || 0, correctCount);
+
+      appState.progress[session.id] = {
+        completed: true,
+        stars: bestStars,
+        lastEarnedStars: earnedStars,
+        lastScore: correctCount,
+        bestScore,
+        totalQuestions: total,
+      };
+      appState.quizSubmitted = true;
+      saveState();
+      renderApp();
+    }
+
+    function retryQuiz() {
+      appState.quizAnswers = {};
+      appState.quizSubmitted = false;
+      saveState();
+      renderApp();
+    }
+
+    // =======================================================================
+    // GLOSSARY CONTROLS
+    // =======================================================================
+    function updateGlossarySearch(val) {
+      appState.glossarySearch = val;
+      saveState();
+      renderGlossaryListOnly();
+    }
+
+    function updateGlossaryChapter(chId) {
+      appState.glossaryChapter = chId;
+      saveState();
+      renderApp();
+    }
+
+    // =======================================================================
+    // RENDERERS FOR EACH VIEW
+    // =======================================================================
+    function renderHomeView() {
+      const stars = getTotalStars();
+      const maxStars = STUDY_SESSIONS.length * 3;
+      const completed = getCompletedCount();
+      const rank = getCurrentRank(stars);
+      const nextRank = getNextRank(stars);
+      const progressPct = Math.round((completed / STUDY_SESSIONS.length) * 100);
+
+      // Find first incomplete session for quick "ቀጥል / ጀምር" button
+      const nextUnfinished = STUDY_SESSIONS.find((s) => !appState.progress[s.id]?.completed) || STUDY_SESSIONS[0];
+
+      const nextRankHtml = nextRank
+        ? `<p class="text-xs sm:text-sm text-slate-600 mt-1">
+             ቀጣይ ማዕረግ <strong>${nextRank.badge} ${nextRank.title}</strong> ለማግኘት <strong>${Math.max(0, nextRank.minStars - stars)}</strong> ተጨማሪ ኮከብ ያስፈልጋል።
+           </p>`
+        : `<p class="text-xs sm:text-sm text-amber-800 font-semibold mt-1">
+             🎉 ከፍተኛውን ማዕረግ አግኝተዋል! ሁሉንም ክፍለ-ጊዜያት ደግመው በመስራት ኮከቦችን ያሟሉ።
+           </p>`;
+
+      return `
+        <div class="space-y-6 sm:space-y-8 animate-fade-in">
+
+          <!-- PDF Scope Transparency Banner -->
+          <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4 sm:p-5 shadow-xs">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl shrink-0" aria-hidden="true">📄</span>
+              <div class="text-xs sm:text-sm text-amber-950 leading-relaxed space-y-1">
+                <p class="font-extrabold text-sm sm:text-base text-amber-900">
+                  ስለ ተያዘው የPDF መጽሐፍ (GRADE 6 HISAB.pdf) አስፈላጊ ማሳሰቢያ
+                </p>
+                <p>
+                  የተያዘው <strong>GRADE 6 HISAB.pdf</strong> ፋይል የ6ኛ ክፍል ሒሳብ የተማሪ መጽሐፍ (አዲስ አበባ ከተማ አስተዳደር ትምህርት ቢሮ፣ 2015 ዓ.ም.) <strong>ምዕራፍ 1 እስከ ምዕራፍ 4</strong> ብቻ ይዟል (<strong>ገጽ 1–95 በPDF</strong>፤ ምዕራፍ 4 የሚያበቃው በንዑስ-ርዕስ <strong>4.4.2 / ገጽ 95</strong> ላይ ነው)። <strong>ምዕራፍ 5 እና ምዕራፍ 6</strong> በተያዘው የPDF ፋይል ውስጥ አልተካተቱም።
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Card -->
+          <section class="rounded-3xl bg-gradient-to-br from-brand-800 via-brand-700 to-indigo-900 text-white p-6 sm:p-8 lg:p-10 shadow-soft relative overflow-hidden">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide">
+                  <span>✨</span>
+                  <span>የአንድ-ጊዜ የራስ ጥናት ክፍለ-ጊዜያት (11 ክፍለ-ጊዜያት)</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-snug">
+                  ሒሳብ የተማሪ መጽሐፍ 6ኛ ክፍል — የራስ ጥናት ማዕከል
+                </h1>
+                <p class="text-sm sm:text-base text-indigo-100 leading-relaxed max-w-2xl">
+                  እያንዳንዱን ክፍለ-ጊዜ በሶስት ቀላል ደረጃዎች ያጥኑ፡ <strong>① የጥናት ማስታወሻ</strong>፣ <strong>② ካርዶች (Flashcards)</strong>፣ እና <strong>③ መልመጃ (Quiz)</strong>። መልመጃ ሲሰሩ ከ1 እስከ 3 ኮከብ (⭐) ያገኛሉ እና ማዕረግዎ ያድጋል።
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onclick="openSession('${nextUnfinished.id}', 'notes')"
+                    class="px-5 py-3 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2 min-h-[44px]"
+                  >
+                    <span>🚀</span>
+                    <span>${completed === 0 ? 'ጥናት ጀምር' : 'ጥናት ቀጥል'} (${nextUnfinished.code})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="navigateTo('roadmap')"
+                    class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm sm:text-base border border-white/25 transition flex items-center gap-2 min-h-[44px]"
+                  >
+                    <span>🗺️</span>
+                    <span>የጥናት ፍኖት ይመልከቱ</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Rank & Progress Summary Card -->
+              <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">የአሁኑ ማዕረግዎ</span>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${rank.colorClass}">
+                    ${rank.badge} ${rank.title}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                  ${rank.desc}
+                </p>
+                ${nextRankHtml}
+
+                <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-slate-700">የተጠናቀቁ ክፍለ-ጊዜያት፡ ${completed} / ${STUDY_SESSIONS.length} (${progressPct}%)</span>
+                    <span class="text-warm-600">⭐ ${stars} / ${maxStars} ኮከብ</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                    <div
+                      class="h-full rounded-full bg-gradient-to-r from-brand-600 to-accent-500 transition-all duration-500"
+                      style="width: ${progressPct}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Three-Step Study Loop Overview -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <span>🔄</span>
+              <span>የሶስት-ደረጃ የጥናት ዑደት</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+                <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 font-extrabold flex items-center justify-center mb-3">
+                  1
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">የጥናት ማስታወሻ</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  ደንቦችን፣ ቀመሮችን፣ የተሰሩ ምሳሌዎችን፣ ቁልፍ ቃላትን እና ተግባራዊ መልዕክቶችን በአንድ የጥናት ክፍለ-ጊዜ በግልጽ ይረዱ።
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center mb-3">
+                  2
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">ካርዶች (Flashcards)</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  6 በይነተገናኝ 3D መገልበጫ ካርዶችን በመጠቀም ፍቺዎችን፣ ቀመሮችን እና የሂሳብ ህጎችን በፍጥነት ያስታውሱ።
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center mb-3">
+                  3
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900 mb-1.5">መልመጃ (Quiz)</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  6 የመልመጃ ጥያቄዎችን በሀ/ለ/ሐ/መ ይመልሱ፣ ፈጣን ማብራሪያ ያግኙ እና እስከ 3 ኮከብ (⭐) ይሰብስቡ።
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Chapters Overview Cards -->
+          <section>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                <span>📚</span>
+                <span>በመጽሐፉ ውስጥ ያሉ ምዕራፎች (ምዕራፍ 1–4)</span>
+              </h2>
+              <button
+                type="button"
+                onclick="navigateTo('roadmap')"
+                class="text-xs sm:text-sm font-bold text-brand-600 hover:text-brand-800 underline"
+              >
+                ሁሉንም ክፍለ-ጊዜያት እይ →
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${CHAPTERS.map((ch) => {
+                const chSessions = STUDY_SESSIONS.filter((s) => s.chapterId === ch.id);
+                const chDone = chSessions.filter((s) => appState.progress[s.id]?.completed).length;
+                const chStars = chSessions.reduce((acc, s) => acc + (appState.progress[s.id]?.stars || 0), 0);
+                return `
+                  <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-50 text-brand-800 border border-brand-200">
+                          ${ch.pages}
+                        </span>
+                        <span class="text-xs font-bold text-slate-600">
+                          ✅ ${chDone}/${chSessions.length} • ⭐ ${chStars}/${chSessions.length * 3}
+                        </span>
+                      </div>
+                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1.5">${ch.title}</h3>
+                      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${ch.summary}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                      ${chSessions
+                        .map((ses) => {
+                          const done = !!appState.progress[ses.id]?.completed;
+                          return `
+                            <button
+                              type="button"
+                              onclick="openSession('${ses.id}', 'notes')"
+                              class="text-xs font-bold px-3 py-1.5 rounded-xl border transition ${
+                                done
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200'
+                              }"
+                            >
+                              ${done ? '✓ ' : ''}${ses.code} (${ses.subtopics})
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+        </div>
+      `;
+    }
+
+    function renderRoadmapView() {
+      const stars = getTotalStars();
+      const rank = getCurrentRank(stars);
+
+      return `
+        <div class="space-y-8 animate-fade-in">
+
+          <!-- Roadmap Header -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-700 bg-brand-50 px-3 py-1 rounded-full mb-2">
+                <span>🗺️</span>
+                <span>የጥናት ፍኖት • 11 የተመጣጠኑ ክፍለ-ጊዜያት</span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                የ6ኛ ክፍል ሒሳብ የጥናት ካርታ (ምዕራፍ 1–4)
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                አጭር ንዑስ-ርዕሶች ለአንድ የተስተካከለ የጥናት ክፍለ-ጊዜ በአግባቡ ተቀናጅተዋል። ማንኛውንም ክፍለ-ጊዜ ጠቅ አድርገው ይጀምሩ።
+              </p>
+            </div>
+            <div class="px-4 py-3 rounded-2xl border ${rank.colorClass} shrink-0 text-center sm:text-right">
+              <div class="text-xs font-bold opacity-80">ማዕረግ</div>
+              <div class="text-sm sm:text-base font-extrabold">${rank.badge} ${rank.title}</div>
+              <div class="text-xs font-bold mt-0.5">⭐ ${stars} / ${STUDY_SESSIONS.length * 3} ኮከብ</div>
+            </div>
+          </div>
+
+          <!-- Grouped Chapters & Sessions -->
+          ${CHAPTERS.map((ch) => {
+            const sessions = STUDY_SESSIONS.filter((s) => s.chapterId === ch.id);
+            return `
+              <section class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">${ch.title}</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">${ch.summary}</p>
+                  </div>
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                    ${ch.pages}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  ${sessions.map((ses) => {
+                    const prog = appState.progress[ses.id] || { completed: false, stars: 0 };
+                    const isDone = !!prog.completed;
+                    const sStars = prog.stars || 0;
+                    const starIcons = [1, 2, 3]
+                      .map((n) => `<span class="${n <= sStars ? 'text-warm-400' : 'text-slate-300'} text-base">★</span>`)
+                      .join('');
+
+                    return `
+                      <article class="bg-white rounded-2xl p-5 border ${
+                        isDone ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'
+                      } shadow-card flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-100 text-brand-800">
+                              ${ses.code} • ርዕስ ${ses.subtopics}
+                            </span>
+                            <span class="text-xs font-semibold text-slate-500">${ses.pages}</span>
+                          </div>
+
+                          <h3 class="text-base font-extrabold text-slate-900 leading-snug">
+                            ${ses.title}
+                          </h3>
+
+                          <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                            ${ses.notes.intro}
+                          </p>
+                        </div>
+
+                        <div class="space-y-3 pt-3 border-t border-slate-100">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold ${isDone ? 'text-emerald-700' : 'text-slate-500'}">
+                              ${isDone ? '✅ የተጠናቀቀ' : '⏳ ያልተጠናቀቀ'} • ${ses.duration}
+                            </span>
+                            <div class="flex items-center" aria-label="${sStars} ከ3 ኮከብ">
+                              ${starIcons}
+                            </div>
+                          </div>
+
+                          <div class="grid grid-cols-3 gap-1.5">
+                            <button
+                              type="button"
+                              onclick="openSession('${ses.id}', 'notes')"
+                              class="px-2 py-2 rounded-xl text-xs font-bold bg-brand-50 hover:bg-brand-100 text-brand-800 transition text-center"
+                            >
+                              📝 ማስታወሻ
+                            </button>
+                            <button
+                              type="button"
+                              onclick="openSession('${ses.id}', 'flashcards')"
+                              class="px-2 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 transition text-center"
+                            >
+                              🃏 ካርዶች
+                            </button>
+                            <button
+                              type="button"
+                              onclick="openSession('${ses.id}', 'quiz')"
+                              class="px-2 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition text-center"
+                            >
+                              ✍️ መልመጃ
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            `;
+          }).join('')}
+
+        </div>
+      `;
+    }
+
+    function renderSessionView() {
+      const session = STUDY_SESSIONS.find((s) => s.id === appState.activeSessionId) || STUDY_SESSIONS[0];
+      const chapter = CHAPTERS.find((c) => c.id === session.chapterId);
+      const prog = appState.progress[session.id] || { completed: false, stars: 0 };
+      const nextSession = getNextSession(session.id);
+
+      const steps = [
+        { id: 'notes', label: '1. የጥናት ማስታወሻ', icon: '📝' },
+        { id: 'flashcards', label: '2. ካርዶች (Flashcards)', icon: '🃏' },
+        { id: 'quiz', label: '3. መልመጃ (Quiz)', icon: '✍️' },
+      ];
+
+      let stepContentHtml = '';
+      if (appState.activeStep === 'notes') {
+        stepContentHtml = renderSessionNotes(session);
+      } else if (appState.activeStep === 'flashcards') {
+        stepContentHtml = renderSessionFlashcards(session);
+      } else {
+        stepContentHtml = renderSessionQuiz(session, nextSession);
+      }
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+
+          <!-- Back & Breadcrumb Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="navigateTo('roadmap')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs transition"
+            >
+              <span>←</span>
+              <span>ወደ የጥናት ፍኖት ተመለስ</span>
+            </button>
+
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
+              <span>${chapter ? chapter.title : ''}</span>
+              <span>•</span>
+              <span class="text-brand-700">${session.pages}</span>
+              ${
+                prog.stars > 0
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-warm-100 text-warm-800 border border-warm-300">⭐ ${prog.stars}/3</span>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <!-- Session Header Banner -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-brand-600 text-white">
+                ${session.code}
+              </span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+                ንዑስ-ርዕስ፡ ${session.subtopics}
+              </span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                ⏱️ ${session.duration}
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+              ${session.title}
+            </h1>
+
+            <!-- Three-Step Learning Loop Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-slate-100" role="tablist">
+              ${steps.map((st) => {
+                const active = appState.activeStep === st.id;
+                return `
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="${active}"
+                    onclick="switchSessionStep('${st.id}')"
+                    class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition min-h-[44px] ${
+                      active
+                        ? 'bg-brand-600 text-white shadow-sm'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    }"
+                  >
+                    <span>${st.icon}</span>
+                    <span>${st.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Active Step Body -->
+          <div>
+            ${stepContentHtml}
+          </div>
+
+          <!-- Bottom Step Navigation Helper -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-slate-600 font-medium">
+              የጥናት ዑደት፡ <strong>ማስታወሻ</strong> → <strong>ካርዶች</strong> → <strong>መልመጃ</strong>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${
+                appState.activeStep === 'notes'
+                  ? `<button type="button" onclick="switchSessionStep('flashcards')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-600 hover:bg-brand-700 text-white transition">
+                       ቀጣይ፡ ካርዶች (Flashcards) →
+                     </button>`
+                  : appState.activeStep === 'flashcards'
+                  ? `<button type="button" onclick="switchSessionStep('notes')" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                       ← ማስታወሻ
+                     </button>
+                     <button type="button" onclick="switchSessionStep('quiz')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                       ቀጣይ፡ መልመጃ (Quiz) →
+                     </button>`
+                  : `<button type="button" onclick="switchSessionStep('flashcards')" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                       ← ካርዶች
+                     </button>`
+              }
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function renderSessionNotes(session) {
+      const { notes } = session;
+
+      return `
+        <div class="space-y-6">
+
+          <!-- Intro (መግቢያ) -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card">
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-800 mb-2 flex items-center gap-2">
+              <span>📌</span>
+              <span>መግቢያ</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${notes.intro}
+            </p>
+          </div>
+
+          <!-- Detailed Sections -->
+          ${notes.sections.map((sec) => {
+            const parasHtml = (sec.paragraphs || [])
+              .map((p) => `<p class="text-sm sm:text-base text-slate-700 leading-relaxed">${p}</p>`)
+              .join('');
+
+            const listHtml = sec.list
+              ? `<ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                   ${sec.list.map((li) => `<li class="leading-relaxed">${li}</li>`).join('')}
+                 </ul>`
+              : '';
+
+            const tableHtml = sec.table
+              ? `<div class="overflow-x-auto rounded-xl border border-slate-200">
+                   <table class="math-table w-full text-left border-collapse text-xs sm:text-sm">
+                     <thead>
+                       <tr>
+                         ${sec.table.headers.map((h) => `<th class="p-3 border-b border-slate-200">${h}</th>`).join('')}
+                       </tr>
+                     </thead>
+                     <tbody>
+                       ${sec.table.rows
+                         .map(
+                           (row) => `
+                           <tr>
+                             ${row.map((cell) => `<td class="p-3 border-b border-slate-100 text-slate-700 leading-relaxed">${cell}</td>`).join('')}
+                           </tr>
+                         `
+                         )
+                         .join('')}
+                     </tbody>
+                   </table>
+                 </div>`
+              : '';
+
+            return `
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card space-y-3.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-2">
+                  ${sec.heading}
+                </h3>
+                ${parasHtml}
+                ${listHtml}
+                ${tableHtml}
+              </div>
+            `;
+          }).join('')}
+
+          <!-- Worked Example / Case Study (ተግባራዊ ምሳሌ) -->
+          <div class="bg-indigo-50/70 rounded-2xl p-5 sm:p-6 border border-indigo-200 shadow-card space-y-3">
+            <div class="flex items-center gap-2 text-indigo-900 font-extrabold text-base sm:text-lg">
+              <span>🧮</span>
+              <span>${notes.caseStudy.title}</span>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-900 bg-white p-3.5 rounded-xl border border-indigo-100">
+              ጥያቄ፡ ${notes.caseStudy.problem}
+            </p>
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wide text-indigo-800">የአፈታት ደረጃዎች፡</div>
+              <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base text-slate-800">
+                ${notes.caseStudy.steps.map((st) => `<li class="leading-relaxed">${st}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+
+          <!-- Key Vocabulary (ቁልፍ ቃላት) -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card space-y-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📖</span>
+              <span>ቁልፍ ቃላት (በመዝገበ-ቃላት የተካተቱ)</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${notes.vocabulary.map((v) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-extrabold text-sm text-brand-800 mb-1">${v.term}</div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${v.def}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Takeaway (ተግባራዊ መልዕክት) -->
+          <div class="bg-emerald-50 rounded-2xl p-5 sm:p-6 border border-emerald-200 flex items-start gap-3">
+            <span class="text-2xl shrink-0">💡</span>
+            <div>
+              <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 mb-1">ተግባራዊ መልዕክት / የጥናት ምክር</h3>
+              <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">${notes.takeaway}</p>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function renderSessionFlashcards(session) {
+      const cards = session.flashcards;
+      const total = cards.length;
+      const idx = Math.min(Math.max(0, appState.flashcardIndex), total - 1);
+      const card = cards[idx];
+      const flipped = !!appState.flashcardFlipped;
+
+      return `
+        <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-card flex flex-col items-center space-y-6">
+
+          <!-- Card Progress Indicator -->
+          <div class="w-full max-w-2xl flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600">
+            <span>ካርድ ${idx + 1} ከ ${total}</span>
+            <span class="text-brand-700">ለመገልበጥ ካርዱን ወይም "ገልብጥ" ቁልፍን ይጫኑ</span>
+          </div>
+
+          <!-- 3D Flip Card -->
+          <div
+            onclick="flipFlashcard()"
+            class="w-full max-w-2xl h-64 sm:h-72 perspective-1200 cursor-pointer select-none"
+            role="button"
+            tabindex="0"
+            aria-label="የጥናት ካርድ ገልብጥ"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashcard();}"
+          >
+            <div class="relative w-full h-full preserve-3d ${flipped ? 'is-flipped' : ''}">
+              <!-- Front Face -->
+              <div class="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white p-6 sm:p-8 flex flex-col justify-between shadow-lg">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-indigo-200">
+                  <span>❓ ጥያቄ / ጽንሰ-ሀሳብ</span>
+                  <span>#${idx + 1}</span>
+                </div>
+                <div class="text-center my-auto">
+                  <p class="text-lg sm:text-2xl font-extrabold leading-snug">
+                    ${card.front}
+                  </p>
+                </div>
+                <div class="text-center text-xs text-indigo-200 font-medium">
+                  መልሱን ለማየት ይጫኑ ↻
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-6 sm:p-8 flex flex-col justify-between shadow-lg">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-emerald-100">
+                  <span>✅ መልስ / ማብራሪያ</span>
+                  <span>#${idx + 1}</span>
+                </div>
+                <div class="text-center my-auto">
+                  <p class="text-base sm:text-xl font-bold leading-relaxed">
+                    ${card.back}
+                  </p>
+                </div>
+                <div class="text-center text-xs text-emerald-100 font-medium">
+                  ወደ ጥያቄው ለመመለስ ይጫኑ ↻
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls: Previous / Flip / Next -->
+          <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-2xl">
+            <button
+              type="button"
+              onclick="prevFlashcard(${total})"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 transition min-h-[42px]"
+            >
+              ← ቀዳሚ ካርድ
+            </button>
+            <button
+              type="button"
+              onclick="flipFlashcard()"
+              class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition min-h-[42px]"
+            >
+              ↻ ገልብጥ (Flip)
+            </button>
+            <button
+              type="button"
+              onclick="nextFlashcard(${total})"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 transition min-h-[42px]"
+            >
+              ቀጣይ ካርድ →
+            </button>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function renderSessionQuiz(session, nextSession) {
+      const amharicLetters = ['ሀ', 'ለ', 'ሐ', 'መ'];
+      const questions = session.quiz;
+      const submitted = !!appState.quizSubmitted;
+      const answers = appState.quizAnswers || {};
+      const answeredCount = Object.keys(answers).length;
+      const allAnswered = answeredCount === questions.length;
+
+      let score = 0;
+      if (submitted) {
+        questions.forEach((q, idx) => {
+          if (answers[idx] === q.answer) score += 1;
+        });
+      }
+
+      const currentProg = appState.progress[session.id] || { stars: 0 };
+      const earnedNow = currentProg.lastEarnedStars || currentProg.stars || 1;
+
+      const resultBannerHtml = submitted
+        ? `<div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-brand-50 via-indigo-50 to-emerald-50 border border-brand-200 shadow-xs space-y-3">
+             <div class="flex flex-wrap items-center justify-between gap-3">
+               <div>
+                 <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                   🎉 የመልመጃ ውጤት፡ ${score} / ${questions.length} ትክክል
+                 </h3>
+                 <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                   በዚህ ሙከራ ያገኙት ኮከብ፡ <strong>${earnedNow} ★</strong> (በድምሩ የተያዘ ከፍተኛ ኮከብ፡ <strong>${currentProg.stars || earnedNow} / 3 ★</strong>)
+                 </p>
+               </div>
+               <div class="text-2xl tracking-wider">
+                 ${[1, 2, 3].map((n) => `<span class="${n <= earnedNow ? 'text-warm-400' : 'text-slate-300'}">★</span>`).join('')}
+               </div>
+             </div>
+
+             <div class="flex flex-wrap items-center gap-3 pt-2">
+               <button
+                 type="button"
+                 onclick="retryQuiz()"
+                 class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition"
+               >
+                 ↻ መልመጃውን እንደገና ሞክር
+               </button>
+               ${
+                 nextSession
+                   ? `<button
+                        type="button"
+                        onclick="openSession('${nextSession.id}', 'notes')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-accent-600 hover:bg-accent-700 text-white shadow-xs transition"
+                      >
+                        ቀጣይ ክፍለ-ጊዜ (${nextSession.code}) →
+                      </button>`
+                   : `<button
+                        type="button"
+                        onclick="navigateTo('home')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition"
+                      >
+                        🏠 ሁሉንም ክፍለ-ጊዜያት አጠናቀዋል! ወደ መነሻ ይሂዱ
+                      </button>`
+               }
+             </div>
+           </div>`
+        : '';
+
+      return `
+        <div class="space-y-5">
+          ${resultBannerHtml}
+
+          ${questions.map((item, qIdx) => {
+            const selected = answers[qIdx];
+            const isCorrect = selected === item.answer;
+
+            return `
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card space-y-4">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    ${qIdx + 1}
+                  </span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                    ${item.q}
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${item.options.map((opt, optIdx) => {
+                    const letter = amharicLetters[optIdx] || String(optIdx + 1);
+                    const isSelected = selected === optIdx;
+
+                    let btnStyle = 'bg-slate-50 hover:bg-brand-50 text-slate-800 border-slate-200';
+                    let badgeStyle = 'bg-white text-slate-700 border-slate-300';
+
+                    if (submitted) {
+                      if (optIdx === item.answer) {
+                        btnStyle = 'bg-emerald-50 text-emerald-950 border-emerald-400 font-bold';
+                        badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                      } else if (isSelected && optIdx !== item.answer) {
+                        btnStyle = 'bg-rose-50 text-rose-950 border-rose-400';
+                        badgeStyle = 'bg-rose-600 text-white border-rose-600';
+                      } else {
+                        btnStyle = 'bg-slate-50 text-slate-500 border-slate-200 opacity-75';
+                      }
+                    } else if (isSelected) {
+                      btnStyle = 'bg-brand-50 text-brand-950 border-brand-500 ring-1 ring-brand-500 font-bold';
+                      badgeStyle = 'bg-brand-600 text-white border-brand-600';
+                    }
+
+                    return `
+                      <button
+                        type="button"
+                        ${submitted ? 'disabled' : ''}
+                        onclick="selectQuizOption(${qIdx}, ${optIdx})"
+                        class="flex items-center gap-3 p-3 rounded-xl border text-left text-xs sm:text-sm transition min-h-[46px] ${btnStyle}"
+                      >
+                        <span class="w-7 h-7 rounded-lg border font-extrabold text-xs flex items-center justify-center shrink-0 ${badgeStyle}">
+                          ${letter}
+                        </span>
+                        <span class="leading-snug">${opt}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${
+                  submitted
+                    ? `<div class="p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border ${
+                        isCorrect
+                          ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
+                          : 'bg-amber-50/80 border-amber-200 text-amber-950'
+                      }">
+                         <strong class="font-extrabold">${isCorrect ? '✓ ትክክል!' : 'ℹ ማብራሪያ፡'}</strong> ${item.explanation}
+                       </div>`
+                    : ''
+                }
+              </div>
+            `;
+          }).join('')}
+
+          <!-- Submit Quiz Bar -->
+          ${
+            !submitted
+              ? `<div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                   <div class="text-xs sm:text-sm text-slate-600 font-bold">
+                     የተመለሱ ጥያቄዎች፡ ${answeredCount} / ${questions.length}
+                   </div>
+                   <button
+                     type="button"
+                     onclick="submitQuiz(STUDY_SESSIONS.find(s => s.id === '${session.id}'))"
+                     ${!allAnswered ? 'disabled' : ''}
+                     class="px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition min-h-[44px] ${
+                       allAnswered
+                         ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer'
+                         : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                     }"
+                   >
+                     ${allAnswered ? 'ውጤት አስረክብ እና ኮከብ አግኝ ⭐' : 'እባክዎ ሁሉንም ጥያቄዎች ይመልሱ'}
+                   </button>
+                 </div>`
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    /**
+     * Collect all vocabulary items across all study sessions for the Glossary view
+     */
+    function getFilteredGlossaryItems() {
+      const termQuery = (appState.glossarySearch || '').trim().toLowerCase();
+      const chFilter = appState.glossaryChapter || 'all';
+
+      const items = [];
+      STUDY_SESSIONS.forEach((ses) => {
+        if (chFilter !== 'all' && ses.chapterId !== chFilter) return;
+        const ch = CHAPTERS.find((c) => c.id === ses.chapterId);
+        (ses.notes.vocabulary || []).forEach((v) => {
+          items.push({
+            term: v.term,
+            def: v.def,
+            sessionCode: ses.code,
+            sessionId: ses.id,
+            chapterId: ses.chapterId,
+            chapterTitle: ch ? ch.title : '',
+          });
+        });
+      });
+
+      if (!termQuery) return items;
+      return items.filter(
+        (item) =>
+          item.term.toLowerCase().includes(termQuery) ||
+          item.def.toLowerCase().includes(termQuery) ||
+          item.sessionCode.toLowerCase().includes(termQuery)
+      );
+    }
+
+    function renderGlossaryItemsHtml(items) {
+      if (items.length === 0) {
+        return `
+          <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-2">
+            <div class="text-3xl">🔍</div>
+            <p class="font-extrabold text-slate-800">ምንም የሚዛመድ ቃል አልተገኘም</p>
+            <p class="text-xs sm:text-sm text-slate-500">ሌላ ቃል ይፈልጉ ወይም የምዕራፍ ማጣሪያውን ወደ "ሁሉም ምዕራፎች" ይመልሱ።</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${items.map((item) => `
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800 border border-brand-200">
+                    ${item.sessionCode}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="openSession('${item.sessionId}', 'notes')"
+                    class="text-xs font-bold text-brand-600 hover:text-brand-800 underline"
+                  >
+                    ክፍለ-ጊዜውን እይ →
+                  </button>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900 mb-1.5">${item.term}</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.def}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderGlossaryListOnly() {
+      const container = document.getElementById('glossary-results-container');
+      if (container) {
+        container.innerHTML = renderGlossaryItemsHtml(getFilteredGlossaryItems());
+      }
+    }
+
+    function renderGlossaryView() {
+      const filtered = getFilteredGlossaryItems();
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+
+          <!-- Header & Search/Filter Controls -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card space-y-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-700 bg-brand-50 px-3 py-1 rounded-full mb-2">
+                <span>📖</span>
+                <span>የሒሳብ ቁልፍ ቃላት መዝገብ</span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                መዝገበ-ቃላት (Glossary)
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                ከሁሉም የጥናት ክፍለ-ጊዜያት የተሰበሰቡ ቁልፍ የሒሳብ ቃላትና ፍቺዎቻቸው።
+              </p>
+            </div>
+
+            <!-- Search Input & Chapter Filter Pills -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <input
+                  type="search"
+                  value="${appState.glossarySearch || ''}"
+                  oninput="updateGlossarySearch(this.value)"
+                  placeholder="ቃል ወይም ፍቺ ይፈልጉ (ለምሳሌ፡ ብቸኛ፣ አስርዮሽ፣ ርቱዕ)..."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none text-sm text-slate-900"
+                  aria-label="መዝገበ-ቃላት ፈልግ"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="updateGlossaryChapter('all')"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                  appState.glossaryChapter === 'all'
+                    ? 'bg-brand-600 text-white'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                }"
+              >
+                ሁሉም ምዕራፎች
+              </button>
+              ${CHAPTERS.map((ch) => {
+                const active = appState.glossaryChapter === ch.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="updateGlossaryChapter('${ch.id}')"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                      active
+                        ? 'bg-brand-600 text-white'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    }"
+                  >
+                    ምዕራፍ ${ch.number}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Glossary Cards Container -->
+          <div id="glossary-results-container">
+            ${renderGlossaryItemsHtml(filtered)}
+          </div>
+
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // MAIN RENDER DISPATCHER
+    // =======================================================================
+    function renderApp() {
+      updateHeaderStats();
+      const mainEl = document.getElementById('app-main');
+      if (!mainEl) return;
+
+      try {
+        if (appState.view === 'roadmap') {
+          mainEl.innerHTML = renderRoadmapView();
+        } else if (appState.view === 'session') {
+          mainEl.innerHTML = renderSessionView();
+        } else if (appState.view === 'glossary') {
+          mainEl.innerHTML = renderGlossaryView();
+        } else {
+          mainEl.innerHTML = renderHomeView();
+        }
+      } catch (err) {
+        console.error('Render error:', err);
+        mainEl.innerHTML = `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-6 text-rose-900">
+            <h2 class="font-extrabold text-lg mb-1">ይቅርታ፣ ገጹን በመጫን ላይ ችግር ተፈጥሯል</h2>
+            <p class="text-sm mb-4">እባክዎ ወደ መነሻ ለመመለስ ከታች ያለውን ቁልፍ ይጫኑ።</p>
+            <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold">
+              ወደ መነሻ ተመለስ
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize app on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
