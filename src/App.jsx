@@ -14,6 +14,27 @@ const subjectSuggestions = [
   { icon: '🌍', name: 'Subject 4', color: 'purple' },
 ]
 
+
+const courseCatalog = {
+  3: [
+    { title: 'የግብረ ገብ ትምህርት', subject: 'Moral Education', language: 'Amharic', icon: '🌱', color: 'green', path: '/courses/grade-3/grade-3-moral-education.html' },
+    { title: 'Environmental Science', subject: 'Environmental Science', language: 'Amharic', icon: '🌍', color: 'green', embedded: true },
+  ],
+  4: [
+    { title: 'የግብረ ገብ ትምህርት', subject: 'Moral Education', language: 'Amharic', icon: '🤝', color: 'green', path: '/courses/grade-4/grade-4-moral-education.html' },
+    { title: 'English for Ethiopia', subject: 'English', language: 'English', icon: '🔤', color: 'blue', path: '/courses/grade-4/grade-4-english.html' },
+  ],
+  6: [
+    { title: 'ሒሳብ', subject: 'Mathematics', language: 'Amharic', icon: '🔢', color: 'orange', path: '/courses/grade-6/grade-6-mathematics.html' },
+    { title: 'አካባቢ ሳይንስ', subject: 'Environmental Science', language: 'Amharic', icon: '🌿', color: 'green', path: '/courses/grade-6/grade-6-environmental-science.html' },
+    { title: 'አማርኛ', subject: 'Amharic', language: 'Amharic', icon: '📖', color: 'purple', path: '/courses/grade-6/grade-6-amharic.html' },
+    { title: 'English', subject: 'English', language: 'English', icon: '🔤', color: 'blue', path: '/courses/grade-6/grade-6-english.html' },
+  ],
+  7: [
+    { title: 'Social Studies', subject: 'Social Studies', language: 'English', icon: '🌍', color: 'purple', path: '/courses/grade-7/grade-7-social-studies.html' },
+  ],
+}
+
 const achievements = [
   { icon: '🌟', title: 'First steps', detail: 'Your learning journey begins', unlocked: true },
   { icon: '🔥', title: 'On a roll', detail: 'Build a learning streak', unlocked: false },
@@ -62,6 +83,7 @@ function App() {
   const level = Math.floor(xp / 100) + 1
   const levelProgress = xp % 100
   const selectedGrade = progress.selectedGrade
+  const availableCourses = courseCatalog[selectedGrade] || []
 
   function awardCourseXP(amount) {
     setProgress(current => ({ ...current, xp: current.xp + amount }))
@@ -222,30 +244,32 @@ function App() {
                 <div className="selected-grade-note"><span className="selected-check">✓</span> You're exploring <strong>Grade {selectedGrade}</strong>. Choose a subject below to get started.</div>
               </section>
 
-              <section className="panel course-launch-panel">
+              <section className="panel subjects-panel">
                 <div className="section-heading compact">
-                  <div><div className="section-kicker">READY TO LEARN?</div><h2>Grade 3 Environmental Science</h2><p>Explore a complete guided study course in Amharic.</p></div>
-                  <span className="heading-doodle">🌍</span>
+                  <div><div className="section-kicker">YOUR LEARNING TOOLBOX</div><h2>Available study courses <span className="grade-inline">Grade {selectedGrade}</span></h2><p>Choose a course to open its complete study hub.</p></div>
+                  <span className="subject-count">{availableCourses.length} courses</span>
                 </div>
-                <button className="course-launch-button" onClick={() => setShowCourse(true)}>
-                  <span>📖</span><span><strong>Open study sessions</strong><small>Read · Flashcards · Play · Quiz</small></span><b>→</b>
-                </button>
-              </section>
-                            <section className="panel subjects-panel">
-                <div className="section-heading compact">
-                  <div><div className="section-kicker">YOUR LEARNING TOOLBOX</div><h2>Explore subjects <span className="grade-inline">Grade {selectedGrade}</span></h2><p>Your subjects will be added here as the learning library grows.</p></div>
-                  <span className="subject-count">4 spaces</span>
-                </div>
-                <div className="subject-grid">
-                  {subjectSuggestions.map(subject => (
-                    <button className="subject-card" key={subject.name} onClick={() => setNotice(`Grade ${selectedGrade} ${subject.name} is a placeholder. Subject content will be added when you provide the textbook.`)}>
-                      <span className={`subject-icon ${subject.color}`}>{subject.icon}</span>
-                      <span className="subject-info"><strong>{subject.name}</strong><small>Content coming soon</small></span>
-                      <span className="subject-arrow">↗</span>
-                      <span className="coming-tag">COMING SOON</span>
-                    </button>
-                  ))}
-                </div>
+                {availableCourses.length > 0 ? (
+                  <div className="subject-grid">
+                    {availableCourses.map(course => course.embedded ? (
+                      <button className="subject-card" key={course.subject} onClick={() => setShowCourse(true)}>
+                        <span className={`subject-icon ${course.color}`}>{course.icon}</span>
+                        <span className="subject-info"><strong>{course.title}</strong><small>{course.language} · {course.subject}</small></span>
+                        <span className="subject-arrow">↗</span>
+                        <span className="coming-tag">OPEN STUDY SESSIONS</span>
+                      </button>
+                    ) : (
+                      <a className="subject-card" key={course.subject} href={course.path} target="_blank" rel="noopener noreferrer">
+                        <span className={`subject-icon ${course.color}`}>{course.icon}</span>
+                        <span className="subject-info"><strong>{course.title}</strong><small>{course.language} · {course.subject}</small></span>
+                        <span className="subject-arrow">↗</span>
+                        <span className="coming-tag">OPEN STUDY HUB</span>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="empty-courses"><span>📚</span><strong>More courses are on the way!</strong><p>Study materials for Grade {selectedGrade} will appear here when they are added.</p></div>
+                )}
               </section>
             </div>
 
